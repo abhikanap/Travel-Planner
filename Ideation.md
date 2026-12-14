@@ -20,7 +20,7 @@ The first development environment is a laptop with seeded data, containers and l
 | [Local development and deployment](docs/operations.md) | Startup topology, Astro docs, environment configuration and release runbook |
 | [Progress tracker](progress.md) | Material changes, verification, open decisions and next work packet |
 
-To read these pages as a website, from this directory run `cd docs-site`, `npm ci` and `npm run dev`. Open the address Astro prints. The site builds from these same Markdown files.
+To read these pages as a website, run `make docs-dev` from the repository root, or open https://abhikanap.github.io/Travel-Planner/.
 
 ## 🎟️ What a traveler gets
 

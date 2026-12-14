@@ -104,6 +104,7 @@ Newest entries at the bottom. **Start** is the time an agent was launched, **Upd
 | 20:00 | W04e | Final | Main on stack tp-w04main :8110: **gold 25/25, 0 xfail**; dev 9/9; pytest 48, offline 158/158; Playwright 5 pass / 1 skip; clippy -D warnings clean — [evidence/W04e/final](evidence/W04e/final/README.md) |
 | 20:03 | W07d | End | Report: new README (quick start, repo map, 8 steps, worked example, screenshots); architecture, operations, evaluation, contracts, lifecycle, product, delivery, evidence rewritten from the code; docs-site 11 pages, Mermaid renders at 1280/390 px; flagged LICENSE, course refs, evidence paths, `make test` needs a db |
 | 20:05 | W07d | Merged | Merged into `main`; integrator filled the README status, marked W04e/docs done, added the MIT LICENSE, made course-specific wording generic (Ideation, Codex adapter comment and key list, spec rule), `make test` now starts the db, scrubbed absolute local paths from 36 evidence logs; docs-site builds 11 pages, all links resolve |
+| 20:31 | Integrator | Docs | House-style docs site in `website/` (astro-docs-site skill): night transit-map hero with living route lines, route sigils, taxi-yellow theme from the traveler UI, sidebar + TOC + prev/next, dark mode, 404; replaces `docs-site/`; GitHub Pages workflow with link check; 11 pages, 0 broken links / 0 missing anchors; fixed a living-ui reduced-motion selector bug in the skill |
 
 ## Work board
 

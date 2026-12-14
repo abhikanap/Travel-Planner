@@ -52,7 +52,11 @@ export TP_APP_PORT
 # Each Compose project builds its own image tag, so parallel stacks never run each other's code.
 TP_IMAGE_TAG ?= $(TP_PROJECT)
 export TP_IMAGE_TAG
-.PHONY: stack-up stack-down e2e-recovery
+.PHONY: stack-up stack-down e2e-recovery docs docs-dev
+docs:          ## build the documentation site (website/dist) and check every link and anchor
+	cd website && npm ci --no-audit --no-fund && npm run build && npm run check-links
+docs-dev:      ## preview the documentation site at http://localhost:4321/
+	cd website && npm ci --no-audit --no-fund && npm run dev
 stack-up:      ## build the image and start db, migrate+seed, api (UI at http://127.0.0.1:$(TP_APP_PORT)) and fixture worker
 	docker compose -p $(TP_PROJECT) up -d --build --wait && docker compose -p $(TP_PROJECT) ps
 stack-down:    ## stop the stack and delete its database volume

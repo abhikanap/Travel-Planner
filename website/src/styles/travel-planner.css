@@ -1,0 +1,174 @@
+/* Travel Planner theme layer (imported after global.css). Palette from the traveler UI (apps/web): warm paper, navy
+   ink, taxi yellow and route-line colours. The hero is a night transit map; the header carries a checker trim. */
+:root {
+  --bg: #f7f5f0;
+  --bg-2: #efe9dc;
+  --surface: #ffffff;
+  --surface-2: #faf7f1;
+  --ink: #18212f;
+  --muted: #5b6676;
+  --line: #dfe3ea;
+  --brand: #0b1f3a;
+  --brand-ink: #ffffff;
+  --link: #1d5fc2;
+  --code-bg: #f1ede4;
+  --navy: #0b1f3a;
+  --night: #0a1730;
+  --taxi: #f7c948;
+  /* route-line palette mapped onto the template's tint names */
+  --coral: #e0592c; --coral-soft: #fbe2d7; --coral-ink: #9a3412;
+  --lemon: #f7c948; --lemon-soft: #fff3c8; --lemon-ink: #5c4300;
+  --lime: #1f9d55; --lime-soft: #dcf3e4; --lime-ink: #0f5f33;
+  --teal: #13a3a0; --teal-soft: #d5f2f0; --teal-ink: #0b6260;
+  --lilac: #8a5cd1; --lilac-soft: #ece3fb; --lilac-ink: #55309a;
+  --sky: #3a7bd5; --sky-soft: #e1ecfb; --sky-ink: #1d4f99;
+  --pink: #d6457f; --pink-soft: #fbe1ec; --pink-ink: #96214f;
+  --radius: 14px;
+  --display: "Barlow Condensed", "Space Grotesk", var(--font);
+  --lu-ink: var(--navy);
+  --lu-gold: var(--taxi);
+  --lu-bg: var(--bg);
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1220;
+  --bg-2: #101a2e;
+  --surface: #13203a;
+  --surface-2: #19284a;
+  --ink: #eef2f8;
+  --muted: #a7b3c7;
+  --line: #263656;
+  --brand: #f7c948;
+  --brand-ink: #0b1220;
+  --link: #8fb8ff;
+  --code-bg: #101a2e;
+  --coral-soft: #3a2018; --coral-ink: #ffb59a;
+  --lemon-soft: #3a3012; --lemon-ink: #ffe28a;
+  --lime-soft: #12301f; --lime-ink: #8fe0b0;
+  --teal-soft: #0f2f2f; --teal-ink: #8ee6e2;
+  --lilac-soft: #2a1f42; --lilac-ink: #cdb6ff;
+  --sky-soft: #142a4a; --sky-ink: #a8c8ff;
+  --pink-soft: #3a1828; --pink-ink: #ffb0cd;
+  --lu-ink: #dfe7f5;
+  --lu-bg: var(--bg);
+}
+
+/* ---- display type: transit signage */
+h1, h2, h3, .brand, .stat strong {
+  font-family: var(--display);
+  letter-spacing: 0;
+}
+h1 { font-weight: 700; }
+h2, h3 { font-weight: 650; }
+
+/* ---- header: brand mark + checker trim */
+.site-header { position: relative; }
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 6px;
+  background: repeating-conic-gradient(var(--navy) 0 25%, var(--taxi) 0 50%) 0 0 / 12px 12px;
+  opacity: 0.9;
+}
+:root[data-theme="dark"] .site-header::after { background: repeating-conic-gradient(#0b1220 0 25%, var(--taxi) 0 50%) 0 0 / 12px 12px; }
+.brand { font-size: 1.35rem; font-weight: 700; }
+.brand .route-glyph { width: 40px; height: 40px; }
+
+/* ---- route sigils (RouteGlyph.astro) */
+.route-glyph {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  color: var(--kc, var(--sky));
+  overflow: visible;
+}
+.route-glyph .rg-line { fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.route-glyph .rg-branch { stroke: currentColor; opacity: 0.4; }
+.route-glyph .rg-station { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+.route-glyph .lu-flowdot { fill: var(--taxi); stroke: var(--navy); stroke-width: 1.2; filter: none; }
+.route-glyph.rg-logo { color: var(--taxi); }
+.route-glyph.rg-logo .rg-frame { fill: var(--navy); }
+.route-glyph.rg-logo .rg-station { fill: #fff; stroke: var(--taxi); }
+.route-glyph.rg-logo .lu-flowdot { fill: #fff; stroke: var(--taxi); }
+:root[data-theme="dark"] .route-glyph.rg-logo .rg-frame { fill: #1b2c4f; }
+.sidebar-heading .route-glyph { width: 24px; height: 24px; }
+.feature .route-glyph { width: 44px; height: 44px; margin-bottom: 4px; }
+
+/* ---- buttons: taxi yellow primary */
+.btn:not(.ghost) {
+  background: var(--taxi);
+  color: var(--navy);
+  border-color: color-mix(in srgb, var(--navy) 30%, var(--taxi));
+}
+.btn.ghost { background: transparent; color: #fff; border-color: rgb(255 255 255 / 40%); }
+
+/* ---- hero: night transit map */
+.hero {
+  background:
+    radial-gradient(120% 90% at 85% 20%, rgb(58 123 213 / 28%), transparent 60%),
+    radial-gradient(80% 70% at 10% 100%, rgb(247 201 72 / 14%), transparent 60%),
+    linear-gradient(160deg, #0d2347, var(--night) 70%);
+  border-color: #1d3157;
+  color: #f2f5fb;
+  border-radius: 24px;
+}
+.hero .eyebrow { color: var(--taxi); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
+.hero h1 { color: #fff; font-size: clamp(2.5rem, 6.6vw, 4.8rem); line-height: 0.98; }
+.hero h1 .hl { background: linear-gradient(90deg, var(--taxi), #ffdf7e 45%, #8fd3ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .lede { color: #d7deea; opacity: 1; }
+.hero .install-line { background: rgb(255 255 255 / 8%); border-color: rgb(255 255 255 / 18%); color: #f2f5fb; }
+.hero .mk-aurora { display: none; }
+@media (min-width: 761px) {
+  .hero-content { max-width: min(760px, 54%); }
+}
+.grid-cards.features-3 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+@media (min-width: 1000px) { .grid-cards.features-3 { grid-template-columns: repeat(3, 1fr); } }
+
+.hero-map {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 46%;
+  height: 100%;
+  padding: 24px 28px 24px 0;
+  z-index: 0;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .hero-map {
+    inset: auto 0 0 0;
+    width: 100%;
+    display: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0 25%, #000 80%);
+    mask-image: linear-gradient(180deg, transparent 0 25%, #000 80%);
+  }
+}
+.hero-map .hm-grid path { stroke: rgb(143 184 255 / 9%); stroke-width: 1; }
+.hero-map .hm-casing { fill: none; stroke: #07122a; stroke-width: 15; stroke-linecap: round; }
+.hero-map .hm-track { fill: none; stroke-width: 9; stroke-linecap: round; color: var(--kc); }
+.hero-map .hm-ferry { stroke-width: 5; stroke-dasharray: 12 9; }
+.hero-map .hm-rider { fill: none; stroke: none; color: #fff; }
+.hero-map .lu-flowdot { fill: #fff; stroke: var(--navy); stroke-width: 2; filter: drop-shadow(0 0 6px rgb(255 255 255 / 70%)); }
+.hero-map .hm-line { color: var(--kc); }
+.hero-map .hm-label { fill: #b9c6dc; font: 600 15px var(--display); letter-spacing: 0.06em; text-transform: uppercase; }
+.hero-map .hm-stop { fill: #fff; stroke: #07122a; stroke-width: 3; }
+.hero-map .hub .hm-stop { stroke: var(--taxi); stroke-width: 3.5; }
+.hero-map .hm-halo { fill: none; stroke: var(--taxi); stroke-width: 2; opacity: 0.7; }
+
+/* ---- cards and stats */
+.stat strong { color: var(--kc-ink, var(--ink)); font-size: 2.6rem; }
+.feature strong { font-family: var(--display); font-size: 1.3rem; }
+.card { border-radius: var(--radius); }
+.card.feature { border-top: 5px solid var(--kc, var(--line)); }
+
+/* ---- ambient sky behind every page (living-ui), kept faint on paper */
+canvas[data-universe~="ambient"] { opacity: 0.35; }
+:root[data-theme="dark"] canvas[data-universe~="ambient"] { opacity: 0.9; }
+
+/* ---- docs: route-line accent on the active sidebar item and h2 rules */
+.sidebar-link.active { box-shadow: inset 4px 0 0 var(--taxi); }
+.doc-article h2 { border-bottom: 3px solid var(--line); padding-bottom: 6px; }
+.doc-article h2::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 10px; border-radius: 50%; background: var(--surface); border: 3px solid var(--sky); vertical-align: 0.05em; }
+.route-glyph.lost { width: 96px; height: 96px; margin: 0 auto 8px; display: block; }

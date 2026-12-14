@@ -60,7 +60,7 @@ The [operations guide](docs/operations.md) lists every target and environment va
 | `evals` | Python evaluator: independent oracle, HTTP runner, cases, gates and report |
 | `e2e` | Playwright browser journey and the worker crash-recovery script |
 | `ops` | Notes on the container stack |
-| `docs`, `docs-site` | This documentation, and the Astro site that renders it |
+| `docs`, `website` | This documentation, and the Astro site that publishes it |
 | `evidence` | Saved command output, screenshots and reports from each verification run |
 | `Makefile`, `compose.yaml`, `Dockerfile` | Entry points, local topology, image build |
 
@@ -122,7 +122,7 @@ The 25 gold-candidate trips are not yet frozen as a release suite: a reviewer st
 | [Progress log](progress.md) | Dated build timeline and decisions |
 | [Original vision](Ideation.md) | The design brief the project started from |
 
-To browse the docs as a website: `cd docs-site && npm ci && npm run dev`.
+The documentation site is published at **https://abhikanap.github.io/Travel-Planner/** (rebuilt by [the docs workflow](.github/workflows/docs-site.yml) on every push to `main`). To browse it locally: `make docs-dev`, or `cd website && npm ci && npm run dev`.
 
 ## Licence
 

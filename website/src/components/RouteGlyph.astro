@@ -1,0 +1,30 @@
+---
+// Travel Planner's own sigil: a small transit-route line with stations and a taxi-yellow rider that travels it
+// (living-ui `data-flow-dot`). `shape` picks the route; `tint` colours the line (palette name). `logo` draws the
+// framed brand mark used in the header and favicon.
+interface Props {
+  shape?: "line" | "loop" | "fork" | "zigzag" | "step" | "wave" | "logo";
+  tint?: string;
+  class?: string;
+  dur?: number;
+}
+const { shape = "line", tint, class: cls = "route-glyph", dur = 2.4 } = Astro.props;
+
+const ROUTES: Record<string, { d: string; stations: [number, number][]; extra?: string }> = {
+  line: { d: "M6 24H42", stations: [[6, 24], [24, 24], [42, 24]] },
+  loop: { d: "M9 36C9 10 39 10 39 36", stations: [[9, 36], [24, 16.5], [39, 36]] },
+  fork: { d: "M6 34H20C29 34 29 13 42 13", stations: [[6, 34], [20, 34], [42, 13]], extra: "M20 34H42" },
+  zigzag: { d: "M6 37L17 20L29 30L42 11", stations: [[6, 37], [17, 20], [29, 30], [42, 11]] },
+  step: { d: "M6 36H20V13H42", stations: [[6, 36], [20, 24.5], [42, 13]] },
+  wave: { d: "M6 28C13 17 20 39 27 28C32 20 37 21 42 25", stations: [[6, 28], [42, 25]] },
+  logo: { d: "M10 33H20C27 33 27 15 38 15", stations: [[10, 33], [38, 15]], extra: "M20 33H38" },
+};
+const r = ROUTES[shape] ?? ROUTES.line;
+---
+
+<svg class:list={[cls, tint && `t-${tint}`, `rg-${shape}`]} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+  {shape === "logo" && <rect x="1" y="1" width="46" height="46" rx="13" class="rg-frame" />}
+  {r.extra && <path d={r.extra} class="rg-line rg-branch" />}
+  <path d={r.d} class="rg-line" stroke="currentColor" data-flow-dot="3.4" data-flow-dur={dur} />
+  {r.stations.map(([x, y], i) => <circle cx={x} cy={y} r={i === 0 ? 3.6 : 3} class="rg-station" />)}
+</svg>

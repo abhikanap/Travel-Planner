@@ -1,0 +1,41 @@
+---
+// The landing hero's living route map: one line per borough the gold set covers, riders travelling each line
+// (living-ui data-flow-dot), haloed interchange stations, and the Staten Island ferry as a flowing dashed crossing.
+// Decorative only (aria-hidden); masked to the right of the hero copy in travel-planner.css.
+const LINES = [
+  { id: "mn", name: "Manhattan", tint: "lemon", d: "M300 40C300 120 300 170 300 250", dur: 5.2, label: [288, 52], end: true },
+  { id: "bk", name: "Brooklyn", tint: "coral", d: "M300 250C330 300 390 320 470 340", dur: 6.1, label: [478, 344] },
+  { id: "qn", name: "Queens", tint: "lilac", d: "M300 170C370 170 430 140 540 120", dur: 5.6, label: [470, 106] },
+  { id: "bx", name: "Bronx", tint: "lime", d: "M300 100C340 70 390 40 470 30", dur: 4.8, label: [478, 34] },
+  { id: "si", name: "Staten Island", tint: "sky", d: "M300 250C270 300 240 335 190 385", dur: 7, label: [176, 412], ferry: true, end: true },
+];
+const STATIONS: [number, number, boolean][] = [
+  [300, 40, false], [300, 100, true], [300, 170, true], [300, 250, true],
+  [470, 30, false], [540, 120, false], [470, 340, false], [190, 385, false], [385, 314, false], [410, 150, false],
+];
+---
+
+<svg class="hero-map" viewBox="0 0 600 420" preserveAspectRatio="xMaxYMid meet" aria-hidden="true" focusable="false">
+  <g class="hm-grid">
+    {Array.from({ length: 7 }, (_, i) => <path d={`M0 ${i * 70}H600`} />)}
+    {Array.from({ length: 9 }, (_, i) => <path d={`M${i * 75} 0V420`} />)}
+  </g>
+  {
+    LINES.map((l) => (
+      <g class={`hm-line t-${l.tint}`}>
+        <path d={l.d} class="hm-casing" />
+        <path d={l.d} class:list={["hm-track", { "hm-ferry": l.ferry }]} stroke="currentColor" data-flow={l.ferry ? "" : undefined} />
+        <path d={l.d} class="hm-rider" stroke="currentColor" data-flow-dot="7" data-flow-dur={l.dur} />
+        <text x={l.label[0]} y={l.label[1]} class="hm-label" text-anchor={l.end ? "end" : "start"}>{l.name}</text>
+      </g>
+    ))
+  }
+  {
+    STATIONS.map(([x, y, hub]) => (
+      <g class:list={["hm-station", { hub }]}>
+        {hub && <circle cx={x} cy={y} r="14" class="hm-halo" data-halo />}
+        <circle cx={x} cy={y} r={hub ? 8 : 6} class="hm-stop" />
+      </g>
+    ))
+  }
+</svg>

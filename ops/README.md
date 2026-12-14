@@ -48,7 +48,7 @@ docker compose -p <project> start worker         # back to the fixture profile
 ## Image notes
 
 * Build stages: `rust:1-bookworm` (BuildKit cache mounts for the cargo registry, git and `target/`) → `node:24-bookworm-slim` (`npm ci && npm run build`; the type check reads `contracts/examples`) → `debian:bookworm-slim` runtime with `ca-certificates`, `curl` (healthcheck) and `tini`.
-* `.dockerignore` keeps `target/`, `node_modules/`, `.claude/`, `evidence/`, `docs/`, `docs-site/`, `e2e/` and `.env*` out of the build context.
+* `.dockerignore` keeps `target/`, `node_modules/`, `.claude/`, `evidence/`, `docs/`, `website/`, `e2e/` and `.env*` out of the build context.
 * Runtime paths are set with environment variables: `TP_WEB_DIST=/app/apps/web/dist`, `TP_FIXTURES_DIR=/app/fixtures/nyc/v1` and `TP_MODEL_REPLAY_DIR=/app/fixtures/model-replay/nyc-v1`.
 * `TP_API_ADDR=0.0.0.0:8080` inside the container, so `tp-api` logs its single-owner non-loopback warning. The host port is still loopback only.
 

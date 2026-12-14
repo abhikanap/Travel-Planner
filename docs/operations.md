@@ -168,6 +168,25 @@ For a stack on non-default ports, pass the same `TP_PROJECT` and `TP_DB_PORT`. `
 
 One image built from the root `Dockerfile`, about 150 MB, carries `tp-api`, `tp-worker`, `tp-admin`, the UI bundle, the fixtures, the registry and the migrations. The Compose `command` picks the binary. It runs as the non-root user `tp` (uid 10001) with `tini` as PID 1. Build stages: `rust:1-bookworm` with BuildKit cache mounts, `node:24-bookworm-slim` for the UI, and a `debian:bookworm-slim` runtime. `.dockerignore` keeps `target/`, `node_modules/`, `evidence/`, `docs/`, `docs-site/`, `e2e/` and `.env*` out of the build context. More detail is in [ops/README.md](../ops/README.md).
 
+## Documentation site
+
+`website/` is an Astro site that renders every page in `docs/` under `/docs/<page>/`, with a landing page built from
+`website/src/lib/site.ts` (copy, navigation, feature cards and stats). Links between docs pages become site routes;
+links to other repository files (code, evidence, `progress.md`) point at the repository on GitHub.
+
+| Command | What it does |
+| --- | --- |
+| `make docs-dev` | Local preview at http://localhost:4321/ |
+| `make docs` | `astro check` + static build into `website/dist/`, then the link and anchor check |
+| `cd website && npm run check-links` | After a build: every internal link and `#anchor` resolves |
+
+Build variables: `SITE_BASE` (path prefix, default `/`; GitHub Pages uses `/Travel-Planner/`) and `DOCS_REPO_URL`
+(where links to repository files point; defaults to this repository on GitHub).
+
+[`.github/workflows/docs-site.yml`](../.github/workflows/docs-site.yml) builds, link-checks and deploys the site to
+GitHub Pages on every push to `main` and on manual dispatch. The published site is
+https://abhikanap.github.io/Travel-Planner/.
+
 ## Troubleshooting
 
 | Symptom | Cause and fix |
