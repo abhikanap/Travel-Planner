@@ -1,0 +1,23 @@
+$ TP_REQUIRE_DB=1 cargo test -p tp-store --test jobs
+warning: workspace (manifest) generated 3 warnings
+   Compiling tp-store v0.1.0 (<repo>/../worktrees/agent-a6cd558bc9b8e4b04/crates/store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.61s
+     Running tests/jobs.rs (target/debug/build/tp-store/90ecc164b0bf09e6/out/jobs-90ecc164b0bf09e6)
+
+running 13 tests
+test heartbeat_fails_after_cancel_or_delete ... ok
+test heartbeat_extends_lease ... ok
+test commit_is_atomic_variants_and_terminal_event_together ... ok
+test claim_sets_lease_and_deadline_and_emits_nothing ... ok
+test canceled_run_rejects_commit_and_gets_zero_variants ... ok
+test non_retryable_error_fails_immediately ... ok
+test fenced_events_are_gapless_and_carry_attempt ... ok
+test stale_token_cannot_append_or_commit_after_reclaim ... ok
+test sweeper_fails_runs_past_the_deadline ... ok
+test zero_variant_commit_completes_with_reasons ... ok
+test two_concurrent_claimers_never_get_the_same_run ... ok
+test sweeper_requeues_expired_lease_then_fails_after_three_attempts ... ok
+test fail_or_requeue_retries_then_fails_at_limit ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.29s
+

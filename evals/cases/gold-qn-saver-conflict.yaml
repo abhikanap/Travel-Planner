@@ -1,0 +1,13 @@
+case_id: gold-qn-saver-conflict
+split: gold-candidate
+requirements: [TP-06]
+clock: "2026-12-13T15:00:00-05:00"
+dataset: nyc-offers/v1
+mode: policy
+critical: true
+borough: Queens
+source: fixtures/nyc/v1/scenarios/queens.json case gold-qn-saver-conflict (run made from gold-qn-bags so the offer belongs to it)
+input_ref: scenario:queens/gold-qn-bags
+expect:
+  policy:
+    - {offer_id: off-qn-air-saver, question: "What would it cost to cancel?", scenario_time_local: "2027-02-10T12:00", status: conflict, penalty_minor: null, clause_ids: [cl-air-saver-24h, cl-air-saver-nonrefundable]}

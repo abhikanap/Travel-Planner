@@ -1,0 +1,52 @@
+---
+import LifecyclePlayback from "../components/LifecyclePlayback.astro";
+export async function getStaticPaths() {
+  const pages = import.meta.glob(["../../../README.md", "../../../Ideation.md", "../../../progress.md", "../../../docs/*.md"]);
+  return Promise.all(Object.entries(pages).map(async ([path, load]) => {
+    const slug = path.split("/").pop().replace(/\.md$/, "");
+    const { Content, getHeadings } = await load();
+    return { params: { guide: slug === "README" ? undefined : slug.toLowerCase() }, props: { Content, headings: getHeadings() } };
+  }));
+}
+const { Content, headings } = Astro.props;
+const sections = [
+  ["/", "Overview"], ["/product/", "Product"], ["/architecture/", "Architecture"],
+  ["/lifecycle/", "Execution lifecycle"], ["/contracts/", "Storage and API"], ["/operations/", "Operations"],
+  ["/evaluation/", "Evaluation"], ["/evidence/", "Travel data and evidence"], ["/delivery/", "Delivery"],
+  ["/progress/", "Progress log"], ["/ideation/", "Original vision"]
+];
+const title = headings.find(h => h.depth === 1)?.text ?? "Travel Planner";
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title} · Travel Planner</title></head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a href="/">Travel Planner</a><span>Local-first NYC trip planner · documentation</span></header>
+<div class="layout"><nav aria-label="Documentation pages">{sections.map(([url,label]) => <a href={url} aria-current={Astro.url.pathname === url ? "page" : undefined}>{label}</a>)}</nav>
+<main id="content"><Content />{Astro.params.guide === "lifecycle" && <LifecyclePlayback />}</main></div>
+<script>
+  const blocks = document.querySelectorAll("pre > code.language-mermaid");
+  if (blocks.length) {
+    const { default: mermaid } = await import("mermaid");
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "neutral" });
+    for (const [index, code] of Array.from(blocks).entries()) {
+      try {
+        const { svg } = await mermaid.render("diagram-" + index, code.textContent ?? "");
+        const figure = document.createElement("figure");
+        figure.innerHTML = svg;
+        code.parentElement?.replaceWith(figure);
+      } catch { /* The readable diagram source remains available. */ }
+    }
+  }
+</script>
+<style is:global>
+:root{font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;color:#172f38;background:#fff;font-size:16px}
+*{box-sizing:border-box}body{margin:0}header{padding:1rem 5vw;background:#133d3b;color:white;display:flex;align-items:baseline;gap:1.2rem;flex-wrap:wrap}
+header a{font:700 1.45rem Georgia,serif;color:white;text-decoration:none}header span{color:#d7ede4}.layout{max-width:1380px;margin:auto;display:grid;grid-template-columns:13rem minmax(0,1fr);gap:3rem;padding:2.5rem 4vw 6rem}
+nav{display:flex;flex-direction:column;align-items:stretch;gap:.2rem;align-self:start;position:sticky;top:1rem}nav a{border-radius:4px;padding:.45rem .7rem;text-decoration:none}nav a[aria-current]{background:#e1f1e9;color:#103e38;font-weight:700}
+a{color:#065e56;text-underline-offset:.18em}a:hover{text-decoration:underline}main{min-width:0;max-width:1000px;line-height:1.6}h1,h2,h3{line-height:1.2;color:#173e3a;text-wrap:balance}h1{font:700 clamp(2rem,4vw,3.15rem)/1.1 Georgia,serif;margin:.2rem 0 1.4rem}h2{margin-top:2.3rem;font-size:1.5rem}
+table{border-collapse:collapse;display:block;overflow:auto;font-size:.94rem;margin:1rem 0}th,td{padding:.65rem .75rem;text-align:left;vertical-align:top;border-bottom:1px solid #d6e2dc}th{background:#e8f1eb}img{max-width:100%;height:auto}pre,figure{overflow:auto;margin:1rem 0;padding:1rem;background:#f4f7f5;border-radius:5px}figure svg{display:block;margin:auto}code{overflow-wrap:anywhere}.skip{position:absolute;left:-10000px}.skip:focus{left:1rem;top:.5rem;background:white;padding:.5rem}
+@media(max-width:760px){.layout{display:block;padding:1rem}.layout nav{position:static;flex-direction:row;flex-wrap:wrap;border-bottom:1px solid #d4e0da;margin-bottom:1.5rem;padding-bottom:.7rem;font-size:.88rem}nav a{padding:.3rem .5rem}th,td{min-width:8rem}header{padding:.8rem 1rem}}
+@media print{nav,header,.skip{display:none}.layout{display:block;padding:0}table{display:table}pre,figure{break-inside:avoid}}
+</style></body></html>

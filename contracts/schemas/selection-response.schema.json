@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-planner.example/contracts/schemas/selection-response.schema.json",
+  "title": "SelectionResponse",
+  "description": "200 body of PUT and GET /api/v1/trips/{trip_id}/selection. PUT returns at least the four required fields. GET additionally returns the saved variant snapshot (amounts as saved, never repriced) and the offer IDs whose quotes have expired since.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["trip_id", "run_id", "variant_id", "revision"],
+  "properties": {
+    "trip_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "run_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "variant_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "saved_at": { "$ref": "common.schema.json#/$defs/instant" },
+    "variant": { "$ref": "variants-result.schema.json#/$defs/variant" },
+    "expired_offer_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/id" }
+    }
+  }
+}

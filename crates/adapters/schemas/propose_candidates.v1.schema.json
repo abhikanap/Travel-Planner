@@ -1,0 +1,31 @@
+{
+  "title": "propose_candidates v1 output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ranking", "abstain", "rationale"],
+  "properties": {
+    "ranking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "balanced", "flexible_comfort", "interest_led"],
+      "properties": {
+        "value": { "type": ["string", "null"] },
+        "balanced": { "type": ["string", "null"] },
+        "flexible_comfort": { "type": ["string", "null"] },
+        "interest_led": { "type": ["string", "null"] }
+      }
+    },
+    "abstain": { "type": "boolean" },
+    "rationale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "balanced", "flexible_comfort", "interest_led"],
+      "properties": {
+        "value": { "type": ["string", "null"] },
+        "balanced": { "type": ["string", "null"] },
+        "flexible_comfort": { "type": ["string", "null"] },
+        "interest_led": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

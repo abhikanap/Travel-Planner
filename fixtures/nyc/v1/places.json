@@ -1,0 +1,2267 @@
+[
+  {
+    "id": "pl-airport-jfk",
+    "name": "JFK Airport Terminal 4 (arrivals)",
+    "kind": "airport",
+    "borough": "Queens",
+    "category": null,
+    "setting": "indoor",
+    "duration_min": 0,
+    "reservation": "not_required",
+    "cost_basis": "n/a",
+    "cost_minor": 0,
+    "step_free": true,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [],
+    "timed_entry": null,
+    "lat": 40.6441,
+    "lon": -73.7822,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "JFK Airport Terminal 4 (arrivals), Queens, New York, NY",
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "pl-airport-lga",
+    "name": "LaGuardia Airport Terminal B (arrivals)",
+    "kind": "airport",
+    "borough": "Queens",
+    "category": null,
+    "setting": "indoor",
+    "duration_min": 0,
+    "reservation": "not_required",
+    "cost_basis": "n/a",
+    "cost_minor": 0,
+    "step_free": true,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [],
+    "timed_entry": null,
+    "lat": 40.774,
+    "lon": -73.872,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "LaGuardia Airport Terminal B (arrivals), Queens, New York, NY",
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "pl-hotel-midtown",
+    "name": "Harbor Lantern Hotel (fictional)",
+    "kind": "lodging",
+    "borough": "Manhattan",
+    "category": null,
+    "setting": "indoor",
+    "duration_min": 0,
+    "reservation": "required",
+    "cost_basis": "see lodging offers",
+    "cost_minor": 0,
+    "step_free": true,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [],
+    "timed_entry": null,
+    "lat": 40.754,
+    "lon": -73.984,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Harbor Lantern Hotel (fictional), Manhattan, New York, NY",
+    "source_id": "src-hotel-fixture"
+  },
+  {
+    "id": "pl-qn-inn",
+    "name": "Flushing Garden Inn (fictional)",
+    "kind": "lodging",
+    "borough": "Queens",
+    "category": null,
+    "setting": "indoor",
+    "duration_min": 0,
+    "reservation": "required",
+    "cost_basis": "see lodging offers",
+    "cost_minor": 0,
+    "step_free": true,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [],
+    "timed_entry": null,
+    "lat": 40.759,
+    "lon": -73.83,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Flushing Garden Inn (fictional), Queens, New York, NY",
+    "source_id": "src-hotel-fixture"
+  },
+  {
+    "id": "pl-mn-ferry-terminal",
+    "name": "Whitehall Harbor Ferry Terminal (fictional)",
+    "kind": "terminal",
+    "borough": "Manhattan",
+    "category": null,
+    "setting": "indoor",
+    "duration_min": 0,
+    "reservation": "not_required",
+    "cost_basis": "free crossing",
+    "cost_minor": 0,
+    "step_free": true,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [],
+    "timed_entry": null,
+    "lat": 40.7013,
+    "lon": -74.0132,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Whitehall Harbor Ferry Terminal (fictional), Manhattan, New York, NY",
+    "source_id": "src-ferry-fixture"
+  },
+  {
+    "id": "pl-si-ferry-terminal",
+    "name": "St. George Harbor Ferry Terminal (fictional)",
+    "kind": "terminal",
+    "borough": "Staten Island",
+    "category": null,
+    "setting": "indoor",
+    "duration_min": 0,
+    "reservation": "not_required",
+    "cost_basis": "free crossing",
+    "cost_minor": 0,
+    "step_free": true,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [],
+    "timed_entry": null,
+    "lat": 40.6437,
+    "lon": -74.0736,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "St. George Harbor Ferry Terminal (fictional), Staten Island, New York, NY",
+    "source_id": "src-ferry-fixture"
+  },
+  {
+    "id": "pl-museum-main",
+    "name": "Meridian Museum of Natural Wonders (fictional)",
+    "kind": "poi",
+    "borough": "Manhattan",
+    "category": "museum",
+    "setting": "indoor",
+    "duration_min": 60,
+    "reservation": "required",
+    "cost_basis": "per party timed ticket: 2 adults x 30.00 + 1 child x 15.00",
+    "cost_minor": 7500,
+    "step_free": true,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [
+      {
+        "date": "2027-01-16",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-01-17",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-02-13",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-02-14",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-02-20",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-02-21",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-13",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-04-10",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-05-15",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-05-16",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2026-12-14",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-14",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-15",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-20",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-26",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-27",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-28",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-04-17",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-04-18",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-04-24",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-04-25",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-05-22",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-06-29",
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-06-30",
+        "open": "09:00",
+        "close": "17:00"
+      }
+    ],
+    "timed_entry": "09:30",
+    "lat": 40.7813,
+    "lon": -73.974,
+    "review_based": false,
+    "photo": {
+      "file": "photos/pl-museum-main.svg",
+      "credit": "Travel Planner project (synthetic illustration)",
+      "alt": "Stylised museum facade with columns and a banner",
+      "licence": "project-authored"
+    },
+    "maps_query": "Meridian Museum of Natural Wonders (fictional), Manhattan, New York, NY",
+    "source_id": "src-venue-fixture",
+    "last_entry": "16:00",
+    "interest_tags": [
+      "museum",
+      "family"
+    ]
+  },
+  {
+    "id": "pl-museum-annex",
+    "name": "Meridian Museum Annex (fictional)",
+    "kind": "poi",
+    "borough": "Manhattan",
+    "category": "museum",
+    "setting": "indoor",
+    "duration_min": 45,
+    "reservation": "not_required",
+    "cost_basis": "free with any Meridian ticket",
+    "cost_minor": 0,
+    "step_free": null,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [
+      {
+        "date": "2027-01-16",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-01-17",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-02-13",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-02-14",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-02-20",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-02-21",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-13",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-04-10",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-05-15",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-05-16",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2026-12-14",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-14",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-15",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-20",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-26",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-27",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-28",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-04-17",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-04-18",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-04-24",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-04-25",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-05-22",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-06-29",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-06-30",
+        "open": "10:00",
+        "close": "16:00"
+      }
+    ],
+    "timed_entry": null,
+    "lat": 40.782,
+    "lon": -73.9725,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Meridian Museum Annex (fictional), Manhattan, New York, NY",
+    "source_id": "src-venue-fixture",
+    "last_entry": "15:30",
+    "interest_tags": [
+      "museum"
+    ]
+  },
+  {
+    "id": "pl-lunch-veg",
+    "name": "Green Lantern Kitchen (fictional)",
+    "kind": "poi",
+    "borough": "Manhattan",
+    "category": "restaurant",
+    "setting": "indoor",
+    "duration_min": 45,
+    "reservation": "not_required",
+    "cost_basis": "estimate: 3 diners x 20.00",
+    "cost_minor": 6000,
+    "step_free": true,
+    "dietary": [
+      "vegetarian",
+      "vegan_options",
+      "kids_menu"
+    ],
+    "pet_friendly": false,
+    "opening": [
+      {
+        "date": "2027-01-16",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-01-17",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-02-13",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-02-14",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-02-20",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-02-21",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-13",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-04-10",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-05-15",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-05-16",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2026-12-14",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-14",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-15",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-20",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-26",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-27",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-28",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-04-17",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-04-18",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-04-24",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-04-25",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-05-22",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-06-29",
+        "open": "11:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-06-30",
+        "open": "11:00",
+        "close": "21:00"
+      }
+    ],
+    "timed_entry": null,
+    "lat": 40.742,
+    "lon": -73.993,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Green Lantern Kitchen (fictional), Manhattan, New York, NY",
+    "source_id": "src-dining-fixture"
+  },
+  {
+    "id": "pl-rest-plaza",
+    "name": "Quiet Court Garden Plaza (fictional)",
+    "kind": "poi",
+    "borough": "Manhattan",
+    "category": "outdoor",
+    "setting": "outdoor",
+    "duration_min": 30,
+    "reservation": "not_required",
+    "cost_basis": "free",
+    "cost_minor": 0,
+    "step_free": true,
+    "dietary": null,
+    "pet_friendly": true,
+    "opening": [
+      {
+        "date": "2027-01-16",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-01-17",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-02-13",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-02-14",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-02-20",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-02-21",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-03-13",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-04-10",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-05-15",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-05-16",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2026-12-14",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-03-14",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-03-15",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-03-20",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-03-26",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-03-27",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-03-28",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-04-17",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-04-18",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-04-24",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-04-25",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-05-22",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-06-29",
+        "open": "07:00",
+        "close": "20:00"
+      },
+      {
+        "date": "2027-06-30",
+        "open": "07:00",
+        "close": "20:00"
+      }
+    ],
+    "timed_entry": null,
+    "lat": 40.7423,
+    "lon": -73.9925,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Quiet Court Garden Plaza (fictional), Manhattan, New York, NY",
+    "source_id": "src-venue-fixture",
+    "rest_spot": true
+  },
+  {
+    "id": "pl-mn-show",
+    "name": "Starlight Theatre: 'The Lighthouse Keeper' (fictional)",
+    "kind": "poi",
+    "borough": "Manhattan",
+    "category": "show",
+    "setting": "indoor",
+    "duration_min": 150,
+    "reservation": "required",
+    "cost_basis": "3 seats x 89.00",
+    "cost_minor": 26700,
+    "step_free": true,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [
+      {
+        "date": "2027-01-16",
+        "open": "19:00",
+        "close": "21:30"
+      },
+      {
+        "date": "2027-02-20",
+        "open": "19:00",
+        "close": "21:30"
+      },
+      {
+        "date": "2027-04-17",
+        "open": "19:00",
+        "close": "21:30"
+      }
+    ],
+    "timed_entry": "19:00",
+    "lat": 40.759,
+    "lon": -73.986,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Starlight Theatre: 'The Lighthouse Keeper' (fictional), Manhattan, New York, NY",
+    "source_id": "src-venue-fixture",
+    "last_entry": "19:00"
+  },
+  {
+    "id": "pl-mn-gallery-late",
+    "name": "Lumen Gallery (fictional)",
+    "kind": "poi",
+    "borough": "Manhattan",
+    "category": "museum",
+    "setting": "indoor",
+    "duration_min": 60,
+    "reservation": "required",
+    "cost_basis": "3 tickets x 20.00",
+    "cost_minor": 6000,
+    "step_free": true,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [
+      {
+        "date": "2027-02-20",
+        "open": "10:00",
+        "close": "16:00"
+      }
+    ],
+    "timed_entry": null,
+    "lat": 40.748,
+    "lon": -74.005,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Lumen Gallery (fictional), Manhattan, New York, NY",
+    "source_id": "src-venue-fixture",
+    "last_entry": "15:00"
+  },
+  {
+    "id": "pl-bk-park",
+    "name": "Greenmeadow Park (fictional)",
+    "kind": "poi",
+    "borough": "Brooklyn",
+    "category": "outdoor",
+    "setting": "outdoor",
+    "duration_min": 90,
+    "reservation": "not_required",
+    "cost_basis": "free",
+    "cost_minor": 0,
+    "step_free": true,
+    "dietary": null,
+    "pet_friendly": true,
+    "opening": [
+      {
+        "date": "2027-01-16",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-01-17",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-02-13",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-02-14",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-02-20",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-02-21",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-13",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-04-10",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-05-15",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-05-16",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2026-12-14",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-14",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-15",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-20",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-26",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-27",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-28",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-04-17",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-04-18",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-04-24",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-04-25",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-05-22",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-06-29",
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-06-30",
+        "open": "06:00",
+        "close": "21:00"
+      }
+    ],
+    "timed_entry": null,
+    "lat": 40.662,
+    "lon": -73.969,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Greenmeadow Park (fictional), Brooklyn, New York, NY",
+    "source_id": "src-venue-fixture",
+    "slow_pace": true
+  },
+  {
+    "id": "pl-bk-veg-cafe",
+    "name": "Sprout & Stone Cafe (fictional)",
+    "kind": "poi",
+    "borough": "Brooklyn",
+    "category": "restaurant",
+    "setting": "indoor",
+    "duration_min": 50,
+    "reservation": "not_required",
+    "cost_basis": "estimate: 3 diners x 18.00",
+    "cost_minor": 5400,
+    "step_free": true,
+    "dietary": [
+      "vegetarian",
+      "vegan_options"
+    ],
+    "pet_friendly": false,
+    "opening": [
+      {
+        "date": "2027-01-16",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-01-17",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-02-13",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-02-14",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-02-20",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-02-21",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-13",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-04-10",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-05-15",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-05-16",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2026-12-14",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-14",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-15",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-20",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-26",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-27",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-28",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-04-17",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-04-18",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-04-24",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-04-25",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-05-22",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-06-29",
+        "open": "11:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-06-30",
+        "open": "11:00",
+        "close": "16:00"
+      }
+    ],
+    "timed_entry": null,
+    "lat": 40.665,
+    "lon": -73.98,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Sprout & Stone Cafe (fictional), Brooklyn, New York, NY",
+    "source_id": "src-dining-fixture",
+    "meal_slots": [
+      "lunch"
+    ]
+  },
+  {
+    "id": "pl-bk-hearth",
+    "name": "Hearthside Tavern (fictional)",
+    "kind": "poi",
+    "borough": "Brooklyn",
+    "category": "restaurant",
+    "setting": "indoor",
+    "duration_min": 75,
+    "reservation": "unknown",
+    "cost_basis": "estimate: 3 diners x 28.00",
+    "cost_minor": 8400,
+    "step_free": true,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [
+      {
+        "date": "2027-01-16",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-01-17",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-02-13",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-02-14",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-02-20",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-02-21",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-03-13",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-04-10",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-05-15",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-05-16",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2026-12-14",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-03-14",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-03-15",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-03-20",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-03-26",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-03-27",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-03-28",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-04-17",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-04-18",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-04-24",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-04-25",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-05-22",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-06-29",
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-06-30",
+        "open": "17:00",
+        "close": "22:00"
+      }
+    ],
+    "timed_entry": null,
+    "lat": 40.678,
+    "lon": -73.979,
+    "review_based": true,
+    "photo": null,
+    "maps_query": "Hearthside Tavern (fictional), Brooklyn, New York, NY",
+    "source_id": "src-reviews-fixture",
+    "review_snippet": "Cozy and unhurried; great for a slow family dinner. (synthetic review)",
+    "meal_slots": [
+      "dinner"
+    ]
+  },
+  {
+    "id": "pl-bk-lantern",
+    "name": "Riverside Lantern Walk (fictional winter festival)",
+    "kind": "poi",
+    "borough": "Brooklyn",
+    "category": "occasion",
+    "setting": "outdoor",
+    "duration_min": 60,
+    "reservation": "required",
+    "cost_basis": "3 tickets x 15.00",
+    "cost_minor": 4500,
+    "step_free": true,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [
+      {
+        "date": "2027-03-13",
+        "open": "17:00",
+        "close": "21:00"
+      }
+    ],
+    "timed_entry": null,
+    "lat": 40.702,
+    "lon": -73.996,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Riverside Lantern Walk (fictional winter festival), Brooklyn, New York, NY",
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "pl-bk-wonder-park",
+    "name": "Boardwalk Wonder Park (fictional)",
+    "kind": "poi",
+    "borough": "Brooklyn",
+    "category": "theme_park",
+    "setting": "outdoor",
+    "duration_min": 180,
+    "reservation": "not_required",
+    "cost_basis": "ride pass 3 x 40.00",
+    "cost_minor": 12000,
+    "step_free": true,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [
+      {
+        "date": "2027-04-10",
+        "open": "11:00",
+        "close": "19:00"
+      },
+      {
+        "date": "2027-05-15",
+        "open": "11:00",
+        "close": "19:00"
+      },
+      {
+        "date": "2027-05-16",
+        "open": "11:00",
+        "close": "19:00"
+      },
+      {
+        "date": "2027-05-22",
+        "open": "11:00",
+        "close": "19:00"
+      }
+    ],
+    "timed_entry": null,
+    "lat": 40.575,
+    "lon": -73.98,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Boardwalk Wonder Park (fictional), Brooklyn, New York, NY",
+    "source_id": "src-venue-fixture",
+    "seasonal_note": "Closed January-March"
+  },
+  {
+    "id": "pl-qn-science",
+    "name": "Queens Hall of Wonders (fictional)",
+    "kind": "poi",
+    "borough": "Queens",
+    "category": "museum",
+    "setting": "indoor",
+    "duration_min": 90,
+    "reservation": "not_required",
+    "cost_basis": "3 tickets x 20.00",
+    "cost_minor": 6000,
+    "step_free": true,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [
+      {
+        "date": "2027-01-16",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-01-17",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-02-13",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-02-14",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-02-20",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-02-21",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-13",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-04-10",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-05-15",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-05-16",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2026-12-14",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-14",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-15",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-20",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-26",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-27",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-28",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-04-17",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-04-18",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-04-24",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-04-25",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-05-22",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-06-29",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-06-30",
+        "open": "10:00",
+        "close": "17:00"
+      }
+    ],
+    "timed_entry": null,
+    "lat": 40.747,
+    "lon": -73.852,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Queens Hall of Wonders (fictional), Queens, New York, NY",
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "pl-qn-food-hall",
+    "name": "Main Street Night Market Hall (fictional)",
+    "kind": "poi",
+    "borough": "Queens",
+    "category": "restaurant",
+    "setting": "mixed",
+    "duration_min": 60,
+    "reservation": "not_required",
+    "cost_basis": "estimate: 3 diners x 15.00",
+    "cost_minor": 4500,
+    "step_free": true,
+    "dietary": [
+      "vegetarian",
+      "halal"
+    ],
+    "pet_friendly": false,
+    "opening": [
+      {
+        "date": "2027-01-16",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-01-17",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-02-13",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-02-14",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-02-20",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-02-21",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-03-13",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-04-10",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-05-15",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-05-16",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2026-12-14",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-03-14",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-03-15",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-03-20",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-03-26",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-03-27",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-03-28",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-04-17",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-04-18",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-04-24",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-04-25",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-05-22",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-06-29",
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "date": "2027-06-30",
+        "open": "11:00",
+        "close": "22:00"
+      }
+    ],
+    "timed_entry": null,
+    "lat": 40.758,
+    "lon": -73.83,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Main Street Night Market Hall (fictional), Queens, New York, NY",
+    "source_id": "src-dining-fixture"
+  },
+  {
+    "id": "pl-qn-rink",
+    "name": "Meadow Lake Skate Rink (fictional)",
+    "kind": "poi",
+    "borough": "Queens",
+    "category": "outdoor",
+    "setting": "outdoor",
+    "duration_min": 60,
+    "reservation": "not_required",
+    "cost_basis": "skate rental 3 x 12.00",
+    "cost_minor": 3600,
+    "step_free": false,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [
+      {
+        "date": "2027-01-16",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-01-17",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-02-13",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-02-14",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-02-20",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-02-21",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-03-13",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-04-10",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-05-15",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-05-16",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2026-12-14",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-03-14",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-03-15",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-03-20",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-03-26",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-03-27",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-03-28",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-04-17",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-04-18",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-04-24",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-04-25",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-05-22",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-06-29",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-06-30",
+        "open": "10:00",
+        "close": "18:00"
+      }
+    ],
+    "timed_entry": null,
+    "lat": 40.74,
+    "lon": -73.84,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Meadow Lake Skate Rink (fictional), Queens, New York, NY",
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "pl-bx-wildlife",
+    "name": "Northwood Wildlife Park (fictional)",
+    "kind": "poi",
+    "borough": "Bronx",
+    "category": "outdoor",
+    "setting": "mixed",
+    "duration_min": 180,
+    "reservation": "required",
+    "cost_basis": "timed entry 2 x 42.00 + 1 x 30.00, plus 6.00 reservation fee per booking",
+    "cost_minor": 12000,
+    "step_free": true,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [
+      {
+        "date": "2027-01-16",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-01-17",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-02-13",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-02-14",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-02-20",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-02-21",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-13",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-04-10",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-05-15",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-05-16",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2026-12-14",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-14",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-15",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-20",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-26",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-27",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-03-28",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-04-17",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-04-18",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-04-24",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-04-25",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-05-22",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-06-29",
+        "open": "10:00",
+        "close": "17:00"
+      },
+      {
+        "date": "2027-06-30",
+        "open": "10:00",
+        "close": "17:00"
+      }
+    ],
+    "timed_entry": "10:00",
+    "lat": 40.8506,
+    "lon": -73.8769,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Northwood Wildlife Park (fictional), Bronx, New York, NY",
+    "source_id": "src-venue-fixture",
+    "last_entry": "15:30"
+  },
+  {
+    "id": "pl-bx-orchid-show",
+    "name": "Botanic Hall Orchid Show (fictional occasion)",
+    "kind": "poi",
+    "borough": "Bronx",
+    "category": "occasion",
+    "setting": "indoor",
+    "duration_min": 75,
+    "reservation": "required",
+    "cost_basis": "3 tickets x 25.00",
+    "cost_minor": 7500,
+    "step_free": true,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [
+      {
+        "date": "2027-04-10",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-04-24",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-04-25",
+        "open": "10:00",
+        "close": "18:00"
+      }
+    ],
+    "timed_entry": null,
+    "lat": 40.8623,
+    "lon": -73.88,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Botanic Hall Orchid Show (fictional occasion), Bronx, New York, NY",
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "pl-bx-arthur-lunch",
+    "name": "Arthur Lane Trattoria (fictional)",
+    "kind": "poi",
+    "borough": "Bronx",
+    "category": "restaurant",
+    "setting": "indoor",
+    "duration_min": 60,
+    "reservation": "not_required",
+    "cost_basis": "estimate: 3 diners x 22.00",
+    "cost_minor": 6600,
+    "step_free": true,
+    "dietary": [
+      "vegetarian"
+    ],
+    "pet_friendly": false,
+    "opening": [
+      {
+        "date": "2027-01-16",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-01-17",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-02-13",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-02-14",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-02-20",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-02-21",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-13",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-04-10",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-05-15",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-05-16",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2026-12-14",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-14",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-15",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-20",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-26",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-27",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-03-28",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-04-17",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-04-18",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-04-24",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-04-25",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-05-22",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-06-29",
+        "open": "11:30",
+        "close": "21:00"
+      },
+      {
+        "date": "2027-06-30",
+        "open": "11:30",
+        "close": "21:00"
+      }
+    ],
+    "timed_entry": null,
+    "lat": 40.855,
+    "lon": -73.888,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Arthur Lane Trattoria (fictional), Bronx, New York, NY",
+    "source_id": "src-dining-fixture"
+  },
+  {
+    "id": "pl-si-greenbelt",
+    "name": "Greenbelt Ranger Trail (fictional)",
+    "kind": "poi",
+    "borough": "Staten Island",
+    "category": "outdoor",
+    "setting": "outdoor",
+    "duration_min": 140,
+    "reservation": "required",
+    "cost_basis": "guided walk 3 x 10.00",
+    "cost_minor": 3000,
+    "step_free": false,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [
+      {
+        "date": "2027-05-15",
+        "open": "14:00",
+        "close": "16:20"
+      },
+      {
+        "date": "2027-05-16",
+        "open": "14:00",
+        "close": "16:20"
+      }
+    ],
+    "timed_entry": "14:00",
+    "lat": 40.59,
+    "lon": -74.14,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Greenbelt Ranger Trail (fictional), Staten Island, New York, NY",
+    "source_id": "src-venue-fixture",
+    "weather_sensitive": true,
+    "weather_alternative": "pl-si-museum"
+  },
+  {
+    "id": "pl-si-museum",
+    "name": "Snug Cove Maritime Museum (fictional)",
+    "kind": "poi",
+    "borough": "Staten Island",
+    "category": "museum",
+    "setting": "indoor",
+    "duration_min": 75,
+    "reservation": "not_required",
+    "cost_basis": "3 tickets x 12.00",
+    "cost_minor": 3600,
+    "step_free": true,
+    "dietary": null,
+    "pet_friendly": false,
+    "opening": [
+      {
+        "date": "2027-01-16",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-01-17",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-02-13",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-02-14",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-02-20",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-02-21",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-13",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-04-10",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-05-15",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-05-16",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2026-12-14",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-14",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-15",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-20",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-26",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-27",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-03-28",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-04-17",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-04-18",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-04-24",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-04-25",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-05-22",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-06-29",
+        "open": "10:00",
+        "close": "16:00"
+      },
+      {
+        "date": "2027-06-30",
+        "open": "10:00",
+        "close": "16:00"
+      }
+    ],
+    "timed_entry": null,
+    "lat": 40.644,
+    "lon": -74.102,
+    "review_based": false,
+    "photo": null,
+    "maps_query": "Snug Cove Maritime Museum (fictional), Staten Island, New York, NY",
+    "source_id": "src-venue-fixture"
+  }
+]

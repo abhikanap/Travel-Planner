@@ -1,0 +1,22 @@
+{
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "seq": 3,
+  "version": 1,
+  "kind": "tool_finished",
+  "stage": "research",
+  "attempt": 1,
+  "at": "2026-12-13T20:00:01Z",
+  "span_id": "sp-tool-offers-1",
+  "parent_span": "sp-research-1",
+  "tool": "offers.search",
+  "duration_ms": 42,
+  "outcome": "passed",
+  "counts": {
+    "offers": 9
+  },
+  "reason_code": null,
+  "evidence_ids": [
+    "src-offers-v1"
+  ],
+  "prompt": "You are a travel planner..."
+}

@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-planner.example/contracts/schemas/variants-result.schema.json",
+  "title": "VariantsResult",
+  "description": "GET /api/v1/runs/{run_id}/variants for a completed run (TP-03, TP-04, TP-05). 0-4 variants. Present labels plus missing_labels cover exactly value, balanced, flexible_comfort, interest_led, each once (cross-field rule checked by contracts/validate.py check_variants_result). cash_total_minor sums cost lines with included_in_cash true; holds never count in cash and are summed in holds_total_minor.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "variants", "missing_labels", "warnings", "model"],
+  "properties": {
+    "run_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "variants": {
+      "type": "array",
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/variant" }
+    },
+    "missing_labels": {
+      "type": "array",
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/missing_label" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/warning" }
+    },
+    "model": { "$ref": "#/$defs/model" }
+  },
+  "$defs": {
+    "variant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "variant_id", "label", "rank", "cash_total_minor", "holds_total_minor", "currency",
+        "offer_ids", "stop_ids", "cost_lines", "days", "tradeoffs", "exclusions", "fallback"
+      ],
+      "properties": {
+        "variant_id": { "$ref": "common.schema.json#/$defs/uuid" },
+        "label": { "$ref": "common.schema.json#/$defs/label" },
+        "rank": { "type": "integer", "minimum": 1, "maximum": 4, "description": "Unique per run; follows stable label order among present labels." },
+        "cash_total_minor": { "$ref": "common.schema.json#/$defs/minor" },
+        "holds_total_minor": { "type": "integer", "minimum": 0 },
+        "currency": { "$ref": "common.schema.json#/$defs/currency" },
+        "offer_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/id" }
+        },
+        "stop_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/id" }
+        },
+        "cost_lines": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/cost_line" },
+          "description": "Ordered by party_total_minor ascending, checked_at descending, offer_id ascending (TP-03)."
+        },
+        "days": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/day" }
+        },
+        "tradeoffs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "text"],
+            "properties": {
+              "key": { "$ref": "common.schema.json#/$defs/code" },
+              "text": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["item_id", "reason"],
+            "properties": {
+              "item_id": { "$ref": "common.schema.json#/$defs/id" },
+              "reason": { "type": "string", "minLength": 1, "description": "One line, e.g. \"Step-free entry unverified.\"" },
+              "reason_code": { "$ref": "common.schema.json#/$defs/code" }
+            }
+          }
+        },
+        "fallback": { "type": "boolean", "description": "True when the deterministic ranking was used because a model proposal was absent or rejected." }
+      }
+    },
+    "cost_line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "line_id", "offer_id", "type", "title", "party_total_minor", "currency", "price_label",
+        "checked_at", "expires_at", "local_zone", "supplier_url", "included_in_cash", "parent_line_id"
+      ],
+      "properties": {
+        "line_id": { "$ref": "common.schema.json#/$defs/id" },
+        "offer_id": { "$ref": "common.schema.json#/$defs/id" },
+        "offer_version": { "type": "integer", "minimum": 1 },
+        "type": {
+          "type": "string",
+          "enum": ["transport", "lodging", "meals", "admissions", "transfers", "mandatory_fee", "hold"]
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "party_total_minor": { "$ref": "common.schema.json#/$defs/minor" },
+        "currency": { "$ref": "common.schema.json#/$defs/currency" },
+        "price_label": { "type": "string", "enum": ["quote", "estimate", "refundable_hold"] },
+        "checked_at": { "$ref": "common.schema.json#/$defs/instant" },
+        "expires_at": {
+          "oneOf": [{ "$ref": "common.schema.json#/$defs/instant" }, { "type": "null" }],
+          "description": "Quote expiry, or review-by time for an estimate. null marks the offer unverified (shown separately)."
+        },
+        "local_zone": { "$ref": "common.schema.json#/$defs/iana_zone" },
+        "supplier_url": {
+          "oneOf": [{ "$ref": "common.schema.json#/$defs/url" }, { "type": "null" }],
+          "description": "null marks the offer unverified (no handoff)."
+        },
+        "included_in_cash": { "type": "boolean" },
+        "parent_line_id": {
+          "oneOf": [{ "$ref": "common.schema.json#/$defs/id" }, { "type": "null" }],
+          "description": "Set for a hold or an itemized mandatory fee already included in its parent (counted once)."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "price_label": { "const": "refundable_hold" } } },
+          "then": { "properties": { "included_in_cash": { "const": false }, "type": { "const": "hold" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "hold" } } },
+          "then": { "properties": { "price_label": { "const": "refundable_hold" } } }
+        }
+      ]
+    },
+    "day": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "borough", "rows"],
+      "properties": {
+        "date": { "$ref": "common.schema.json#/$defs/local_date" },
+        "borough": {
+          "type": "string",
+          "enum": ["Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"]
+        },
+        "rows": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/day_row" } }
+      }
+    },
+    "day_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_local", "end_local", "timezone", "start_utc", "end_utc", "duration_min",
+        "kind", "title", "ref_id", "source_id", "maps_url"
+      ],
+      "properties": {
+        "start_local": { "$ref": "common.schema.json#/$defs/civil_time" },
+        "end_local": { "$ref": "common.schema.json#/$defs/civil_time" },
+        "timezone": { "$ref": "common.schema.json#/$defs/iana_zone" },
+        "start_utc": { "$ref": "common.schema.json#/$defs/instant" },
+        "end_utc": { "$ref": "common.schema.json#/$defs/instant" },
+        "duration_min": { "type": "integer", "minimum": 0, "description": "Derived from the UTC instants (DST-safe)." },
+        "kind": { "type": "string", "enum": ["visit", "meal", "travel", "buffer", "rest"] },
+        "title": { "type": "string", "minLength": 1 },
+        "ref_id": {
+          "oneOf": [{ "$ref": "common.schema.json#/$defs/id" }, { "type": "null" }],
+          "description": "Place, route leg or offer ID; null for unscheduled rest and plain buffers."
+        },
+        "source_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/id" }, { "type": "null" }] },
+        "maps_url": { "oneOf": [{ "$ref": "common.schema.json#/$defs/url" }, { "type": "null" }] }
+      }
+    },
+    "missing_label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "reason_code", "reason"],
+      "properties": {
+        "label": { "$ref": "common.schema.json#/$defs/label" },
+        "reason_code": {
+          "type": "string",
+          "enum": ["over_cap", "infeasible", "insufficient_evidence", "no_distinct_choice", "no_refundable_lodging"]
+        },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "warning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "$ref": "common.schema.json#/$defs/code" },
+        "message": { "type": "string" },
+        "item_id": { "$ref": "common.schema.json#/$defs/id" }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "outcome", "model_id"],
+      "properties": {
+        "profile": { "type": "string", "enum": ["fixture", "local-codex", "hosted"] },
+        "outcome": {
+          "type": "string",
+          "enum": ["ok", "timeout", "throttled", "unavailable", "refused", "invalid_output", "abstained", "not_called"],
+          "description": "Any value other than ok means every variant has fallback true."
+        },
+        "model_id": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

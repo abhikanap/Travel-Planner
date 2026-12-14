@@ -1,0 +1,635 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.10.0_1/bin/node",
+      "<repo>/e2e/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "<repo>/e2e/playwright.config.ts",
+    "rootDir": "<repo>/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "<repo>/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop-1280",
+        "name": "desktop-1280",
+        "testDir": "<repo>/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "<repo>/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-390",
+        "name": "mobile-390",
+        "testDir": "<repo>/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "<repo>/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "desktop-1280",
+        "testDir": "<repo>/e2e/tests",
+        "snapshotDir": "<repo>/e2e/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 180000,
+        "use": {
+          "baseURL": "http://127.0.0.1:8110",
+          "channel": "chrome",
+          "headless": true,
+          "timezoneId": "America/New_York",
+          "locale": "en-US",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "desktop-1280"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "<repo>/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "mobile-390",
+        "testDir": "<repo>/e2e/tests",
+        "snapshotDir": "<repo>/e2e/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 180000,
+        "use": {
+          "baseURL": "http://127.0.0.1:8110",
+          "channel": "chrome",
+          "headless": true,
+          "timezoneId": "America/New_York",
+          "locale": "en-US",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "mobile-390"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../evidence/W05a/e2e-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "journey.spec.ts",
+      "file": "journey.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "traveler journey on the real stack",
+          "file": "journey.spec.ts",
+          "line": 49,
+          "column": 6,
+          "specs": [
+            {
+              "title": "worked brief → compare → offers → itinerary → policy → select → cap → horizon",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1280",
+                  "projectName": "desktop-1280",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 22493,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[desktop-1280] notes {\"active_stage_seen\":\"brief\",\"run_state_while_active\":\"running\",\"connection_while_offline\":\"Reconnecting · last event 19:59:22\",\"reconcile\":{\"events\":20,\"deliveries\":20,\"duplicates_dropped\":0,\"via_sse\":10,\"via_poll\":10},\"model\":{\"model_id\":\"gpt-6-sol\",\"outcome\":\"ok\",\"profile\":\"fixture\"},\"offer_order\":[\"off-transfer-subway\",\"off-adm-museum\",\"off-transfer-car\",\"off-hold-flex\",\"off-meals-family\",\"off-adm-museum-program\",\"off-hotel-std\",\"off-hotel-flex\",\"off-air-bos-jfk\"],\"itinerary_rows\":15,\"reload_reconcile\":{\"events\":20,\"deliveries\":20},\"cap_1000_reasons\":[\"The best Balanced plan costs USD 1,025.00, above the USD 1,000.00 cap.\",\"The best Flexible/Comfort plan costs USD 1,055.00, above the USD 1,000.00 cap.\",\"The best Interest-led plan costs USD 1,115.00, above the USD 1,000.00 cap.\"],\"cap_reconcile\":{\"events\":20,\"deliveries\":20},\"overflow\":{\"scrollWidth\":1280,\"innerWidth\":1280},\"page_errors\":[],\"console_errors\":[],\"expected_http_logs\":4}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "brief: set the worked case explicitly (TP-01 inputs)",
+                          "duration": 1746
+                        },
+                        {
+                          "title": "TP-13 live inspector shows an active stage before completion; survives going offline",
+                          "duration": 8906
+                        },
+                        {
+                          "title": "TP-05 compare: 995 / 1,025 / 1,055 / 1,115 and the hold note; replay hit, no fallback",
+                          "duration": 680
+                        },
+                        {
+                          "title": "TP-03 offer table sorted by party total, then fresher check, then ID; handoff + expiry each row",
+                          "duration": 799
+                        },
+                        {
+                          "title": "TP-04 itinerary: headers, buffer + rest rows, durations, Open in Maps",
+                          "duration": 683
+                        },
+                        {
+                          "title": "TP-06 policy Q&A: 17:59 → USD 0, 18:00 → USD 320, quoted clause",
+                          "duration": 1433
+                        },
+                        {
+                          "title": "TP-05 select Flexible/Comfort, reload the page, same plan selected",
+                          "duration": 2326
+                        },
+                        {
+                          "title": "TP-05 cap USD 1,000 re-run: only Value selectable, 3 over-cap reasons, Interest-led cites USD 1,115",
+                          "duration": 4097
+                        },
+                        {
+                          "title": "TP-01 end date 2027-07-01 shows the field error; entries kept",
+                          "duration": 872
+                        },
+                        {
+                          "title": "no uncaught page errors, no horizontal overflow",
+                          "duration": 6
+                        }
+                      ],
+                      "startTime": "2026-12-14T00:59:18.740Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "brief-worked-case",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-desktop-1280/attachments/brief-worked-case-088029e14a289d128f027db87540f61ab810cc5d.png"
+                        },
+                        {
+                          "name": "inspector-active-stage",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-desktop-1280/attachments/inspector-active-stage-cda5ac92b7d0e5b46403f5335393baba6d5e1ac6.png"
+                        },
+                        {
+                          "name": "inspector-offline",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-desktop-1280/attachments/inspector-offline-bf0d548e2d726699d5797789d48a16510d6c8a55.png"
+                        },
+                        {
+                          "name": "inspector-completed",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-desktop-1280/attachments/inspector-completed-7098109469d3dce342552f6c41cd31a9d37e44e3.png"
+                        },
+                        {
+                          "name": "compare-cap-1200",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-desktop-1280/attachments/compare-cap-1200-d8b622c28dfb2e13008fccfa5ed2cbe45047ec51.png"
+                        },
+                        {
+                          "name": "offers-sorted",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-desktop-1280/attachments/offers-sorted-3c7f639e0ff9680717c24d85c91811e80f55b1db.png"
+                        },
+                        {
+                          "name": "itinerary",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-desktop-1280/attachments/itinerary-75226005a530ae8b55de95a8bfef42e8ca40b314.png"
+                        },
+                        {
+                          "name": "policy-1759",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-desktop-1280/attachments/policy-1759-2851f404b599265610d7c2c97706bc4fc346ccb9.png"
+                        },
+                        {
+                          "name": "policy-1800",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-desktop-1280/attachments/policy-1800-2cb802450b605f339bf898102f4ed5b4203a62a4.png"
+                        },
+                        {
+                          "name": "saved-after-reload",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-desktop-1280/attachments/saved-after-reload-4f91450612268d24b27c1038d136aa831da1029e.png"
+                        },
+                        {
+                          "name": "compare-cap-1000",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-desktop-1280/attachments/compare-cap-1000-62b2a2cbbe581605c1cb435c7ea6c6aba330fa2f.png"
+                        },
+                        {
+                          "name": "brief-horizon-error",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-desktop-1280/attachments/brief-horizon-error-a8b02ac044744c3ce9d9e4f62fd4d827cb413e40.png"
+                        },
+                        {
+                          "name": "journey-notes.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJhY3RpdmVfc3RhZ2Vfc2VlbiI6ICJicmllZiIsCiAgInJ1bl9zdGF0ZV93aGlsZV9hY3RpdmUiOiAicnVubmluZyIsCiAgImNvbm5lY3Rpb25fd2hpbGVfb2ZmbGluZSI6ICJSZWNvbm5lY3RpbmcgwrcgbGFzdCBldmVudCAxOTo1OToyMiIsCiAgInJlY29uY2lsZSI6IHsKICAgICJldmVudHMiOiAyMCwKICAgICJkZWxpdmVyaWVzIjogMjAsCiAgICAiZHVwbGljYXRlc19kcm9wcGVkIjogMCwKICAgICJ2aWFfc3NlIjogMTAsCiAgICAidmlhX3BvbGwiOiAxMAogIH0sCiAgIm1vZGVsIjogewogICAgIm1vZGVsX2lkIjogImdwdC02LXNvbCIsCiAgICAib3V0Y29tZSI6ICJvayIsCiAgICAicHJvZmlsZSI6ICJmaXh0dXJlIgogIH0sCiAgIm9mZmVyX29yZGVyIjogWwogICAgIm9mZi10cmFuc2Zlci1zdWJ3YXkiLAogICAgIm9mZi1hZG0tbXVzZXVtIiwKICAgICJvZmYtdHJhbnNmZXItY2FyIiwKICAgICJvZmYtaG9sZC1mbGV4IiwKICAgICJvZmYtbWVhbHMtZmFtaWx5IiwKICAgICJvZmYtYWRtLW11c2V1bS1wcm9ncmFtIiwKICAgICJvZmYtaG90ZWwtc3RkIiwKICAgICJvZmYtaG90ZWwtZmxleCIsCiAgICAib2ZmLWFpci1ib3MtamZrIgogIF0sCiAgIml0aW5lcmFyeV9yb3dzIjogMTUsCiAgInJlbG9hZF9yZWNvbmNpbGUiOiB7CiAgICAiZXZlbnRzIjogMjAsCiAgICAiZGVsaXZlcmllcyI6IDIwCiAgfSwKICAiY2FwXzEwMDBfcmVhc29ucyI6IFsKICAgICJUaGUgYmVzdCBCYWxhbmNlZCBwbGFuIGNvc3RzIFVTRCAxLDAyNS4wMCwgYWJvdmUgdGhlIFVTRCAxLDAwMC4wMCBjYXAuIiwKICAgICJUaGUgYmVzdCBGbGV4aWJsZS9Db21mb3J0IHBsYW4gY29zdHMgVVNEIDEsMDU1LjAwLCBhYm92ZSB0aGUgVVNEIDEsMDAwLjAwIGNhcC4iLAogICAgIlRoZSBiZXN0IEludGVyZXN0LWxlZCBwbGFuIGNvc3RzIFVTRCAxLDExNS4wMCwgYWJvdmUgdGhlIFVTRCAxLDAwMC4wMCBjYXAuIgogIF0sCiAgImNhcF9yZWNvbmNpbGUiOiB7CiAgICAiZXZlbnRzIjogMjAsCiAgICAiZGVsaXZlcmllcyI6IDIwCiAgfSwKICAib3ZlcmZsb3ciOiB7CiAgICAic2Nyb2xsV2lkdGgiOiAxMjgwLAogICAgImlubmVyV2lkdGgiOiAxMjgwCiAgfSwKICAicGFnZV9lcnJvcnMiOiBbXSwKICAiY29uc29sZV9lcnJvcnMiOiBbXSwKICAiZXhwZWN0ZWRfaHR0cF9sb2dzIjogNAp9"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-390",
+                  "projectName": "mobile-390",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 22685,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[mobile-390] notes {\"active_stage_seen\":\"research\",\"run_state_while_active\":\"running\",\"connection_while_offline\":\"Reconnecting · last event 19:59:58\",\"reconcile\":{\"events\":20,\"deliveries\":20,\"duplicates_dropped\":0,\"via_sse\":10,\"via_poll\":10},\"model\":{\"model_id\":\"gpt-6-sol\",\"outcome\":\"ok\",\"profile\":\"fixture\"},\"offer_order\":[\"off-transfer-subway\",\"off-adm-museum\",\"off-transfer-car\",\"off-hold-flex\",\"off-meals-family\",\"off-adm-museum-program\",\"off-hotel-std\",\"off-hotel-flex\",\"off-air-bos-jfk\"],\"itinerary_rows\":15,\"reload_reconcile\":{\"events\":20,\"deliveries\":20},\"cap_1000_reasons\":[\"The best Balanced plan costs USD 1,025.00, above the USD 1,000.00 cap.\",\"The best Flexible/Comfort plan costs USD 1,055.00, above the USD 1,000.00 cap.\",\"The best Interest-led plan costs USD 1,115.00, above the USD 1,000.00 cap.\"],\"cap_reconcile\":{\"events\":20,\"deliveries\":20},\"overflow\":{\"scrollWidth\":390,\"innerWidth\":390},\"page_errors\":[],\"console_errors\":[],\"expected_http_logs\":4}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "brief: set the worked case explicitly (TP-01 inputs)",
+                          "duration": 1755
+                        },
+                        {
+                          "title": "TP-13 live inspector shows an active stage before completion; survives going offline",
+                          "duration": 9161
+                        },
+                        {
+                          "title": "TP-05 compare: 995 / 1,025 / 1,055 / 1,115 and the hold note; replay hit, no fallback",
+                          "duration": 676
+                        },
+                        {
+                          "title": "TP-03 offer table sorted by party total, then fresher check, then ID; handoff + expiry each row",
+                          "duration": 801
+                        },
+                        {
+                          "title": "TP-04 itinerary: headers, buffer + rest rows, durations, Open in Maps",
+                          "duration": 679
+                        },
+                        {
+                          "title": "TP-06 policy Q&A: 17:59 → USD 0, 18:00 → USD 320, quoted clause",
+                          "duration": 1436
+                        },
+                        {
+                          "title": "TP-05 select Flexible/Comfort, reload the page, same plan selected",
+                          "duration": 2212
+                        },
+                        {
+                          "title": "TP-05 cap USD 1,000 re-run: only Value selectable, 3 over-cap reasons, Interest-led cites USD 1,115",
+                          "duration": 4618
+                        },
+                        {
+                          "title": "TP-01 end date 2027-07-01 shows the field error; entries kept",
+                          "duration": 751
+                        },
+                        {
+                          "title": "no uncaught page errors, no horizontal overflow",
+                          "duration": 5
+                        }
+                      ],
+                      "startTime": "2026-12-14T00:59:54.325Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "brief-worked-case",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-mobile-390/attachments/brief-worked-case-a44ef04ef77492a0475013e336765c7847e30c6d.png"
+                        },
+                        {
+                          "name": "inspector-active-stage",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-mobile-390/attachments/inspector-active-stage-1d92b45b3d5687b2627ac32dbe77463db9559606.png"
+                        },
+                        {
+                          "name": "inspector-offline",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-mobile-390/attachments/inspector-offline-a4a15bf8d2b817898e7d0b448b7b1acd227a3e6d.png"
+                        },
+                        {
+                          "name": "inspector-completed",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-mobile-390/attachments/inspector-completed-2b0db9307950e4519e84a1b3516ad857e0023985.png"
+                        },
+                        {
+                          "name": "compare-cap-1200",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-mobile-390/attachments/compare-cap-1200-52893103e1f7929eb3d4fe748d8b392aea65ebde.png"
+                        },
+                        {
+                          "name": "offers-sorted",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-mobile-390/attachments/offers-sorted-81e16037f0e369bbec76afde31f272ad5ca75222.png"
+                        },
+                        {
+                          "name": "itinerary",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-mobile-390/attachments/itinerary-2c74ee81414249a2a3cf36b101a6b4415852af96.png"
+                        },
+                        {
+                          "name": "policy-1759",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-mobile-390/attachments/policy-1759-37911a056c4f3d56f08d7767a757ca509276734b.png"
+                        },
+                        {
+                          "name": "policy-1800",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-mobile-390/attachments/policy-1800-299d7df45a171ce1060d8b4695b7f6bbc02006ad.png"
+                        },
+                        {
+                          "name": "saved-after-reload",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-mobile-390/attachments/saved-after-reload-a62e7651af56877641ecfbe3385fca6aff620927.png"
+                        },
+                        {
+                          "name": "compare-cap-1000",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-mobile-390/attachments/compare-cap-1000-5997cb93c65eb82cf7166ea5d5bdc0887781c23c.png"
+                        },
+                        {
+                          "name": "brief-horizon-error",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-55752-cy-→-select-→-cap-→-horizon-mobile-390/attachments/brief-horizon-error-273882331f0eaef65986f43c6ab6000c2bf93d7c.png"
+                        },
+                        {
+                          "name": "journey-notes.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJhY3RpdmVfc3RhZ2Vfc2VlbiI6ICJyZXNlYXJjaCIsCiAgInJ1bl9zdGF0ZV93aGlsZV9hY3RpdmUiOiAicnVubmluZyIsCiAgImNvbm5lY3Rpb25fd2hpbGVfb2ZmbGluZSI6ICJSZWNvbm5lY3RpbmcgwrcgbGFzdCBldmVudCAxOTo1OTo1OCIsCiAgInJlY29uY2lsZSI6IHsKICAgICJldmVudHMiOiAyMCwKICAgICJkZWxpdmVyaWVzIjogMjAsCiAgICAiZHVwbGljYXRlc19kcm9wcGVkIjogMCwKICAgICJ2aWFfc3NlIjogMTAsCiAgICAidmlhX3BvbGwiOiAxMAogIH0sCiAgIm1vZGVsIjogewogICAgIm1vZGVsX2lkIjogImdwdC02LXNvbCIsCiAgICAib3V0Y29tZSI6ICJvayIsCiAgICAicHJvZmlsZSI6ICJmaXh0dXJlIgogIH0sCiAgIm9mZmVyX29yZGVyIjogWwogICAgIm9mZi10cmFuc2Zlci1zdWJ3YXkiLAogICAgIm9mZi1hZG0tbXVzZXVtIiwKICAgICJvZmYtdHJhbnNmZXItY2FyIiwKICAgICJvZmYtaG9sZC1mbGV4IiwKICAgICJvZmYtbWVhbHMtZmFtaWx5IiwKICAgICJvZmYtYWRtLW11c2V1bS1wcm9ncmFtIiwKICAgICJvZmYtaG90ZWwtc3RkIiwKICAgICJvZmYtaG90ZWwtZmxleCIsCiAgICAib2ZmLWFpci1ib3MtamZrIgogIF0sCiAgIml0aW5lcmFyeV9yb3dzIjogMTUsCiAgInJlbG9hZF9yZWNvbmNpbGUiOiB7CiAgICAiZXZlbnRzIjogMjAsCiAgICAiZGVsaXZlcmllcyI6IDIwCiAgfSwKICAiY2FwXzEwMDBfcmVhc29ucyI6IFsKICAgICJUaGUgYmVzdCBCYWxhbmNlZCBwbGFuIGNvc3RzIFVTRCAxLDAyNS4wMCwgYWJvdmUgdGhlIFVTRCAxLDAwMC4wMCBjYXAuIiwKICAgICJUaGUgYmVzdCBGbGV4aWJsZS9Db21mb3J0IHBsYW4gY29zdHMgVVNEIDEsMDU1LjAwLCBhYm92ZSB0aGUgVVNEIDEsMDAwLjAwIGNhcC4iLAogICAgIlRoZSBiZXN0IEludGVyZXN0LWxlZCBwbGFuIGNvc3RzIFVTRCAxLDExNS4wMCwgYWJvdmUgdGhlIFVTRCAxLDAwMC4wMCBjYXAuIgogIF0sCiAgImNhcF9yZWNvbmNpbGUiOiB7CiAgICAiZXZlbnRzIjogMjAsCiAgICAiZGVsaXZlcmllcyI6IDIwCiAgfSwKICAib3ZlcmZsb3ciOiB7CiAgICAic2Nyb2xsV2lkdGgiOiAzOTAsCiAgICAiaW5uZXJXaWR0aCI6IDM5MAogIH0sCiAgInBhZ2VfZXJyb3JzIjogW10sCiAgImNvbnNvbGVfZXJyb3JzIjogW10sCiAgImV4cGVjdGVkX2h0dHBfbG9ncyI6IDQKfQ=="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bf222bad70f76648f722-85c3e51b730b65e70a5c",
+              "file": "journey.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "TP-13 SSE interrupted by an API container restart mid-run: no duplicate or missing rows",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1280",
+                  "projectName": "desktop-1280",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6431,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[restart] injected_duplicates=1 events=20 delivered_before_restart=3 deliveries=21 dropped_dupes=1 sse=5 poll=16 streams_opened=1 stream_errors=1\n"
+                        }
+                      ],
+                      "stderr": [
+                        {
+                          "text": " Container tp-w04main-api-1 Restarting \n"
+                        },
+                        {
+                          "text": " Container tp-w04main-api-1 Started \n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-14T00:59:41.926Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "restart-reconnecting",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-bf9dc-o-duplicate-or-missing-rows-desktop-1280/attachments/restart-reconnecting-a375fa9125aaf65dbf2f1cc9200a5a300abcb852.png"
+                        },
+                        {
+                          "name": "restart-completed",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-bf9dc-o-duplicate-or-missing-rows-desktop-1280/attachments/restart-completed-b54736b31fafd2b16793e030f232eed3ff7f09c4.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "container restart runs once (desktop project)",
+                      "location": {
+                        "file": "<repo>/e2e/tests/journey.spec.ts",
+                        "line": 231,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "mobile-390",
+                  "projectName": "mobile-390",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 196,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T01:00:17.596Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "container restart runs once (desktop project)",
+                          "location": {
+                            "file": "<repo>/e2e/tests/journey.spec.ts",
+                            "line": 231,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "bf222bad70f76648f722-96317d25588ea59d9f08",
+              "file": "journey.spec.ts",
+              "line": 230,
+              "column": 3
+            },
+            {
+              "title": "TP-09 keyboard only: brief → compare → select",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop-1280",
+                  "projectName": "desktop-1280",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5296,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[desktop-1280] keyboard: Tab presses to reach Flexible/Comfort select = 16\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T00:59:48.361Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "keyboard-selected",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-d4590-ly-brief-→-compare-→-select-desktop-1280/attachments/keyboard-selected-0a64c735e832d55503f5c6f03f7fe555ca624302.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-390",
+                  "projectName": "mobile-390",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4713,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[mobile-390] keyboard: Tab presses to reach Flexible/Comfort select = 16\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T01:00:17.802Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "keyboard-selected",
+                          "contentType": "image/png",
+                          "path": "<repo>/e2e/test-results/journey-traveler-journey-o-d4590-ly-brief-→-compare-→-select-mobile-390/attachments/keyboard-selected-58ab4f840062e5533152b06b2ada06e88a0d024a.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bf222bad70f76648f722-45b2ce6434a0f9a952b4",
+              "file": "journey.spec.ts",
+              "line": 261,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T00:59:18.255Z",
+    "duration": 64360.444,
+    "expected": 5,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

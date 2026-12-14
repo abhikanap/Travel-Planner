@@ -1,0 +1,6 @@
+test worked_weekend_is_unchanged ... ok
+test a_timed_show_on_the_departure_day_keeps_the_departure_window ... ok
+test gold_mn_theater_schedules_the_evening_show_and_the_walk_back ... ok
+test hard_limit_boundary_is_inclusive_and_a_later_show_stays_infeasible ... ok
+test untimed_stops_still_end_by_twenty_hundred ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s

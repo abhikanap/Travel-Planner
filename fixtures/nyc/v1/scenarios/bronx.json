@@ -1,0 +1,275 @@
+{
+  "id": "scn-bronx",
+  "borough": "Bronx",
+  "focus": "Family attraction, mobility requirements and reservation fees",
+  "counterexample": "Venue is open but the accessible connecting leg is unavailable",
+  "start_place": "pl-hotel-midtown",
+  "cases": [
+    {
+      "case_id": "gold-bx-family",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-03",
+        "TP-04"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": null,
+        "local_only": true,
+        "dates": {
+          "start": "2027-04-10",
+          "end": "2027-04-10"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 0
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 40000
+        },
+        "required": [],
+        "preferred": [],
+        "interests": [
+          "outdoor"
+        ]
+      },
+      "expect": {
+        "feasible": true,
+        "value_cash_total_minor": 22800,
+        "value_offer_ids": [
+          "off-bx-meals",
+          "off-bx-transfer-subway",
+          "off-bx-adm-wildlife"
+        ],
+        "mandatory_fees": {
+          "off-bx-fee-reservation": 600
+        }
+      }
+    },
+    {
+      "case_id": "gold-bx-step-free",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-02",
+        "TP-04"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": null,
+        "local_only": true,
+        "dates": {
+          "start": "2027-04-10",
+          "end": "2027-04-10"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 0
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 40000
+        },
+        "required": [
+          "step_free"
+        ],
+        "preferred": [],
+        "interests": [
+          "outdoor"
+        ]
+      },
+      "expect": {
+        "feasible": false,
+        "blocking": {
+          "reason_code": "accessible_leg_unavailable",
+          "ref_ids": [
+            "rt-hotel-bx-wildlife-accessible",
+            "pl-bx-wildlife"
+          ],
+          "explanation": "Northwood Wildlife Park is open and step-free, but the only step-free connection (rt-hotel-bx-wildlife-accessible) has available:false; the subway leg is not step-free."
+        }
+      }
+    },
+    {
+      "case_id": "gold-bx-cap-fee",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-03",
+        "TP-05"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": null,
+        "local_only": true,
+        "dates": {
+          "start": "2027-04-10",
+          "end": "2027-04-10"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 0
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 22799
+        },
+        "required": [],
+        "preferred": [],
+        "interests": [
+          "outdoor"
+        ]
+      },
+      "expect": {
+        "feasible": false,
+        "missing": {
+          "value": "over_cap"
+        },
+        "blocking": {
+          "reason_code": "over_cap",
+          "ref_ids": [
+            "off-bx-adm-wildlife",
+            "off-bx-fee-reservation"
+          ],
+          "explanation": "meals 9000 + subway 1800 + wildlife 11400 + mandatory reservation fee 600 = 22800, one cent over the 22799 cap. Without the fee it would be 22200 and fit."
+        }
+      },
+      "explanation": "Cap boundary with a mandatory fee: the only combo costs 22800 including the 600 itemized fee; a cap of 22799 leaves nothing (value over_cap). gold-bx-family shows the same combo at 22800 is feasible under a 40000 cap."
+    },
+    {
+      "case_id": "gold-bx-veg-lunch",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-02",
+        "TP-04"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": null,
+        "local_only": true,
+        "dates": {
+          "start": "2027-04-10",
+          "end": "2027-04-10"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 0
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 40000
+        },
+        "required": [
+          "vegetarian_lunch"
+        ],
+        "preferred": [],
+        "interests": [
+          "outdoor"
+        ]
+      },
+      "expect": {
+        "feasible": true,
+        "value_cash_total_minor": 22800,
+        "value_offer_ids": [
+          "off-bx-meals",
+          "off-bx-transfer-subway",
+          "off-bx-adm-wildlife"
+        ],
+        "evidence": {
+          "vegetarian_lunch": "pl-bx-arthur-lunch"
+        }
+      },
+      "explanation": "Required vegetarian lunch with evidence: Arthur Lane Trattoria lists vegetarian, opens 11:30, and is a 10-min walk from the park. Wildlife 10:00-13:00, 15-min stop buffer, 10-min walk, lunch 13:25-14:25 (before 15:00, so it is a lunch). Value = 9000 + 1800 + 11400 + fee 600 = 22800."
+    },
+    {
+      "case_id": "gold-bx-weekend",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-07"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": "BOS",
+        "local_only": false,
+        "dates": {
+          "start": "2027-04-24",
+          "end": "2027-04-25"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 1
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 120000
+        },
+        "required": [],
+        "preferred": [],
+        "interests": [
+          "outdoor",
+          "occasion"
+        ]
+      },
+      "expect": {
+        "feasible": true,
+        "cash_totals_minor": {
+          "value": 105500,
+          "balanced": 110000
+        },
+        "value_offer_ids": [
+          "off-bxmd-air",
+          "off-bxmd-hotel",
+          "off-bxmd-meals",
+          "off-bxmd-transfer-car",
+          "off-bxmd-adm-orchid"
+        ],
+        "missing": {
+          "flexible_comfort": "no_refundable_lodging",
+          "interest_led": "no_distinct_choice"
+        },
+        "mandatory_fees": {
+          "off-bxmd-fee-wildlife": 600
+        },
+        "day_excerpt": {
+          "date": "2027-04-25",
+          "rows": [
+            [
+              "11:00",
+              "12:15",
+              "visit",
+              "pl-bx-orchid-show",
+              75
+            ]
+          ]
+        }
+      },
+      "explanation": "Base 47000 air + 27000 room + 15000 meals + 9000 car = 98000. Orchid Show (occasion) 7500 -> 105500 (value). Wildlife 11400 + mandatory fee 600 -> 110000, the only distinct combo left, so balanced. No refundable room -> no_refundable_lodging; the higher-interest wildlife combo is already balanced -> interest_led no_distinct_choice. The orchid ticket is dated Sunday 2027-04-25 11:00, so the visit is 11:00-12:15 (75 min) that day: subway 50 min from the hotel, back by 13:05, well before the 14:35 latest leave for the 17:00 LGA flight (120-min airport buffer + 25-min car)."
+    }
+  ]
+}

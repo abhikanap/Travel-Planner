@@ -1,0 +1,102 @@
+{
+  "id": "rev-hotel-flex-v2",
+  "description": "Later quote revision: off-hotel-flex version 2 discloses a USD 20.00 mandatory resort fee. A NEW run that loads this revision prices flexible_comfort at 107500; saved selections keep their original amounts (version 1).",
+  "effective_after": "2026-12-14T15:00:00Z",
+  "source_id": "src-terms-hotel-flex-v2",
+  "replaces": [
+    {
+      "offer_id": "off-hotel-flex",
+      "from_version": 1,
+      "to_version": 2
+    }
+  ],
+  "offers": [
+    {
+      "id": "off-hotel-flex",
+      "version": 2,
+      "provider": "hotel-fixture",
+      "kind": "lodging",
+      "title": "Harbor Lantern Hotel, flexible rate, 1 night incl. fees",
+      "party_total_minor": 32000,
+      "currency": "USD",
+      "price_label": "quote",
+      "checked_at": "2026-12-14T15:00:00Z",
+      "expires_at": "2026-12-20T04:59:00Z",
+      "local_zone": "America/New_York",
+      "supplier_url": "https://suppliers.example/offers/off-hotel-flex",
+      "included_in_cash": true,
+      "parent_offer_id": null,
+      "terms_version_id": "src-terms-hotel-flex-v2",
+      "dates": {
+        "start": "2027-01-16",
+        "end": "2027-01-17"
+      },
+      "party": {
+        "adults": 2,
+        "children": 1,
+        "rooms": 1
+      },
+      "attributes": {
+        "refundable": true,
+        "comfort": 4,
+        "place_id": "pl-hotel-midtown",
+        "max_occupancy": 3,
+        "rate_class": "flexible",
+        "nights": 1
+      },
+      "source_id": "src-hotel-fixture"
+    },
+    {
+      "id": "off-fee-hotel-flex-resort",
+      "version": 1,
+      "provider": "hotel-fixture",
+      "kind": "mandatory_fee",
+      "title": "Harbor Lantern resort fee, flexible rate",
+      "party_total_minor": 2000,
+      "currency": "USD",
+      "price_label": "quote",
+      "checked_at": "2026-12-14T15:00:00Z",
+      "expires_at": "2026-12-20T04:59:00Z",
+      "local_zone": "America/New_York",
+      "supplier_url": "https://suppliers.example/offers/off-fee-hotel-flex-resort",
+      "included_in_cash": true,
+      "parent_offer_id": "off-hotel-flex",
+      "terms_version_id": null,
+      "dates": {
+        "start": "2027-01-16",
+        "end": "2027-01-17"
+      },
+      "party": {
+        "adults": 2,
+        "children": 1,
+        "rooms": 1
+      },
+      "attributes": {
+        "basis": "per room per night",
+        "parent_offer_version": 2
+      },
+      "source_id": "src-hotel-fixture"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "cl-hotel-flex-cancel-v2",
+      "offer_id": "off-hotel-flex",
+      "offer_version": 2,
+      "source_version_id": "src-terms-hotel-flex-v2",
+      "section": "Cancellation · refundable room",
+      "text": "Cancel before January 15 at 18:00 New York time for a full refund. From 18:00, the one-night charge is retained. The resort fee is refunded with any cancellation.",
+      "kind": "cancellation",
+      "cutoff_local": "2027-01-15T18:00",
+      "cutoff_zone": "America/New_York",
+      "penalty_before_minor": 0,
+      "penalty_after_minor": 32000,
+      "currency": "USD",
+      "conflict_group": null,
+      "source_id": "src-terms-hotel-flex-v2"
+    }
+  ],
+  "expected": {
+    "flexible_comfort_cash_total_minor": 107500
+  }
+}

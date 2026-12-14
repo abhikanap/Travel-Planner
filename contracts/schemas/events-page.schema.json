@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-planner.example/contracts/schemas/events-page.schema.json",
+  "title": "EventsPage",
+  "description": "GET /api/v1/runs/{run_id}/events?after=N&limit=L. Events with seq > after, ascending, at most 100. next_after is the seq of the last returned event, or the request's after when the page is empty; pass it as the next after. terminal is true once the run's terminal event has been returned in this or an earlier page.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["events", "next_after"],
+  "properties": {
+    "events": {
+      "type": "array",
+      "maxItems": 100,
+      "items": { "$ref": "run-event.schema.json" }
+    },
+    "next_after": { "type": "integer", "minimum": 0 },
+    "terminal": { "type": "boolean" }
+  }
+}

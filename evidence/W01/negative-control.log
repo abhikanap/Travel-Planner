@@ -1,0 +1,54 @@
+Using CPython 3.13.18
+Creating virtual environment at: .venv
+Installed 11 packages in 43ms
+schemas: 14 loaded, metaschema-checked
+schemas: 164 $ref resolutions across schemas/ (followed transitively)
+openapi: 14 operations (14/14 required), 172 $refs resolved
+PASS valid/error__idempotency_conflict.json
+PASS valid/error__outside_horizon.json
+PASS valid/error__several_fields.json
+PASS valid/events-page__empty_tail.json
+PASS valid/events-page__first_page.json
+PASS valid/policy-answer__flex_1759_zero.json
+PASS valid/policy-answer__flex_1800_full.json
+PASS valid/policy-answer__needs_time.json
+PASS valid/policy-answer__std_unknown.json
+PASS valid/policy-question__cancel_friday_1759.json
+PASS valid/policy-question__cancel_std_rate.json
+PASS valid/run-event__run_queued.json
+PASS valid/run-event__tool_finished.json
+PASS valid/run-event__validation_passed.json
+PASS valid/run-request__revision_1.json
+PASS valid/run-status__completed.json
+PASS valid/run-status__queued.json
+PASS valid/selection-request__first_write.json
+PASS valid/selection-response__reload.json
+PASS valid/selection-response__saved.json
+PASS valid/trip-brief__flexible_dates.json
+PASS valid/trip-brief__horizon_last_day.json
+PASS valid/trip-brief__january_family.json
+PASS valid/trip-brief__local_only.json
+PASS valid/trip-patch__raise_cap.json
+PASS valid/trip__created.json
+PASS valid/variants-result__cap_1000_value_only.json
+FAIL valid/variants-result__completed_four.json: semantic cash_total_mismatch variants[0].cash_total_minor
+PASS invalid/error__unknown_code.json  (rejected: schema: {'error': {'code': 'teapot', 'field': None, 'retryable': False}} is not valid under any of)
+PASS invalid/policy-answer__supported_without_quote.json  (rejected: schema: None is not of type 'string')
+PASS invalid/policy-answer__unknown_with_penalty.json  (rejected: schema: 0 is not of type 'null')
+PASS invalid/run-event__private_field.json  (rejected: schema: Additional properties are not allowed ('prompt' was unexpected))
+PASS invalid/run-status__completed_without_result.json  (rejected: schema: None is not of type 'string')
+PASS invalid/trip-brief__both_fixed_and_flexible.json  (rejected: schema: {'start': '2027-01-16', 'end': '2027-01-17', 'earliest': '2027-01-10', 'latest': '2027-01- | conflicting_dates@dates)
+PASS invalid/trip-brief__end_before_start.json  (rejected: invalid_range@dates.end)
+FAIL invalid/trip-brief__ends_2027_07_01.json: expected semantic outside_horizon dates.end; got schema_errors=0 semantic=[]
+PASS invalid/trip-brief__missing_origin.json  (rejected: missing_origin@origin)
+PASS invalid/trip-brief__negative_budget.json  (rejected: schema: -100 is less than the minimum of 1 | invalid_budget@budget.minor)
+PASS invalid/trip-brief__zero_adults.json  (rejected: schema: 0 is less than the minimum of 1 | inconsistent_party@party.adults)
+PASS invalid/variants-result__hold_counted_in_cash.json  (rejected: schema: False was expected | cash_total_mismatch@variants[2].cash_total_minor,hold_in_cash@variants[2].cost_lines)
+PASS invalid/variants-result__unknown_label.json  (rejected: schema: 'luxury' is not one of ['value', 'balanced', 'flexible_comfort', 'interest_led'] | label_coverage@missing_labels)
+examples: 39/41 behaved as declared
+horizon: today 2026-12-13 -> last eligible day 2027-06-30
+
+3 FAILURE(S):
+  - unresolved $ref './schemas/run-requestX.schema.json' in openapi.yaml: FileNotFoundError(2, 'No such file or directory')
+  - valid/variants-result__completed_four.json: semantic cash_total_mismatch variants[0].cash_total_minor
+  - invalid/trip-brief__ends_2027_07_01.json: expected semantic outside_horizon dates.end; got schema_errors=0 semantic=[]

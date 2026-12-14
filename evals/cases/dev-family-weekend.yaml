@@ -1,0 +1,21 @@
+case_id: dev-family-weekend
+split: dev
+requirements: [TP-03, TP-04, TP-05, TP-06]
+clock: "2026-12-13T15:00:00-05:00"
+dataset: nyc-offers/v1
+mode: plan
+borough: Manhattan
+source: fixtures/nyc/v1/scenarios/manhattan.json case dev-family-weekend (day excerpt from docs/product.md)
+input_ref: scenario:manhattan/dev-family-weekend
+expect:
+  feasible: true
+  cash_totals_minor: {value: 99500, balanced: 102500, flexible_comfort: 105500, interest_led: 111500}
+  value_offer_ids: [off-air-bos-jfk, off-hotel-std, off-meals-family, off-transfer-subway, off-adm-museum]
+  day_excerpt:
+    date: "2027-01-16"
+    rows:
+      - ["09:30", "10:30", visit, pl-museum-main, 60]
+      - ["10:30", "10:45", buffer, rt-museum-lunch-subway, 15]
+      - ["10:45", "11:05", travel, rt-museum-lunch-subway, 20]
+      - ["11:05", "11:50", meal, pl-lunch-veg, 45]
+      - ["11:50", "12:20", rest, pl-rest-plaza, 30]

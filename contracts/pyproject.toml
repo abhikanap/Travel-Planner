@@ -1,0 +1,20 @@
+[project]
+name = "travel-planner-contracts"
+version = "0.1.0"
+description = "W01 contract validator: OpenAPI 3.1 + JSON Schema 2020-12 + semantic horizon checks"
+requires-python = ">=3.11"
+dependencies = [
+    "jsonschema>=4.23",
+    "pyyaml>=6.0",
+    "referencing>=0.35",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py"]

@@ -1,0 +1,133 @@
+# tp-api curl session 2026-12-13T21:44:45Z
+
+$ curl -s http://127.0.0.1:18080/healthz
+{"status":"ok"}
+
+$ curl -s http://127.0.0.1:18080/readyz
+{"migrations":1,"status":"ready"}
+
+## create trip
+$ curl -s -i -X POST http://127.0.0.1:18080/api/v1/trips -d '<worked-case brief>'
+HTTP/1.1 201 Created
+content-type: application/json
+etag: "1"
+location: /api/v1/trips/493aa0c8-6f00-4542-87c1-e7a0b4e72368
+cache-control: no-store
+content-length: 480
+date: Sun, 13 Dec 2026 21:44:45 GMT
+
+{"brief":{"budget":{"currency":"USD","minor":120000},"dates":{"end":"2027-01-17","start":"2027-01-16"},"destination":"nyc","interests":["museum"],"local_only":false,"origin":"BOS","party":{"adults":2,"child_age_bands":["6-12"],"rooms":1},"preferred":["museum","slow_pace"],"required":["vegetarian_lunch"]},"created_at":"2026-12-13T21:44:45.377Z","revision":1,"schema_version":"trip-brief/1","trip_id":"493aa0c8-6f00-4542-87c1-e7a0b4e72368","updated_at":"2026-12-13T21:44:45.377Z"}
+
+## create run twice with the same Idempotency-Key (same run id)
+
+$ curl -s -i -X POST http://127.0.0.1:18080/api/v1/trips/493aa0c8-6f00-4542-87c1-e7a0b4e72368/runs -H 'Idempotency-Key: demo-key-0001' -H 'content-type: application/json' -d '{"trip_revision":1}'
+HTTP/1.1 202 Accepted
+content-type: application/json
+location: /api/v1/runs/c544e2e0-410e-4df0-a99f-f3e39076e2ec
+retry-after: 1
+cache-control: no-store
+content-length: 294
+date: Sun, 13 Dec 2026 21:44:45 GMT
+
+{"attempt":0,"created_at":"2026-12-13T21:44:45.851Z","error_code":null,"finished_at":null,"last_event_seq":1,"result_url":null,"retry_after_ms":1000,"run_id":"c544e2e0-410e-4df0-a99f-f3e39076e2ec","stage":null,"state":"queued","trip_id":"493aa0c8-6f00-4542-87c1-e7a0b4e72368","trip_revision":1}
+$ curl -s -X POST http://127.0.0.1:18080/api/v1/trips/493aa0c8-6f00-4542-87c1-e7a0b4e72368/runs -H 'Idempotency-Key: demo-key-0001' -d '{"trip_revision":1}'
+{"attempt":0,"created_at":"2026-12-13T21:44:45.851Z","error_code":null,"finished_at":null,"last_event_seq":1,"result_url":null,"retry_after_ms":1000,"run_id":"c544e2e0-410e-4df0-a99f-f3e39076e2ec","stage":null,"state":"queued","trip_id":"493aa0c8-6f00-4542-87c1-e7a0b4e72368","trip_revision":1}
+
+## same key, changed body -> 409
+
+$ curl -s -i -X POST http://127.0.0.1:18080/api/v1/trips/493aa0c8-6f00-4542-87c1-e7a0b4e72368/runs -H 'Idempotency-Key: demo-key-0001' -H 'content-type: application/json' -d '{"trip_revision":2}'
+HTTP/1.1 409 Conflict
+content-type: application/json
+cache-control: no-store
+content-length: 166
+date: Sun, 13 Dec 2026 21:44:46 GMT
+
+{"error":{"code":"idempotency_conflict","field":"Idempotency-Key","message":"This Idempotency-Key was already used with a different request body.","retryable":false}}
+
+## events page
+
+$ curl -s 'http://127.0.0.1:18080/api/v1/runs/c544e2e0-410e-4df0-a99f-f3e39076e2ec/events?after=0&limit=100'
+{"events":[{"at":"2026-12-13T21:44:45.851Z","attempt":0,"duration_ms":null,"evidence_ids":[],"kind":"run_queued","outcome":null,"reason_code":null,"run_id":"c544e2e0-410e-4df0-a99f-f3e39076e2ec","seq":1,"stage":null,"version":1}],"next_after":1,"terminal":false}
+
+## SSE replay of the queued event (curl -N, cut after 3 s since the run is still queued)
+
+$ curl -s -N --max-time 3 -H 'Accept: text/event-stream' http://127.0.0.1:18080/api/v1/runs/c544e2e0-410e-4df0-a99f-f3e39076e2ec/stream
+id: 1
+event: run_event
+data: {"at":"2026-12-13T21:44:45.851Z","attempt":0,"duration_ms":null,"evidence_ids":[],"kind":"run_queued","outcome":null,"reason_code":null,"run_id":"c544e2e0-410e-4df0-a99f-f3e39076e2ec","seq":1,"stage":null,"version":1}
+
+
+
+## variants while queued -> 409 pending
+
+$ curl -s -i http://127.0.0.1:18080/api/v1/runs/c544e2e0-410e-4df0-a99f-f3e39076e2ec/variants
+HTTP/1.1 409 Conflict
+content-type: application/json
+retry-after: 1
+cache-control: no-store
+content-length: 140
+date: Sun, 13 Dec 2026 21:44:49 GMT
+
+{"error":{"code":"pending","field":null,"message":"The run is queued; its result is not available.","retry_after_ms":1000,"retryable":true}}
+
+## policy answer at 18:00 (and 17:59, and the standard rate with no clause)
+
+$ curl -s -X POST http://127.0.0.1:18080/api/v1/runs/c544e2e0-410e-4df0-a99f-f3e39076e2ec/policy-answers -H 'content-type: application/json' -d '{"offer_id":"off-hotel-flex","question":"What would it cost to cancel on Friday?","scenario_time_local":"2027-01-15T18:00","scenario_zone":"America/New_York"}'
+{"clause_ids":["cl-hotel-flex-cancel"],"currency":"USD","cutoff_local":"2027-01-15T18:00","cutoff_zone":"America/New_York","display":"Cancelling at 2027-01-15 18:00 costs USD 320.00 (deadline 2027-01-15 18:00 America/New_York).","penalty_minor":32000,"quote":"Cancel before January 15 at 18:00 New York time for a full refund. From 18:00, the one-night charge is retained.","reason":null,"section":"Cancellation · refundable room","status":"supported"}
+
+$ curl -s -X POST http://127.0.0.1:18080/api/v1/runs/c544e2e0-410e-4df0-a99f-f3e39076e2ec/policy-answers -H 'content-type: application/json' -d '{"offer_id":"off-hotel-flex","question":"What would it cost to cancel on Friday?","scenario_time_local":"2027-01-15T17:59"}'
+{"clause_ids":["cl-hotel-flex-cancel"],"currency":"USD","cutoff_local":"2027-01-15T18:00","cutoff_zone":"America/New_York","display":"Cancelling at 2027-01-15 17:59 costs USD 0.00 (deadline 2027-01-15 18:00 America/New_York).","penalty_minor":0,"quote":"Cancel before January 15 at 18:00 New York time for a full refund. From 18:00, the one-night charge is retained.","reason":null,"section":"Cancellation · refundable room","status":"supported"}
+
+$ curl -s -X POST http://127.0.0.1:18080/api/v1/runs/c544e2e0-410e-4df0-a99f-f3e39076e2ec/policy-answers -H 'content-type: application/json' -d '{"offer_id":"off-hotel-std","question":"Can I cancel?","scenario_time_local":"2027-01-15T17:59"}'
+{"clause_ids":[],"currency":"USD","cutoff_local":null,"cutoff_zone":null,"display":"Unknown","penalty_minor":null,"quote":null,"reason":"missing_terms","section":null,"status":"unknown"}
+
+## brief ending 2027-07-01 -> 422 outside_horizon@dates.end
+
+$ curl -s -i -X POST http://127.0.0.1:18080/api/v1/trips -H 'content-type: application/json' -d '{"destination":"nyc","origin":"BOS","local_only":false,"dates":{"start":"2027-01-16","end":"2027-07-01"},"party":{"adults":2,"child_age_bands":["6-12"],"rooms":1},"budget":{"currency":"USD","minor":120000},"required":["vegetarian_lunch"],"preferred":["museum","slow_pace"],"interests":["museum"]}'
+HTTP/1.1 422 Unprocessable Entity
+content-type: application/json
+cache-control: no-store
+content-length: 116
+date: Sun, 13 Dec 2026 21:44:49 GMT
+
+{"error":{"code":"outside_horizon","field":"dates.end","message":"Trips must end by 2027-06-30.","retryable":false}}
+
+## PATCH without If-Match -> 428; stale -> 412
+
+$ curl -s -i -X PATCH http://127.0.0.1:18080/api/v1/trips/493aa0c8-6f00-4542-87c1-e7a0b4e72368 -H 'content-type: application/merge-patch+json' -d '{"origin":"JFK"}'
+HTTP/1.1 428 Precondition Required
+content-type: application/json
+cache-control: no-store
+content-length: 135
+date: Sun, 13 Dec 2026 21:44:49 GMT
+
+{"error":{"code":"invalid_request","field":"If-Match","message":"Send If-Match with the trip ETag you are editing.","retryable":false}}
+
+$ curl -s -i -X PATCH http://127.0.0.1:18080/api/v1/trips/493aa0c8-6f00-4542-87c1-e7a0b4e72368 -H 'If-Match: "9"' -H 'content-type: application/merge-patch+json' -d '{"origin":"JFK"}'
+HTTP/1.1 412 Precondition Failed
+content-type: application/json
+cache-control: no-store
+content-length: 129
+date: Sun, 13 Dec 2026 21:44:49 GMT
+
+{"error":{"code":"stale_revision","field":"If-Match","message":"The trip changed; the current ETag is \"1\".","retryable":false}}
+
+## cancel (idempotent) then SSE replays through the terminal event and closes
+
+$ curl -s -X POST http://127.0.0.1:18080/api/v1/runs/c544e2e0-410e-4df0-a99f-f3e39076e2ec/cancel
+{"attempt":0,"created_at":"2026-12-13T21:44:45.851Z","error_code":null,"finished_at":"2026-12-13T21:44:49.608Z","last_event_seq":2,"result_url":null,"retry_after_ms":null,"run_id":"c544e2e0-410e-4df0-a99f-f3e39076e2ec","stage":null,"state":"canceled","trip_id":"493aa0c8-6f00-4542-87c1-e7a0b4e72368","trip_revision":1}
+
+$ curl -s -N --max-time 5 -H 'Last-Event-ID: 0' http://127.0.0.1:18080/api/v1/runs/c544e2e0-410e-4df0-a99f-f3e39076e2ec/stream
+id: 1
+event: run_event
+data: {"at":"2026-12-13T21:44:45.851Z","attempt":0,"duration_ms":null,"evidence_ids":[],"kind":"run_queued","outcome":null,"reason_code":null,"run_id":"c544e2e0-410e-4df0-a99f-f3e39076e2ec","seq":1,"stage":null,"version":1}
+
+id: 2
+event: run_event
+data: {"at":"2026-12-13T21:44:49.608Z","attempt":0,"duration_ms":null,"evidence_ids":[],"kind":"run_canceled","outcome":null,"reason_code":"canceled_by_owner","run_id":"c544e2e0-410e-4df0-a99f-f3e39076e2ec","seq":2,"stage":null,"version":1}
+
+
+
+$ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:18080/api/v1/trips/493aa0c8-6f00-4542-87c1-e7a0b4e72368/export
+501
+

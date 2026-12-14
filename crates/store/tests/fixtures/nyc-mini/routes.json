@@ -1,0 +1,4 @@
+[
+  {"id": "rt-museum-lunch-subway", "from_place": "pl-museum-main", "to_place": "pl-lunch-veg", "mode": "subway", "minutes": 20, "step_free": true, "available": true, "source_id": "src-offers-v1"},
+  {"id": "rt-lunch-museum-walk", "from_place": "pl-lunch-veg", "to_place": "pl-museum-main", "mode": "walk", "minutes": 35, "step_free": true, "available": true, "source_id": "src-offers-v1"}
+]

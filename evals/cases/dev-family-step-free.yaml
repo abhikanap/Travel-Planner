@@ -1,0 +1,14 @@
+case_id: dev-family-step-free
+split: dev
+requirements: [TP-02, TP-07]
+clock: "2026-12-13T15:00:00-05:00"
+dataset: nyc-offers/v1
+mode: plan
+borough: Manhattan
+source: specs/000-interfaces.md §3 (pl-museum-annex step_free null → excluded when step-free is required)
+input_ref: family-weekend
+brief_patch: {required: [vegetarian_lunch, step_free]}
+expect:
+  feasible: true
+  cash_totals_minor: {value: 99500, balanced: 102500, flexible_comfort: 105500, interest_led: 111500}
+  excluded_items: [pl-museum-annex]

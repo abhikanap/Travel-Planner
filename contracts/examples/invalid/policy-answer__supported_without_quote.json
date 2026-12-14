@@ -1,0 +1,14 @@
+{
+  "status": "supported",
+  "display": "USD 0.00",
+  "penalty_minor": 0,
+  "currency": "USD",
+  "cutoff_local": "2027-01-15T18:00",
+  "cutoff_zone": "America/New_York",
+  "section": "Cancellation · refundable room",
+  "quote": null,
+  "clause_ids": [
+    "cl-hotel-flex-cancel"
+  ],
+  "reason": null
+}

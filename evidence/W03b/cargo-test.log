@@ -1,0 +1,53 @@
+warning: unused workspace dependency `tokio-stream`
+  --> Cargo.toml:25:1
+   |
+25 | tokio-stream = "0.1"
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `tokio-stream`
+warning: workspace (manifest) generated 1 warning
+   Compiling tp-api v0.1.0 (<repo>/../worktrees/agent-a3cd390577d877595/crates/api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.14s
+     Running unittests src/lib.rs (target/debug/build/tp-api/6c4b506fb2a7b224/out/tp_api-6c4b506fb2a7b224)
+
+running 3 tests
+test domain_port::tests::horizon_matches_domain ... ok
+test contracts::tests::pointer_to_dotted ... ok
+test contracts::tests::all_schemas_compile_and_examples_check ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src/main.rs (target/debug/build/tp-api/20e4921767b25a03/out/tp_api-20e4921767b25a03)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api.rs (target/debug/build/tp-api/b72703958a3ea044/out/api-b72703958a3ea044)
+
+running 15 tests
+test selection_of_expired_quote_is_409_offer_expired ... ok
+test events_page_with_cursor_and_limit ... ok
+test invalid_briefs_are_422_with_contract_codes ... ok
+test policy_answers_from_fixture_clauses ... ok
+test create_get_trip_with_etag_and_location ... ok
+test export_is_501_and_health_endpoints ... ok
+test run_admission_is_idempotent ... ok
+test patch_requires_if_match_and_rejects_stale ... ok
+test other_owner_sees_404_everywhere ... ok
+test delete_trip_twice_then_gone ... ok
+test selection_put_get_stale_and_invalid ... ok
+test variants_pending_then_completed_result ... ok
+test sse_heartbeat_404_and_stream_cap ... ok
+test ten_concurrent_same_key_posts_create_one_run ... ok
+test sse_replays_then_tails_live_events_and_closes_on_terminal ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.55s
+
+   Doc-tests tp_api
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

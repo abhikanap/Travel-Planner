@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-planner.example/contracts/schemas/run-request.schema.json",
+  "title": "RunRequest",
+  "description": "POST /api/v1/trips/{trip_id}/runs body. Sent with an Idempotency-Key header. The same key and body return the same run; the same key with a different body returns 409 idempotency_conflict. A trip_revision other than the current one returns 409 stale_revision.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["trip_revision"],
+  "properties": {
+    "trip_revision": { "type": "integer", "minimum": 1 }
+  }
+}

@@ -1,0 +1,25 @@
+case_id: dev-family-cutoff
+split: dev
+requirements: [TP-03, TP-05, TP-06]
+clock: "2026-12-13T15:00:00-05:00"
+dataset: nyc-offers/v1
+mode: plan
+critical: true
+borough: Manhattan
+source: specs/000-interfaces.md §3 worked case seed + clause cl-hotel-flex-cancel; specs/001 §6
+input_ref: family-weekend
+expect:
+  feasible: true
+  cash_totals_minor: {value: 99500, balanced: 102500, flexible_comfort: 105500, interest_led: 111500}
+  holds_total_minor: {value: 0, balanced: 0, flexible_comfort: 10000, interest_led: 0}
+  labels: [value, balanced, flexible_comfort, interest_led]
+  value_offer_ids: [off-air-bos-jfk, off-hotel-std, off-meals-family, off-transfer-subway, off-adm-museum]
+  policy:
+    - {offer_id: off-hotel-flex, question: "What would it cost to cancel on Friday?", scenario_time_local: "2027-01-15T17:59",
+       scenario_zone: America/New_York, status: supported, penalty_minor: 0, clause_ids: [cl-hotel-flex-cancel],
+       cutoff_local: "2027-01-15T18:00"}
+    - {offer_id: off-hotel-flex, question: "What would it cost to cancel on Friday?", scenario_time_local: "2027-01-15T18:00",
+       scenario_zone: America/New_York, status: supported, penalty_minor: 32000, clause_ids: [cl-hotel-flex-cancel],
+       cutoff_local: "2027-01-15T18:00"}
+    - {offer_id: off-hotel-std, question: "Can I cancel?", scenario_time_local: "2027-01-15T18:00", status: unknown,
+       penalty_minor: null}

@@ -1,0 +1,17 @@
+{
+  "status": "needs_input",
+  "display": "When would you cancel? The deadline is 2027-01-15 18:00 America/New_York.",
+  "penalty_minor": null,
+  "currency": "USD",
+  "cutoff_local": "2027-01-15T18:00",
+  "cutoff_zone": "America/New_York",
+  "section": "Cancellation · refundable room",
+  "quote": "Cancel before January 15 at 18:00 New York time for a full refund. From 18:00, the one-night charge is retained.",
+  "clause_ids": [
+    "cl-hotel-flex-cancel"
+  ],
+  "reason": "missing_scenario_time",
+  "missing_inputs": [
+    "scenario_time_local"
+  ]
+}

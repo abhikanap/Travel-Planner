@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "outside_horizon",
+    "field": "dates.end",
+    "retryable": false,
+    "message": "Trips must end by 2027-06-30."
+  }
+}

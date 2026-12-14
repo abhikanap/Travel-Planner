@@ -1,0 +1,1100 @@
+{
+  "missing_labels": [],
+  "model": {
+    "model_id": null,
+    "outcome": "not_called",
+    "profile": "fixture"
+  },
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "variants": [
+    {
+      "cash_total_minor": 99500,
+      "cost_lines": [
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-16T22:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-transfer-subway",
+          "local_zone": "America/New_York",
+          "offer_id": "off-transfer-subway",
+          "parent_line_id": null,
+          "party_total_minor": 6000,
+          "price_label": "estimate",
+          "supplier_url": "https://suppliers.example/offers/off-transfer-subway",
+          "title": "Airport transfers by subway and AirTrain, round trip",
+          "type": "transfers"
+        },
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-20T04:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-adm-museum",
+          "local_zone": "America/New_York",
+          "offer_id": "off-adm-museum",
+          "parent_line_id": null,
+          "party_total_minor": 7500,
+          "price_label": "quote",
+          "supplier_url": "https://suppliers.example/offers/off-adm-museum",
+          "title": "Meridian Museum timed entry 09:30, 3 tickets",
+          "type": "admissions"
+        },
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-16T22:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-meals-family",
+          "local_zone": "America/New_York",
+          "offer_id": "off-meals-family",
+          "parent_line_id": null,
+          "party_total_minor": 15000,
+          "price_label": "estimate",
+          "supplier_url": "https://suppliers.example/offers/off-meals-family",
+          "title": "Family meals estimate, 2 days",
+          "type": "meals"
+        },
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-20T04:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-hotel-std",
+          "local_zone": "America/New_York",
+          "offer_id": "off-hotel-std",
+          "parent_line_id": null,
+          "party_total_minor": 26000,
+          "price_label": "quote",
+          "supplier_url": "https://suppliers.example/offers/off-hotel-std",
+          "title": "Harbor Lantern Hotel, standard rate, 1 night incl. fees",
+          "type": "lodging"
+        },
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-20T04:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-air-bos-jfk",
+          "local_zone": "America/New_York",
+          "offer_id": "off-air-bos-jfk",
+          "parent_line_id": null,
+          "party_total_minor": 45000,
+          "price_label": "quote",
+          "supplier_url": "https://suppliers.example/offers/off-air-bos-jfk",
+          "title": "Skylark Air BOS-JFK round trip, 3 travelers",
+          "type": "transport"
+        }
+      ],
+      "currency": "USD",
+      "days": [
+        {
+          "borough": "Manhattan",
+          "date": "2027-01-16",
+          "rows": [
+            {
+              "duration_min": 90,
+              "end_local": "2027-01-16T07:30",
+              "end_utc": "2027-01-16T12:30:00Z",
+              "kind": "travel",
+              "maps_url": null,
+              "ref_id": "off-air-bos-jfk",
+              "source_id": "src-flight-fixture",
+              "start_local": "2027-01-16T06:00",
+              "start_utc": "2027-01-16T11:00:00Z",
+              "timezone": "America/New_York",
+              "title": "Travel leg · Skylark Air BOS-JFK round trip, 3 travelers"
+            },
+            {
+              "duration_min": 45,
+              "end_local": "2027-01-16T08:15",
+              "end_utc": "2027-01-16T13:15:00Z",
+              "kind": "travel",
+              "maps_url": null,
+              "ref_id": "off-transfer-subway",
+              "source_id": "src-transfer-fixture",
+              "start_local": "2027-01-16T07:30",
+              "start_utc": "2027-01-16T12:30:00Z",
+              "timezone": "America/New_York",
+              "title": "Travel leg · Airport transfers by subway and AirTrain, round trip from JFK"
+            },
+            {
+              "duration_min": 60,
+              "end_local": "2027-01-16T10:30",
+              "end_utc": "2027-01-16T15:30:00Z",
+              "kind": "visit",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Meridian%20Museum%20of%20Natural%20Wonders%20%28fictional%29%2C%20Manhattan%2C%20New%20York%2C%20NY",
+              "ref_id": "pl-museum-main",
+              "source_id": "src-venue-fixture",
+              "start_local": "2027-01-16T09:30",
+              "start_utc": "2027-01-16T14:30:00Z",
+              "timezone": "America/New_York",
+              "title": "Meridian Museum of Natural Wonders (fictional) visit within its reserved window"
+            },
+            {
+              "duration_min": 15,
+              "end_local": "2027-01-16T10:45",
+              "end_utc": "2027-01-16T15:45:00Z",
+              "kind": "buffer",
+              "maps_url": null,
+              "ref_id": null,
+              "source_id": null,
+              "start_local": "2027-01-16T10:30",
+              "start_utc": "2027-01-16T15:30:00Z",
+              "timezone": "America/New_York",
+              "title": "Buffer · walk to station and allow for delay"
+            },
+            {
+              "duration_min": 20,
+              "end_local": "2027-01-16T11:05",
+              "end_utc": "2027-01-16T16:05:00Z",
+              "kind": "travel",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Green%20Lantern%20Kitchen%20%28fictional%29%2C%20Manhattan%2C%20New%20York%2C%20NY",
+              "ref_id": "rt-museum-lunch-subway",
+              "source_id": "src-routes-fixture",
+              "start_local": "2027-01-16T10:45",
+              "start_utc": "2027-01-16T15:45:00Z",
+              "timezone": "America/New_York",
+              "title": "Travel leg · train to Green Lantern Kitchen (fictional)"
+            },
+            {
+              "duration_min": 45,
+              "end_local": "2027-01-16T11:50",
+              "end_utc": "2027-01-16T16:50:00Z",
+              "kind": "meal",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Green%20Lantern%20Kitchen%20%28fictional%29%2C%20Manhattan%2C%20New%20York%2C%20NY",
+              "ref_id": "pl-lunch-veg",
+              "source_id": "src-dining-fixture",
+              "start_local": "2027-01-16T11:05",
+              "start_utc": "2027-01-16T16:05:00Z",
+              "timezone": "America/New_York",
+              "title": "Vegetarian lunch · Green Lantern Kitchen (fictional)"
+            },
+            {
+              "duration_min": 30,
+              "end_local": "2027-01-16T12:20",
+              "end_utc": "2027-01-16T17:20:00Z",
+              "kind": "rest",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Quiet%20Court%20Garden%20Plaza%20%28fictional%29%2C%20Manhattan%2C%20New%20York%2C%20NY",
+              "ref_id": "pl-rest-plaza",
+              "source_id": "src-venue-fixture",
+              "start_local": "2027-01-16T11:50",
+              "start_utc": "2027-01-16T16:50:00Z",
+              "timezone": "America/New_York",
+              "title": "Unscheduled rest · Quiet Court Garden Plaza (fictional)"
+            }
+          ]
+        },
+        {
+          "borough": "Brooklyn",
+          "date": "2027-01-17",
+          "rows": [
+            {
+              "duration_min": 90,
+              "end_local": "2027-01-17T10:30",
+              "end_utc": "2027-01-17T15:30:00Z",
+              "kind": "visit",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Greenmeadow%20Park%20%28fictional%29%2C%20Brooklyn%2C%20New%20York%2C%20NY",
+              "ref_id": "pl-bk-park",
+              "source_id": "src-venue-fixture",
+              "start_local": "2027-01-17T09:00",
+              "start_utc": "2027-01-17T14:00:00Z",
+              "timezone": "America/New_York",
+              "title": "Greenmeadow Park (fictional) visit"
+            },
+            {
+              "duration_min": 45,
+              "end_local": "2027-01-17T16:00",
+              "end_utc": "2027-01-17T21:00:00Z",
+              "kind": "travel",
+              "maps_url": null,
+              "ref_id": "off-transfer-subway",
+              "source_id": "src-transfer-fixture",
+              "start_local": "2027-01-17T15:15",
+              "start_utc": "2027-01-17T20:15:00Z",
+              "timezone": "America/New_York",
+              "title": "Travel leg · Airport transfers by subway and AirTrain, round trip to JFK"
+            },
+            {
+              "duration_min": 120,
+              "end_local": "2027-01-17T18:00",
+              "end_utc": "2027-01-17T23:00:00Z",
+              "kind": "buffer",
+              "maps_url": null,
+              "ref_id": null,
+              "source_id": null,
+              "start_local": "2027-01-17T16:00",
+              "start_utc": "2027-01-17T21:00:00Z",
+              "timezone": "America/New_York",
+              "title": "Buffer · airport check-in and security"
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        {
+          "item_id": "pl-bk-hearth",
+          "reason": "Vegetarian options unverified",
+          "reason_code": "required_evidence_missing"
+        },
+        {
+          "item_id": "pl-museum-annex",
+          "reason": "Step-free entry unverified",
+          "reason_code": "required_evidence_missing"
+        },
+        {
+          "item_id": "pl-qn-rink",
+          "reason": "No step-free entry",
+          "reason_code": "required_condition_unmet"
+        }
+      ],
+      "fallback": false,
+      "holds_total_minor": 0,
+      "label": "value",
+      "offer_ids": [
+        "off-air-bos-jfk",
+        "off-hotel-std",
+        "off-meals-family",
+        "off-transfer-subway",
+        "off-adm-museum"
+      ],
+      "rank": 1,
+      "stop_ids": [
+        "pl-museum-main",
+        "pl-lunch-veg",
+        "pl-bk-park"
+      ],
+      "tradeoffs": [
+        {
+          "key": "refundable",
+          "text": "Cancellation terms for Harbor Lantern Hotel, standard rate, 1 night incl. fees are unknown."
+        },
+        {
+          "key": "slow_pace",
+          "text": "90 minutes of airport transfers for the party."
+        }
+      ],
+      "variant_id": "dd9bbfa7-10a3-8f80-8887-f928980e0588"
+    },
+    {
+      "cash_total_minor": 102500,
+      "cost_lines": [
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-20T04:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-adm-museum",
+          "local_zone": "America/New_York",
+          "offer_id": "off-adm-museum",
+          "parent_line_id": null,
+          "party_total_minor": 7500,
+          "price_label": "quote",
+          "supplier_url": "https://suppliers.example/offers/off-adm-museum",
+          "title": "Meridian Museum timed entry 09:30, 3 tickets",
+          "type": "admissions"
+        },
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-20T04:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-transfer-car",
+          "local_zone": "America/New_York",
+          "offer_id": "off-transfer-car",
+          "parent_line_id": null,
+          "party_total_minor": 9000,
+          "price_label": "quote",
+          "supplier_url": "https://suppliers.example/offers/off-transfer-car",
+          "title": "Metro Shuttle private car, round trip",
+          "type": "transfers"
+        },
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-16T22:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-meals-family",
+          "local_zone": "America/New_York",
+          "offer_id": "off-meals-family",
+          "parent_line_id": null,
+          "party_total_minor": 15000,
+          "price_label": "estimate",
+          "supplier_url": "https://suppliers.example/offers/off-meals-family",
+          "title": "Family meals estimate, 2 days",
+          "type": "meals"
+        },
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-20T04:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-hotel-std",
+          "local_zone": "America/New_York",
+          "offer_id": "off-hotel-std",
+          "parent_line_id": null,
+          "party_total_minor": 26000,
+          "price_label": "quote",
+          "supplier_url": "https://suppliers.example/offers/off-hotel-std",
+          "title": "Harbor Lantern Hotel, standard rate, 1 night incl. fees",
+          "type": "lodging"
+        },
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-20T04:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-air-bos-jfk",
+          "local_zone": "America/New_York",
+          "offer_id": "off-air-bos-jfk",
+          "parent_line_id": null,
+          "party_total_minor": 45000,
+          "price_label": "quote",
+          "supplier_url": "https://suppliers.example/offers/off-air-bos-jfk",
+          "title": "Skylark Air BOS-JFK round trip, 3 travelers",
+          "type": "transport"
+        }
+      ],
+      "currency": "USD",
+      "days": [
+        {
+          "borough": "Manhattan",
+          "date": "2027-01-16",
+          "rows": [
+            {
+              "duration_min": 90,
+              "end_local": "2027-01-16T07:30",
+              "end_utc": "2027-01-16T12:30:00Z",
+              "kind": "travel",
+              "maps_url": null,
+              "ref_id": "off-air-bos-jfk",
+              "source_id": "src-flight-fixture",
+              "start_local": "2027-01-16T06:00",
+              "start_utc": "2027-01-16T11:00:00Z",
+              "timezone": "America/New_York",
+              "title": "Travel leg · Skylark Air BOS-JFK round trip, 3 travelers"
+            },
+            {
+              "duration_min": 20,
+              "end_local": "2027-01-16T07:50",
+              "end_utc": "2027-01-16T12:50:00Z",
+              "kind": "travel",
+              "maps_url": null,
+              "ref_id": "off-transfer-car",
+              "source_id": "src-transfer-fixture",
+              "start_local": "2027-01-16T07:30",
+              "start_utc": "2027-01-16T12:30:00Z",
+              "timezone": "America/New_York",
+              "title": "Travel leg · Metro Shuttle private car, round trip from JFK"
+            },
+            {
+              "duration_min": 60,
+              "end_local": "2027-01-16T10:30",
+              "end_utc": "2027-01-16T15:30:00Z",
+              "kind": "visit",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Meridian%20Museum%20of%20Natural%20Wonders%20%28fictional%29%2C%20Manhattan%2C%20New%20York%2C%20NY",
+              "ref_id": "pl-museum-main",
+              "source_id": "src-venue-fixture",
+              "start_local": "2027-01-16T09:30",
+              "start_utc": "2027-01-16T14:30:00Z",
+              "timezone": "America/New_York",
+              "title": "Meridian Museum of Natural Wonders (fictional) visit within its reserved window"
+            },
+            {
+              "duration_min": 15,
+              "end_local": "2027-01-16T10:45",
+              "end_utc": "2027-01-16T15:45:00Z",
+              "kind": "buffer",
+              "maps_url": null,
+              "ref_id": null,
+              "source_id": null,
+              "start_local": "2027-01-16T10:30",
+              "start_utc": "2027-01-16T15:30:00Z",
+              "timezone": "America/New_York",
+              "title": "Buffer · walk to station and allow for delay"
+            },
+            {
+              "duration_min": 20,
+              "end_local": "2027-01-16T11:05",
+              "end_utc": "2027-01-16T16:05:00Z",
+              "kind": "travel",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Green%20Lantern%20Kitchen%20%28fictional%29%2C%20Manhattan%2C%20New%20York%2C%20NY",
+              "ref_id": "rt-museum-lunch-subway",
+              "source_id": "src-routes-fixture",
+              "start_local": "2027-01-16T10:45",
+              "start_utc": "2027-01-16T15:45:00Z",
+              "timezone": "America/New_York",
+              "title": "Travel leg · train to Green Lantern Kitchen (fictional)"
+            },
+            {
+              "duration_min": 45,
+              "end_local": "2027-01-16T11:50",
+              "end_utc": "2027-01-16T16:50:00Z",
+              "kind": "meal",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Green%20Lantern%20Kitchen%20%28fictional%29%2C%20Manhattan%2C%20New%20York%2C%20NY",
+              "ref_id": "pl-lunch-veg",
+              "source_id": "src-dining-fixture",
+              "start_local": "2027-01-16T11:05",
+              "start_utc": "2027-01-16T16:05:00Z",
+              "timezone": "America/New_York",
+              "title": "Vegetarian lunch · Green Lantern Kitchen (fictional)"
+            },
+            {
+              "duration_min": 30,
+              "end_local": "2027-01-16T12:20",
+              "end_utc": "2027-01-16T17:20:00Z",
+              "kind": "rest",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Quiet%20Court%20Garden%20Plaza%20%28fictional%29%2C%20Manhattan%2C%20New%20York%2C%20NY",
+              "ref_id": "pl-rest-plaza",
+              "source_id": "src-venue-fixture",
+              "start_local": "2027-01-16T11:50",
+              "start_utc": "2027-01-16T16:50:00Z",
+              "timezone": "America/New_York",
+              "title": "Unscheduled rest · Quiet Court Garden Plaza (fictional)"
+            }
+          ]
+        },
+        {
+          "borough": "Brooklyn",
+          "date": "2027-01-17",
+          "rows": [
+            {
+              "duration_min": 90,
+              "end_local": "2027-01-17T10:30",
+              "end_utc": "2027-01-17T15:30:00Z",
+              "kind": "visit",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Greenmeadow%20Park%20%28fictional%29%2C%20Brooklyn%2C%20New%20York%2C%20NY",
+              "ref_id": "pl-bk-park",
+              "source_id": "src-venue-fixture",
+              "start_local": "2027-01-17T09:00",
+              "start_utc": "2027-01-17T14:00:00Z",
+              "timezone": "America/New_York",
+              "title": "Greenmeadow Park (fictional) visit"
+            },
+            {
+              "duration_min": 20,
+              "end_local": "2027-01-17T16:00",
+              "end_utc": "2027-01-17T21:00:00Z",
+              "kind": "travel",
+              "maps_url": null,
+              "ref_id": "off-transfer-car",
+              "source_id": "src-transfer-fixture",
+              "start_local": "2027-01-17T15:40",
+              "start_utc": "2027-01-17T20:40:00Z",
+              "timezone": "America/New_York",
+              "title": "Travel leg · Metro Shuttle private car, round trip to JFK"
+            },
+            {
+              "duration_min": 120,
+              "end_local": "2027-01-17T18:00",
+              "end_utc": "2027-01-17T23:00:00Z",
+              "kind": "buffer",
+              "maps_url": null,
+              "ref_id": null,
+              "source_id": null,
+              "start_local": "2027-01-17T16:00",
+              "start_utc": "2027-01-17T21:00:00Z",
+              "timezone": "America/New_York",
+              "title": "Buffer · airport check-in and security"
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        {
+          "item_id": "pl-bk-hearth",
+          "reason": "Vegetarian options unverified",
+          "reason_code": "required_evidence_missing"
+        },
+        {
+          "item_id": "pl-museum-annex",
+          "reason": "Step-free entry unverified",
+          "reason_code": "required_evidence_missing"
+        },
+        {
+          "item_id": "pl-qn-rink",
+          "reason": "No step-free entry",
+          "reason_code": "required_condition_unmet"
+        }
+      ],
+      "fallback": false,
+      "holds_total_minor": 0,
+      "label": "balanced",
+      "offer_ids": [
+        "off-air-bos-jfk",
+        "off-hotel-std",
+        "off-meals-family",
+        "off-transfer-car",
+        "off-adm-museum"
+      ],
+      "rank": 2,
+      "stop_ids": [
+        "pl-museum-main",
+        "pl-lunch-veg",
+        "pl-bk-park"
+      ],
+      "tradeoffs": [
+        {
+          "key": "cost",
+          "text": "Costs USD 30.00 more than Value for 50 fewer transfer minutes."
+        }
+      ],
+      "variant_id": "f896d458-a3b1-8c82-abf8-ee1aebb9c168"
+    },
+    {
+      "cash_total_minor": 105500,
+      "cost_lines": [
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-16T22:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-transfer-subway",
+          "local_zone": "America/New_York",
+          "offer_id": "off-transfer-subway",
+          "parent_line_id": null,
+          "party_total_minor": 6000,
+          "price_label": "estimate",
+          "supplier_url": "https://suppliers.example/offers/off-transfer-subway",
+          "title": "Airport transfers by subway and AirTrain, round trip",
+          "type": "transfers"
+        },
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-20T04:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-adm-museum",
+          "local_zone": "America/New_York",
+          "offer_id": "off-adm-museum",
+          "parent_line_id": null,
+          "party_total_minor": 7500,
+          "price_label": "quote",
+          "supplier_url": "https://suppliers.example/offers/off-adm-museum",
+          "title": "Meridian Museum timed entry 09:30, 3 tickets",
+          "type": "admissions"
+        },
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-20T04:59:00Z",
+          "included_in_cash": false,
+          "line_id": "ln-off-hold-flex",
+          "local_zone": "America/New_York",
+          "offer_id": "off-hold-flex",
+          "parent_line_id": "ln-off-hotel-flex",
+          "party_total_minor": 10000,
+          "price_label": "refundable_hold",
+          "supplier_url": "https://suppliers.example/offers/off-hold-flex",
+          "title": "Refundable hold for the flexible rate",
+          "type": "hold"
+        },
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-16T22:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-meals-family",
+          "local_zone": "America/New_York",
+          "offer_id": "off-meals-family",
+          "parent_line_id": null,
+          "party_total_minor": 15000,
+          "price_label": "estimate",
+          "supplier_url": "https://suppliers.example/offers/off-meals-family",
+          "title": "Family meals estimate, 2 days",
+          "type": "meals"
+        },
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-20T04:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-hotel-flex",
+          "local_zone": "America/New_York",
+          "offer_id": "off-hotel-flex",
+          "parent_line_id": null,
+          "party_total_minor": 32000,
+          "price_label": "quote",
+          "supplier_url": "https://suppliers.example/offers/off-hotel-flex",
+          "title": "Harbor Lantern Hotel, flexible rate, 1 night incl. fees",
+          "type": "lodging"
+        },
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-20T04:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-air-bos-jfk",
+          "local_zone": "America/New_York",
+          "offer_id": "off-air-bos-jfk",
+          "parent_line_id": null,
+          "party_total_minor": 45000,
+          "price_label": "quote",
+          "supplier_url": "https://suppliers.example/offers/off-air-bos-jfk",
+          "title": "Skylark Air BOS-JFK round trip, 3 travelers",
+          "type": "transport"
+        }
+      ],
+      "currency": "USD",
+      "days": [
+        {
+          "borough": "Manhattan",
+          "date": "2027-01-16",
+          "rows": [
+            {
+              "duration_min": 90,
+              "end_local": "2027-01-16T07:30",
+              "end_utc": "2027-01-16T12:30:00Z",
+              "kind": "travel",
+              "maps_url": null,
+              "ref_id": "off-air-bos-jfk",
+              "source_id": "src-flight-fixture",
+              "start_local": "2027-01-16T06:00",
+              "start_utc": "2027-01-16T11:00:00Z",
+              "timezone": "America/New_York",
+              "title": "Travel leg · Skylark Air BOS-JFK round trip, 3 travelers"
+            },
+            {
+              "duration_min": 45,
+              "end_local": "2027-01-16T08:15",
+              "end_utc": "2027-01-16T13:15:00Z",
+              "kind": "travel",
+              "maps_url": null,
+              "ref_id": "off-transfer-subway",
+              "source_id": "src-transfer-fixture",
+              "start_local": "2027-01-16T07:30",
+              "start_utc": "2027-01-16T12:30:00Z",
+              "timezone": "America/New_York",
+              "title": "Travel leg · Airport transfers by subway and AirTrain, round trip from JFK"
+            },
+            {
+              "duration_min": 60,
+              "end_local": "2027-01-16T10:30",
+              "end_utc": "2027-01-16T15:30:00Z",
+              "kind": "visit",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Meridian%20Museum%20of%20Natural%20Wonders%20%28fictional%29%2C%20Manhattan%2C%20New%20York%2C%20NY",
+              "ref_id": "pl-museum-main",
+              "source_id": "src-venue-fixture",
+              "start_local": "2027-01-16T09:30",
+              "start_utc": "2027-01-16T14:30:00Z",
+              "timezone": "America/New_York",
+              "title": "Meridian Museum of Natural Wonders (fictional) visit within its reserved window"
+            },
+            {
+              "duration_min": 15,
+              "end_local": "2027-01-16T10:45",
+              "end_utc": "2027-01-16T15:45:00Z",
+              "kind": "buffer",
+              "maps_url": null,
+              "ref_id": null,
+              "source_id": null,
+              "start_local": "2027-01-16T10:30",
+              "start_utc": "2027-01-16T15:30:00Z",
+              "timezone": "America/New_York",
+              "title": "Buffer · walk to station and allow for delay"
+            },
+            {
+              "duration_min": 20,
+              "end_local": "2027-01-16T11:05",
+              "end_utc": "2027-01-16T16:05:00Z",
+              "kind": "travel",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Green%20Lantern%20Kitchen%20%28fictional%29%2C%20Manhattan%2C%20New%20York%2C%20NY",
+              "ref_id": "rt-museum-lunch-subway",
+              "source_id": "src-routes-fixture",
+              "start_local": "2027-01-16T10:45",
+              "start_utc": "2027-01-16T15:45:00Z",
+              "timezone": "America/New_York",
+              "title": "Travel leg · train to Green Lantern Kitchen (fictional)"
+            },
+            {
+              "duration_min": 45,
+              "end_local": "2027-01-16T11:50",
+              "end_utc": "2027-01-16T16:50:00Z",
+              "kind": "meal",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Green%20Lantern%20Kitchen%20%28fictional%29%2C%20Manhattan%2C%20New%20York%2C%20NY",
+              "ref_id": "pl-lunch-veg",
+              "source_id": "src-dining-fixture",
+              "start_local": "2027-01-16T11:05",
+              "start_utc": "2027-01-16T16:05:00Z",
+              "timezone": "America/New_York",
+              "title": "Vegetarian lunch · Green Lantern Kitchen (fictional)"
+            },
+            {
+              "duration_min": 30,
+              "end_local": "2027-01-16T12:20",
+              "end_utc": "2027-01-16T17:20:00Z",
+              "kind": "rest",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Quiet%20Court%20Garden%20Plaza%20%28fictional%29%2C%20Manhattan%2C%20New%20York%2C%20NY",
+              "ref_id": "pl-rest-plaza",
+              "source_id": "src-venue-fixture",
+              "start_local": "2027-01-16T11:50",
+              "start_utc": "2027-01-16T16:50:00Z",
+              "timezone": "America/New_York",
+              "title": "Unscheduled rest · Quiet Court Garden Plaza (fictional)"
+            }
+          ]
+        },
+        {
+          "borough": "Brooklyn",
+          "date": "2027-01-17",
+          "rows": [
+            {
+              "duration_min": 90,
+              "end_local": "2027-01-17T10:30",
+              "end_utc": "2027-01-17T15:30:00Z",
+              "kind": "visit",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Greenmeadow%20Park%20%28fictional%29%2C%20Brooklyn%2C%20New%20York%2C%20NY",
+              "ref_id": "pl-bk-park",
+              "source_id": "src-venue-fixture",
+              "start_local": "2027-01-17T09:00",
+              "start_utc": "2027-01-17T14:00:00Z",
+              "timezone": "America/New_York",
+              "title": "Greenmeadow Park (fictional) visit"
+            },
+            {
+              "duration_min": 45,
+              "end_local": "2027-01-17T16:00",
+              "end_utc": "2027-01-17T21:00:00Z",
+              "kind": "travel",
+              "maps_url": null,
+              "ref_id": "off-transfer-subway",
+              "source_id": "src-transfer-fixture",
+              "start_local": "2027-01-17T15:15",
+              "start_utc": "2027-01-17T20:15:00Z",
+              "timezone": "America/New_York",
+              "title": "Travel leg · Airport transfers by subway and AirTrain, round trip to JFK"
+            },
+            {
+              "duration_min": 120,
+              "end_local": "2027-01-17T18:00",
+              "end_utc": "2027-01-17T23:00:00Z",
+              "kind": "buffer",
+              "maps_url": null,
+              "ref_id": null,
+              "source_id": null,
+              "start_local": "2027-01-17T16:00",
+              "start_utc": "2027-01-17T21:00:00Z",
+              "timezone": "America/New_York",
+              "title": "Buffer · airport check-in and security"
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        {
+          "item_id": "pl-bk-hearth",
+          "reason": "Vegetarian options unverified",
+          "reason_code": "required_evidence_missing"
+        },
+        {
+          "item_id": "pl-museum-annex",
+          "reason": "Step-free entry unverified",
+          "reason_code": "required_evidence_missing"
+        },
+        {
+          "item_id": "pl-qn-rink",
+          "reason": "No step-free entry",
+          "reason_code": "required_condition_unmet"
+        }
+      ],
+      "fallback": false,
+      "holds_total_minor": 10000,
+      "label": "flexible_comfort",
+      "offer_ids": [
+        "off-air-bos-jfk",
+        "off-hotel-flex",
+        "off-meals-family",
+        "off-transfer-subway",
+        "off-adm-museum",
+        "off-hold-flex"
+      ],
+      "rank": 3,
+      "stop_ids": [
+        "pl-museum-main",
+        "pl-lunch-veg",
+        "pl-bk-park"
+      ],
+      "tradeoffs": [
+        {
+          "key": "cost",
+          "text": "Costs USD 60.00 more than Value."
+        },
+        {
+          "key": "slow_pace",
+          "text": "90 minutes of airport transfers for the party."
+        }
+      ],
+      "variant_id": "81b955a8-abca-8548-a519-f0689cf2dc95"
+    },
+    {
+      "cash_total_minor": 111500,
+      "cost_lines": [
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-16T22:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-transfer-subway",
+          "local_zone": "America/New_York",
+          "offer_id": "off-transfer-subway",
+          "parent_line_id": null,
+          "party_total_minor": 6000,
+          "price_label": "estimate",
+          "supplier_url": "https://suppliers.example/offers/off-transfer-subway",
+          "title": "Airport transfers by subway and AirTrain, round trip",
+          "type": "transfers"
+        },
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-16T22:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-meals-family",
+          "local_zone": "America/New_York",
+          "offer_id": "off-meals-family",
+          "parent_line_id": null,
+          "party_total_minor": 15000,
+          "price_label": "estimate",
+          "supplier_url": "https://suppliers.example/offers/off-meals-family",
+          "title": "Family meals estimate, 2 days",
+          "type": "meals"
+        },
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-20T04:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-adm-museum-program",
+          "local_zone": "America/New_York",
+          "offer_id": "off-adm-museum-program",
+          "parent_line_id": null,
+          "party_total_minor": 19500,
+          "price_label": "quote",
+          "supplier_url": "https://suppliers.example/offers/off-adm-museum-program",
+          "title": "Meridian Museum family discovery program 09:30, 3 places",
+          "type": "admissions"
+        },
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-20T04:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-hotel-std",
+          "local_zone": "America/New_York",
+          "offer_id": "off-hotel-std",
+          "parent_line_id": null,
+          "party_total_minor": 26000,
+          "price_label": "quote",
+          "supplier_url": "https://suppliers.example/offers/off-hotel-std",
+          "title": "Harbor Lantern Hotel, standard rate, 1 night incl. fees",
+          "type": "lodging"
+        },
+        {
+          "checked_at": "2026-12-13T19:45:00Z",
+          "currency": "USD",
+          "expires_at": "2026-12-20T04:59:00Z",
+          "included_in_cash": true,
+          "line_id": "ln-off-air-bos-jfk",
+          "local_zone": "America/New_York",
+          "offer_id": "off-air-bos-jfk",
+          "parent_line_id": null,
+          "party_total_minor": 45000,
+          "price_label": "quote",
+          "supplier_url": "https://suppliers.example/offers/off-air-bos-jfk",
+          "title": "Skylark Air BOS-JFK round trip, 3 travelers",
+          "type": "transport"
+        }
+      ],
+      "currency": "USD",
+      "days": [
+        {
+          "borough": "Manhattan",
+          "date": "2027-01-16",
+          "rows": [
+            {
+              "duration_min": 90,
+              "end_local": "2027-01-16T07:30",
+              "end_utc": "2027-01-16T12:30:00Z",
+              "kind": "travel",
+              "maps_url": null,
+              "ref_id": "off-air-bos-jfk",
+              "source_id": "src-flight-fixture",
+              "start_local": "2027-01-16T06:00",
+              "start_utc": "2027-01-16T11:00:00Z",
+              "timezone": "America/New_York",
+              "title": "Travel leg · Skylark Air BOS-JFK round trip, 3 travelers"
+            },
+            {
+              "duration_min": 45,
+              "end_local": "2027-01-16T08:15",
+              "end_utc": "2027-01-16T13:15:00Z",
+              "kind": "travel",
+              "maps_url": null,
+              "ref_id": "off-transfer-subway",
+              "source_id": "src-transfer-fixture",
+              "start_local": "2027-01-16T07:30",
+              "start_utc": "2027-01-16T12:30:00Z",
+              "timezone": "America/New_York",
+              "title": "Travel leg · Airport transfers by subway and AirTrain, round trip from JFK"
+            },
+            {
+              "duration_min": 60,
+              "end_local": "2027-01-16T10:30",
+              "end_utc": "2027-01-16T15:30:00Z",
+              "kind": "visit",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Meridian%20Museum%20of%20Natural%20Wonders%20%28fictional%29%2C%20Manhattan%2C%20New%20York%2C%20NY",
+              "ref_id": "pl-museum-main",
+              "source_id": "src-venue-fixture",
+              "start_local": "2027-01-16T09:30",
+              "start_utc": "2027-01-16T14:30:00Z",
+              "timezone": "America/New_York",
+              "title": "Meridian Museum of Natural Wonders (fictional) visit within its reserved window"
+            },
+            {
+              "duration_min": 15,
+              "end_local": "2027-01-16T10:45",
+              "end_utc": "2027-01-16T15:45:00Z",
+              "kind": "buffer",
+              "maps_url": null,
+              "ref_id": null,
+              "source_id": null,
+              "start_local": "2027-01-16T10:30",
+              "start_utc": "2027-01-16T15:30:00Z",
+              "timezone": "America/New_York",
+              "title": "Buffer · walk to station and allow for delay"
+            },
+            {
+              "duration_min": 20,
+              "end_local": "2027-01-16T11:05",
+              "end_utc": "2027-01-16T16:05:00Z",
+              "kind": "travel",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Green%20Lantern%20Kitchen%20%28fictional%29%2C%20Manhattan%2C%20New%20York%2C%20NY",
+              "ref_id": "rt-museum-lunch-subway",
+              "source_id": "src-routes-fixture",
+              "start_local": "2027-01-16T10:45",
+              "start_utc": "2027-01-16T15:45:00Z",
+              "timezone": "America/New_York",
+              "title": "Travel leg · train to Green Lantern Kitchen (fictional)"
+            },
+            {
+              "duration_min": 45,
+              "end_local": "2027-01-16T11:50",
+              "end_utc": "2027-01-16T16:50:00Z",
+              "kind": "meal",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Green%20Lantern%20Kitchen%20%28fictional%29%2C%20Manhattan%2C%20New%20York%2C%20NY",
+              "ref_id": "pl-lunch-veg",
+              "source_id": "src-dining-fixture",
+              "start_local": "2027-01-16T11:05",
+              "start_utc": "2027-01-16T16:05:00Z",
+              "timezone": "America/New_York",
+              "title": "Vegetarian lunch · Green Lantern Kitchen (fictional)"
+            },
+            {
+              "duration_min": 30,
+              "end_local": "2027-01-16T12:20",
+              "end_utc": "2027-01-16T17:20:00Z",
+              "kind": "rest",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Quiet%20Court%20Garden%20Plaza%20%28fictional%29%2C%20Manhattan%2C%20New%20York%2C%20NY",
+              "ref_id": "pl-rest-plaza",
+              "source_id": "src-venue-fixture",
+              "start_local": "2027-01-16T11:50",
+              "start_utc": "2027-01-16T16:50:00Z",
+              "timezone": "America/New_York",
+              "title": "Unscheduled rest · Quiet Court Garden Plaza (fictional)"
+            }
+          ]
+        },
+        {
+          "borough": "Brooklyn",
+          "date": "2027-01-17",
+          "rows": [
+            {
+              "duration_min": 90,
+              "end_local": "2027-01-17T10:30",
+              "end_utc": "2027-01-17T15:30:00Z",
+              "kind": "visit",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=Greenmeadow%20Park%20%28fictional%29%2C%20Brooklyn%2C%20New%20York%2C%20NY",
+              "ref_id": "pl-bk-park",
+              "source_id": "src-venue-fixture",
+              "start_local": "2027-01-17T09:00",
+              "start_utc": "2027-01-17T14:00:00Z",
+              "timezone": "America/New_York",
+              "title": "Greenmeadow Park (fictional) visit"
+            },
+            {
+              "duration_min": 45,
+              "end_local": "2027-01-17T16:00",
+              "end_utc": "2027-01-17T21:00:00Z",
+              "kind": "travel",
+              "maps_url": null,
+              "ref_id": "off-transfer-subway",
+              "source_id": "src-transfer-fixture",
+              "start_local": "2027-01-17T15:15",
+              "start_utc": "2027-01-17T20:15:00Z",
+              "timezone": "America/New_York",
+              "title": "Travel leg · Airport transfers by subway and AirTrain, round trip to JFK"
+            },
+            {
+              "duration_min": 120,
+              "end_local": "2027-01-17T18:00",
+              "end_utc": "2027-01-17T23:00:00Z",
+              "kind": "buffer",
+              "maps_url": null,
+              "ref_id": null,
+              "source_id": null,
+              "start_local": "2027-01-17T16:00",
+              "start_utc": "2027-01-17T21:00:00Z",
+              "timezone": "America/New_York",
+              "title": "Buffer · airport check-in and security"
+            }
+          ]
+        }
+      ],
+      "exclusions": [
+        {
+          "item_id": "pl-bk-hearth",
+          "reason": "Vegetarian options unverified",
+          "reason_code": "required_evidence_missing"
+        },
+        {
+          "item_id": "pl-museum-annex",
+          "reason": "Step-free entry unverified",
+          "reason_code": "required_evidence_missing"
+        },
+        {
+          "item_id": "pl-qn-rink",
+          "reason": "No step-free entry",
+          "reason_code": "required_condition_unmet"
+        }
+      ],
+      "fallback": false,
+      "holds_total_minor": 0,
+      "label": "interest_led",
+      "offer_ids": [
+        "off-air-bos-jfk",
+        "off-hotel-std",
+        "off-meals-family",
+        "off-transfer-subway",
+        "off-adm-museum-program"
+      ],
+      "rank": 4,
+      "stop_ids": [
+        "pl-museum-main",
+        "pl-lunch-veg",
+        "pl-bk-park"
+      ],
+      "tradeoffs": [
+        {
+          "key": "cost",
+          "text": "Costs USD 120.00 more than Value and a higher interest score (2 vs 1)."
+        },
+        {
+          "key": "slow_pace",
+          "text": "90 minutes of airport transfers for the party."
+        }
+      ],
+      "variant_id": "2e090992-ff46-8016-ac9d-95a2cad95f4b"
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,12 @@
+# Named TripBrief inputs referenced by case input_ref. Facts traced to specs/000-interfaces.md §4
+# and contracts/examples/valid/trip-brief__january_family.json (worked product case).
+family-weekend:
+  destination: nyc
+  origin: BOS
+  local_only: false
+  dates: {start: "2027-01-16", end: "2027-01-17"}
+  party: {adults: 2, child_age_bands: ["6-12"], rooms: 1}
+  budget: {currency: USD, minor: 120000}
+  required: [vegetarian_lunch]
+  preferred: [museum, slow_pace]
+  interests: [museum]

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-planner.example/contracts/schemas/common.schema.json",
+  "title": "Common definitions",
+  "description": "Shared scalar shapes. Money is signed integer minor units plus an ISO 4217 currency. Instants are RFC 3339 UTC (Z). Civil times are YYYY-MM-DDTHH:MM plus an IANA zone.",
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 code. Phase 1A fixtures use USD only."
+    },
+    "minor": {
+      "type": "integer",
+      "description": "Signed integer amount in currency minor units (USD cents)."
+    },
+    "local_date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "civil_time": {
+      "type": "string",
+      "description": "Local civil time without offset; always paired with an IANA zone field.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$"
+    },
+    "instant": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339 instant in UTC.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "iana_zone": {
+      "type": "string",
+      "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+-]+)*$",
+      "examples": ["America/New_York"]
+    },
+    "label": {
+      "type": "string",
+      "enum": ["value", "balanced", "flexible_comfort", "interest_led"],
+      "description": "Display: Value, Balanced, Flexible/Comfort, Interest-led. Stable order is the enum order."
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Stable snake_case machine code."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "description": "Opaque stable identifier (fixture IDs such as off-hotel-flex, pl-museum-main)."
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "stage": {
+      "type": "string",
+      "enum": ["brief", "research", "eligibility", "scheduling", "model_proposal", "validation", "publication"]
+    },
+    "run_state": {
+      "type": "string",
+      "enum": ["queued", "running", "completed", "failed", "canceled"]
+    }
+  }
+}

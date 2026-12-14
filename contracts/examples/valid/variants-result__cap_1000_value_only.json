@@ -1,0 +1,331 @@
+{
+  "run_id": "00000000-0000-4000-8000-000000000002",
+  "variants": [
+    {
+      "variant_id": "00000000-0000-4000-8000-000000000201",
+      "label": "value",
+      "rank": 1,
+      "cash_total_minor": 99500,
+      "holds_total_minor": 0,
+      "currency": "USD",
+      "offer_ids": [
+        "off-air-bos-jfk",
+        "off-hotel-std",
+        "off-meals-family",
+        "off-transfer-subway",
+        "off-adm-museum"
+      ],
+      "stop_ids": [
+        "pl-museum-main",
+        "pl-lunch-veg"
+      ],
+      "cost_lines": [
+        {
+          "line_id": "ln-transfer-subway",
+          "offer_id": "off-transfer-subway",
+          "offer_version": 1,
+          "type": "transfers",
+          "title": "Subway transfers JFK and in-city",
+          "party_total_minor": 6000,
+          "currency": "USD",
+          "price_label": "quote",
+          "checked_at": "2026-12-13T19:00:00Z",
+          "expires_at": "2026-12-20T05:00:00Z",
+          "local_zone": "America/New_York",
+          "supplier_url": "https://suppliers.example/off-transfer-subway",
+          "included_in_cash": true,
+          "parent_line_id": null
+        },
+        {
+          "line_id": "ln-adm-museum",
+          "offer_id": "off-adm-museum",
+          "offer_version": 1,
+          "type": "admissions",
+          "title": "Museum timed entry 09:30",
+          "party_total_minor": 7500,
+          "currency": "USD",
+          "price_label": "quote",
+          "checked_at": "2026-12-13T19:00:00Z",
+          "expires_at": "2026-12-20T05:00:00Z",
+          "local_zone": "America/New_York",
+          "supplier_url": "https://suppliers.example/off-adm-museum",
+          "included_in_cash": true,
+          "parent_line_id": null
+        },
+        {
+          "line_id": "ln-meals-family",
+          "offer_id": "off-meals-family",
+          "offer_version": 1,
+          "type": "meals",
+          "title": "Family meals estimate, 2 days",
+          "party_total_minor": 15000,
+          "currency": "USD",
+          "price_label": "estimate",
+          "checked_at": "2026-12-13T19:00:00Z",
+          "expires_at": "2027-01-09T05:00:00Z",
+          "local_zone": "America/New_York",
+          "supplier_url": "https://suppliers.example/off-meals-family",
+          "included_in_cash": true,
+          "parent_line_id": null
+        },
+        {
+          "line_id": "ln-hotel-std",
+          "offer_id": "off-hotel-std",
+          "offer_version": 1,
+          "type": "lodging",
+          "title": "Standard room, 1 night incl. fees",
+          "party_total_minor": 26000,
+          "currency": "USD",
+          "price_label": "quote",
+          "checked_at": "2026-12-13T19:00:00Z",
+          "expires_at": "2026-12-20T05:00:00Z",
+          "local_zone": "America/New_York",
+          "supplier_url": "https://suppliers.example/off-hotel-std",
+          "included_in_cash": true,
+          "parent_line_id": null
+        },
+        {
+          "line_id": "ln-air-bos-jfk",
+          "offer_id": "off-air-bos-jfk",
+          "offer_version": 1,
+          "type": "transport",
+          "title": "Round-trip flights BOS-JFK, party of 3",
+          "party_total_minor": 45000,
+          "currency": "USD",
+          "price_label": "quote",
+          "checked_at": "2026-12-13T19:00:00Z",
+          "expires_at": "2026-12-20T05:00:00Z",
+          "local_zone": "America/New_York",
+          "supplier_url": "https://suppliers.example/off-air-bos-jfk",
+          "included_in_cash": true,
+          "parent_line_id": null
+        }
+      ],
+      "days": [
+        {
+          "date": "2027-01-16",
+          "borough": "Manhattan",
+          "rows": [
+            {
+              "start_local": "2027-01-16T06:00",
+              "end_local": "2027-01-16T07:30",
+              "timezone": "America/New_York",
+              "start_utc": "2027-01-16T11:00:00Z",
+              "end_utc": "2027-01-16T12:30:00Z",
+              "duration_min": 90,
+              "kind": "travel",
+              "title": "Flight BOS to JFK",
+              "ref_id": "off-air-bos-jfk",
+              "source_id": "src-offers-v1",
+              "maps_url": null
+            },
+            {
+              "start_local": "2027-01-16T07:30",
+              "end_local": "2027-01-16T07:45",
+              "timezone": "America/New_York",
+              "start_utc": "2027-01-16T12:30:00Z",
+              "end_utc": "2027-01-16T12:45:00Z",
+              "duration_min": 15,
+              "kind": "buffer",
+              "title": "Buffer · leave the airport",
+              "ref_id": null,
+              "source_id": null,
+              "maps_url": null
+            },
+            {
+              "start_local": "2027-01-16T07:45",
+              "end_local": "2027-01-16T08:30",
+              "timezone": "America/New_York",
+              "start_utc": "2027-01-16T12:45:00Z",
+              "end_utc": "2027-01-16T13:30:00Z",
+              "duration_min": 45,
+              "kind": "travel",
+              "title": "Travel leg · subway JFK to Manhattan",
+              "ref_id": "rt-jfk-manhattan-subway",
+              "source_id": "src-routes-v1",
+              "maps_url": null
+            },
+            {
+              "start_local": "2027-01-16T08:30",
+              "end_local": "2027-01-16T09:30",
+              "timezone": "America/New_York",
+              "start_utc": "2027-01-16T13:30:00Z",
+              "end_utc": "2027-01-16T14:30:00Z",
+              "duration_min": 60,
+              "kind": "rest",
+              "title": "Unscheduled rest",
+              "ref_id": null,
+              "source_id": null,
+              "maps_url": null
+            },
+            {
+              "start_local": "2027-01-16T09:30",
+              "end_local": "2027-01-16T10:30",
+              "timezone": "America/New_York",
+              "start_utc": "2027-01-16T14:30:00Z",
+              "end_utc": "2027-01-16T15:30:00Z",
+              "duration_min": 60,
+              "kind": "visit",
+              "title": "Museum visit within its reserved window",
+              "ref_id": "pl-museum-main",
+              "source_id": "src-places-v1",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=pl-museum-main"
+            },
+            {
+              "start_local": "2027-01-16T10:30",
+              "end_local": "2027-01-16T10:45",
+              "timezone": "America/New_York",
+              "start_utc": "2027-01-16T15:30:00Z",
+              "end_utc": "2027-01-16T15:45:00Z",
+              "duration_min": 15,
+              "kind": "buffer",
+              "title": "Buffer · walk to station and allow for delay",
+              "ref_id": null,
+              "source_id": null,
+              "maps_url": null
+            },
+            {
+              "start_local": "2027-01-16T10:45",
+              "end_local": "2027-01-16T11:05",
+              "timezone": "America/New_York",
+              "start_utc": "2027-01-16T15:45:00Z",
+              "end_utc": "2027-01-16T16:05:00Z",
+              "duration_min": 20,
+              "kind": "travel",
+              "title": "Travel leg · train to lunch neighborhood",
+              "ref_id": "rt-museum-lunch",
+              "source_id": "src-routes-v1",
+              "maps_url": null
+            },
+            {
+              "start_local": "2027-01-16T11:05",
+              "end_local": "2027-01-16T11:50",
+              "timezone": "America/New_York",
+              "start_utc": "2027-01-16T16:05:00Z",
+              "end_utc": "2027-01-16T16:50:00Z",
+              "duration_min": 45,
+              "kind": "meal",
+              "title": "Vegetarian lunch",
+              "ref_id": "pl-lunch-veg",
+              "source_id": "src-places-v1",
+              "maps_url": "https://www.google.com/maps/search/?api=1&query=pl-lunch-veg"
+            },
+            {
+              "start_local": "2027-01-16T11:50",
+              "end_local": "2027-01-16T12:20",
+              "timezone": "America/New_York",
+              "start_utc": "2027-01-16T16:50:00Z",
+              "end_utc": "2027-01-16T17:20:00Z",
+              "duration_min": 30,
+              "kind": "rest",
+              "title": "Unscheduled rest",
+              "ref_id": null,
+              "source_id": null,
+              "maps_url": null
+            }
+          ]
+        },
+        {
+          "date": "2027-01-17",
+          "borough": "Manhattan",
+          "rows": [
+            {
+              "start_local": "2027-01-17T09:00",
+              "end_local": "2027-01-17T12:00",
+              "timezone": "America/New_York",
+              "start_utc": "2027-01-17T14:00:00Z",
+              "end_utc": "2027-01-17T17:00:00Z",
+              "duration_min": 180,
+              "kind": "rest",
+              "title": "Unscheduled rest · slow morning",
+              "ref_id": null,
+              "source_id": null,
+              "maps_url": null
+            },
+            {
+              "start_local": "2027-01-17T15:00",
+              "end_local": "2027-01-17T15:45",
+              "timezone": "America/New_York",
+              "start_utc": "2027-01-17T20:00:00Z",
+              "end_utc": "2027-01-17T20:45:00Z",
+              "duration_min": 45,
+              "kind": "travel",
+              "title": "Travel leg · subway Manhattan to JFK",
+              "ref_id": "rt-manhattan-jfk-subway",
+              "source_id": "src-routes-v1",
+              "maps_url": null
+            },
+            {
+              "start_local": "2027-01-17T15:45",
+              "end_local": "2027-01-17T16:00",
+              "timezone": "America/New_York",
+              "start_utc": "2027-01-17T20:45:00Z",
+              "end_utc": "2027-01-17T21:00:00Z",
+              "duration_min": 15,
+              "kind": "buffer",
+              "title": "Buffer · walk to terminal",
+              "ref_id": null,
+              "source_id": null,
+              "maps_url": null
+            },
+            {
+              "start_local": "2027-01-17T16:00",
+              "end_local": "2027-01-17T18:00",
+              "timezone": "America/New_York",
+              "start_utc": "2027-01-17T21:00:00Z",
+              "end_utc": "2027-01-17T23:00:00Z",
+              "duration_min": 120,
+              "kind": "buffer",
+              "title": "Airport buffer before 18:00 departure",
+              "ref_id": "off-air-bos-jfk",
+              "source_id": "src-offers-v1",
+              "maps_url": null
+            }
+          ]
+        }
+      ],
+      "tradeoffs": [
+        {
+          "key": "nonrefundable_room",
+          "text": "Room refundability is unknown."
+        }
+      ],
+      "exclusions": [
+        {
+          "item_id": "pl-museum-annex",
+          "reason": "Step-free entry unverified.",
+          "reason_code": "required_fact_unknown"
+        }
+      ],
+      "fallback": true
+    }
+  ],
+  "missing_labels": [
+    {
+      "label": "balanced",
+      "reason_code": "over_cap",
+      "reason": "Cheapest Balanced plan costs USD 1,025, above the USD 1,000 cap."
+    },
+    {
+      "label": "flexible_comfort",
+      "reason_code": "over_cap",
+      "reason": "Cheapest Flexible/Comfort plan costs USD 1,055, above the USD 1,000 cap."
+    },
+    {
+      "label": "interest_led",
+      "reason_code": "over_cap",
+      "reason": "Cheapest Interest-led plan costs USD 1,115, above the USD 1,000 cap."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "binding_cap",
+      "message": "The cash cap removed 3 of 4 plans. Edit the cap and start a new run to compare them."
+    }
+  ],
+  "model": {
+    "profile": "fixture",
+    "outcome": "not_called",
+    "model_id": null
+  }
+}

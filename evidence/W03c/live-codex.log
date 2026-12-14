@@ -1,0 +1,91 @@
+   Compiling tp-adapters v0.1.0 (<repo>/../worktrees/agent-a4ce8080db18c7ead/crates/adapters)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.24s
+     Running unittests src/lib.rs (target/debug/build/tp-adapters/8b38f03e08fee3e0/out/tp_adapters-8b38f03e08fee3e0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 23 filtered out; finished in 0.00s
+
+     Running tests/env_override.rs (target/debug/build/tp-adapters/8c84a61d845556fe/out/env_override-8c84a61d845556fe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fake_codex.rs (target/debug/build/tp-adapters/64a28893c3a9d810/out/fake_codex-64a28893c3a9d810)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.00s
+
+     Running tests/live_codex.rs (target/debug/build/tp-adapters/a5bb2645d3aaa4a4/out/live_codex-a5bb2645d3aaa4a4)
+
+running 1 test
+codex binary:  /opt/homebrew/bin/codex
+profile:       notebook
+fallbacks:     gpt-6-sol
+codex version: codex-cli 0.160.0 (tested pin: true)
+sign-in:       Logged in using ChatGPT
+resolved model: gpt-6-sol (probe 6406 ms)
+--- propose_candidates
+task:          propose_candidates@v1
+input_hash:    a401f89497247aeb121199242d589aedd020881416d961c016d501923b5de4c6
+prompt_digest: dbf34764799d560ae190bf66913efd821dcefd26b0d2a6d5ede682f20ceb353e
+model_id:      gpt-6-sol
+latency_ms:    7887
+output:
+{
+  "abstain": false,
+  "ranking": {
+    "balanced": "cand-std-car-museum",
+    "flexible_comfort": "cand-flex-subway-museum",
+    "interest_led": "cand-std-subway-program",
+    "value": "cand-std-subway-museum"
+  },
+  "rationale": {
+    "balanced": "Among remaining candidates, 102500/100 + 40 = 1065, the lowest score.",
+    "flexible_comfort": "Lowest remaining refundable cash total is 105500 cents.",
+    "interest_led": "Among remaining candidates, interest score 2 has the lowest cash total at 111500 cents.",
+    "value": "Lowest eligible cash total is 99500 cents."
+  }
+}
+validated:     schema ok, all ranking IDs in the supplied candidate set, distinct
+  value             model=cand-std-subway-museum     deterministic=cand-std-subway-museum     agrees
+  balanced          model=cand-std-car-museum        deterministic=cand-std-car-museum        agrees
+  flexible_comfort  model=cand-flex-subway-museum    deterministic=cand-flex-subway-museum    agrees
+  interest_led      model=cand-std-subway-program    deterministic=cand-std-subway-program    agrees
+recorded:      propose_candidates-a401f89497247aeb.json
+--- explain_clause
+task:          explain_clause@v1
+input_hash:    83785f8e3c6db8d3343cb9c75865d668f9391800ed79959a0dfe2b2ba15276ef
+prompt_digest: e4412cb427f2c85f57d593d1409af6b37b097ff94669465caaf54ddd557bd8ff
+model_id:      gpt-6-sol
+latency_ms:    4786
+output:
+{
+  "clause_ids": [
+    "cl-hotel-flex-cancel"
+  ],
+  "explanation": "Yes. The clause says, “Cancel before January 15 at 18:00 New York time for a full refund,” and 17:59 is before that cutoff.",
+  "status": "supported"
+}
+validated:     schema ok, clause_ids subset of [cl-hotel-flex-cancel]
+status:        "supported" (expected supported: 17:59 is before the 18:00 cutoff)
+recorded:      explain_clause-83785f8e3c6db8d3.json
+resolved model at end: gpt-6-sol
+test live_codex_worked_case ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.61s
+
+     Running tests/replay_fixtures.rs (target/debug/build/tp-adapters/0f091959fc9b6132/out/replay_fixtures-0f091959fc9b6132)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests tp_adapters
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ct-911",
+    "name": "Emergency (police, fire, ambulance)",
+    "kind": "emergency",
+    "phone": "911",
+    "url": null,
+    "jurisdiction": "United States",
+    "last_verified": "2026-12-13",
+    "source_id": "src-contacts-fixture"
+  },
+  {
+    "id": "ct-311",
+    "name": "NYC non-emergency city services",
+    "kind": "city_services",
+    "phone": "311",
+    "url": null,
+    "jurisdiction": "New York City",
+    "last_verified": "2026-12-13",
+    "source_id": "src-contacts-fixture"
+  },
+  {
+    "id": "ct-visitor-desk",
+    "name": "Synthetic NYC visitor help desk (fictional)",
+    "kind": "visitor_info",
+    "phone": "+1-212-555-0100",
+    "url": "https://suppliers.example/contacts/visitor-desk",
+    "jurisdiction": "New York City",
+    "last_verified": "2026-12-13",
+    "source_id": "src-contacts-fixture"
+  },
+  {
+    "id": "ct-hotel-front-desk",
+    "name": "Harbor Lantern Hotel front desk (fictional)",
+    "kind": "supplier",
+    "phone": "+1-212-555-0142",
+    "url": "https://suppliers.example/harbor-lantern-hotel/contact",
+    "jurisdiction": "New York City",
+    "last_verified": "2026-12-13",
+    "source_id": "src-contacts-fixture"
+  },
+  {
+    "id": "ct-airline-desk",
+    "name": "Skylark Air customer care (fictional)",
+    "kind": "supplier",
+    "phone": "+1-617-555-0175",
+    "url": "https://suppliers.example/skylark-air/contact",
+    "jurisdiction": "United States",
+    "last_verified": "2026-12-13",
+    "source_id": "src-contacts-fixture"
+  },
+  {
+    "id": "ct-ferry-info",
+    "name": "Harbor Ferry information line (fictional)",
+    "kind": "transport",
+    "phone": "+1-718-555-0123",
+    "url": "https://suppliers.example/harbor-ferry/contact",
+    "jurisdiction": "New York City",
+    "last_verified": "2026-12-13",
+    "source_id": "src-contacts-fixture"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "title": "explain_clause v1 output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "clause_ids", "explanation"],
+  "properties": {
+    "status": { "type": "string", "enum": ["supported", "unknown", "conflict", "needs_input"] },
+    "clause_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "explanation": { "type": "string" }
+  }
+}

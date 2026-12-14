@@ -1,0 +1,43 @@
+# Compatibility probe: W02a fixtures read from the main checkout (../../../fixtures/nyc/v1, not part of this branch), seeded twice into a scratch database w02a_probe
+DROP DATABASE
+CREATE DATABASE
+$ tp-admin seed fixtures/nyc/v1   # run 1
+{
+  "manifest_id": "nyc-offers/v1",
+  "digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+  "records": {
+    "clauses.json": 3,
+    "offers.json": 36,
+    "places.json": 25,
+    "routes.json": 43,
+    "sources.json": 16
+  },
+  "counts": {
+    "clause": 3,
+    "offer": 36,
+    "place": 25,
+    "registry_release": 1,
+    "route_leg": 43,
+    "source_version": 16
+  }
+}
+$ tp-admin seed fixtures/nyc/v1   # run 2
+{
+  "manifest_id": "nyc-offers/v1",
+  "digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+  "records": {
+    "clauses.json": 3,
+    "offers.json": 36,
+    "places.json": 25,
+    "routes.json": 43,
+    "sources.json": 16
+  },
+  "counts": {
+    "clause": 3,
+    "offer": 36,
+    "place": 25,
+    "registry_release": 1,
+    "route_leg": 43,
+    "source_version": 16
+  }
+}

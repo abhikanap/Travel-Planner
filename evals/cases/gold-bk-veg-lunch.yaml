@@ -1,0 +1,13 @@
+case_id: gold-bk-veg-lunch
+split: gold-candidate
+requirements: [TP-02, TP-04, TP-07]
+clock: "2026-12-13T15:00:00-05:00"
+dataset: nyc-offers/v1
+mode: plan
+borough: Brooklyn
+source: fixtures/nyc/v1/scenarios/brooklyn.json case gold-bk-veg-lunch
+input_ref: scenario:brooklyn/gold-bk-veg-lunch
+expect:
+  feasible: true
+  cash_totals_minor: {value: 15500}
+  value_offer_ids: [off-bk-meals, off-bk-transfer-subway, off-bk-adm-lantern]

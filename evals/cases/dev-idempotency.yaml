@@ -1,0 +1,11 @@
+case_id: dev-idempotency
+split: dev
+requirements: [TP-13]
+clock: "2026-12-13T15:00:00-05:00"
+dataset: nyc-offers/v1
+mode: idempotency
+source: specs/001 §4.11 (same Idempotency-Key + body → same run; changed body → 409 idempotency_conflict)
+input_ref: family-weekend
+expect:
+  same_run_id: true
+  changed_body_conflict: true

@@ -1,0 +1,16 @@
+{
+  "errors": [
+    {
+      "code": "missing_origin",
+      "field": "origin",
+      "retryable": false,
+      "message": "Enter an origin or choose Local-only trip."
+    },
+    {
+      "code": "invalid_range",
+      "field": "dates.end",
+      "retryable": false,
+      "message": "End date is before start date."
+    }
+  ]
+}

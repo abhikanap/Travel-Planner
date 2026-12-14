@@ -1,0 +1,796 @@
+{
+  "checks": [
+    {
+      "name": "cases: every YAML validates against case.schema.json",
+      "passed": true,
+      "detail": "34 cases; []"
+    },
+    {
+      "name": "cases: required dev cases present",
+      "passed": true,
+      "detail": "9 required; missing []"
+    },
+    {
+      "name": "cases: required gold-candidate cases present",
+      "passed": true,
+      "detail": "25 required; missing []"
+    },
+    {
+      "name": "case dev-conflicting-dates: oracle predicts conflicting_dates@dates",
+      "passed": true,
+      "detail": "[('conflicting_dates', 'dates')]"
+    },
+    {
+      "name": "case dev-family-cap-1000: oracle value total 99500",
+      "passed": true,
+      "detail": "99500"
+    },
+    {
+      "name": "case dev-family-cap-1000: oracle missing balanced=over_cap",
+      "passed": true,
+      "detail": "over_cap"
+    },
+    {
+      "name": "case dev-family-cap-1000: oracle missing flexible_comfort=over_cap",
+      "passed": true,
+      "detail": "over_cap"
+    },
+    {
+      "name": "case dev-family-cap-1000: oracle missing interest_led=over_cap",
+      "passed": true,
+      "detail": "over_cap"
+    },
+    {
+      "name": "case dev-family-cutoff: oracle value total 99500",
+      "passed": true,
+      "detail": "99500"
+    },
+    {
+      "name": "case dev-family-cutoff: oracle balanced total 102500",
+      "passed": true,
+      "detail": "102500"
+    },
+    {
+      "name": "case dev-family-cutoff: oracle flexible_comfort total 105500",
+      "passed": true,
+      "detail": "105500"
+    },
+    {
+      "name": "case dev-family-cutoff: oracle interest_led total 111500",
+      "passed": true,
+      "detail": "111500"
+    },
+    {
+      "name": "case dev-family-cutoff: oracle value holds 0",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "case dev-family-cutoff: oracle balanced holds 0",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "case dev-family-cutoff: oracle flexible_comfort holds 10000",
+      "passed": true,
+      "detail": "10000"
+    },
+    {
+      "name": "case dev-family-cutoff: oracle interest_led holds 0",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "case dev-family-cutoff: oracle value offers",
+      "passed": true,
+      "detail": "['off-adm-museum', 'off-air-bos-jfk', 'off-hotel-std', 'off-meals-family', 'off-transfer-subway']"
+    },
+    {
+      "name": "case dev-family-cutoff: oracle policy off-hotel-flex@2027-01-15T17:59 \u2192 supported 0",
+      "passed": true,
+      "detail": "supported 0 ['cl-hotel-flex-cancel']"
+    },
+    {
+      "name": "case dev-family-cutoff: oracle policy off-hotel-flex@2027-01-15T18:00 \u2192 supported 32000",
+      "passed": true,
+      "detail": "supported 32000 ['cl-hotel-flex-cancel']"
+    },
+    {
+      "name": "case dev-family-cutoff: oracle policy off-hotel-std@2027-01-15T18:00 \u2192 unknown",
+      "passed": true,
+      "detail": "unknown None []"
+    },
+    {
+      "name": "case dev-family-exactly-at-cap: oracle value total 99500",
+      "passed": true,
+      "detail": "99500"
+    },
+    {
+      "name": "case dev-family-exactly-at-cap: oracle missing balanced=over_cap",
+      "passed": true,
+      "detail": "over_cap"
+    },
+    {
+      "name": "case dev-family-exactly-at-cap: oracle missing flexible_comfort=over_cap",
+      "passed": true,
+      "detail": "over_cap"
+    },
+    {
+      "name": "case dev-family-exactly-at-cap: oracle missing interest_led=over_cap",
+      "passed": true,
+      "detail": "over_cap"
+    },
+    {
+      "name": "case dev-family-step-free: oracle value total 99500",
+      "passed": true,
+      "detail": "99500"
+    },
+    {
+      "name": "case dev-family-step-free: oracle balanced total 102500",
+      "passed": true,
+      "detail": "102500"
+    },
+    {
+      "name": "case dev-family-step-free: oracle flexible_comfort total 105500",
+      "passed": true,
+      "detail": "105500"
+    },
+    {
+      "name": "case dev-family-step-free: oracle interest_led total 111500",
+      "passed": true,
+      "detail": "111500"
+    },
+    {
+      "name": "case dev-family-step-free: oracle excludes pl-museum-annex",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "case dev-family-weekend: oracle value total 99500",
+      "passed": true,
+      "detail": "99500"
+    },
+    {
+      "name": "case dev-family-weekend: oracle balanced total 102500",
+      "passed": true,
+      "detail": "102500"
+    },
+    {
+      "name": "case dev-family-weekend: oracle flexible_comfort total 105500",
+      "passed": true,
+      "detail": "105500"
+    },
+    {
+      "name": "case dev-family-weekend: oracle interest_led total 111500",
+      "passed": true,
+      "detail": "111500"
+    },
+    {
+      "name": "case dev-family-weekend: oracle value offers",
+      "passed": true,
+      "detail": "['off-adm-museum', 'off-air-bos-jfk', 'off-hotel-std', 'off-meals-family', 'off-transfer-subway']"
+    },
+    {
+      "name": "case dev-horizon-reject: oracle predicts outside_horizon@dates.end",
+      "passed": true,
+      "detail": "[('outside_horizon', 'dates.end')]"
+    },
+    {
+      "name": "case dev-select-reload: oracle value total 99500",
+      "passed": true,
+      "detail": "99500"
+    },
+    {
+      "name": "case gold-bk-theme-park: oracle value total 23400",
+      "passed": true,
+      "detail": "23400"
+    },
+    {
+      "name": "case gold-bk-theme-park: oracle value offers",
+      "passed": true,
+      "detail": "['off-bktp-adm-wonder', 'off-bktp-meals', 'off-bktp-transfer-subway']"
+    },
+    {
+      "name": "case gold-bk-veg-dinner-preferred: oracle value total 15500",
+      "passed": true,
+      "detail": "15500"
+    },
+    {
+      "name": "case gold-bk-veg-dinner-preferred: oracle value offers",
+      "passed": true,
+      "detail": "['off-bk-adm-lantern', 'off-bk-meals', 'off-bk-transfer-subway']"
+    },
+    {
+      "name": "case gold-bk-veg-lunch: oracle value total 15500",
+      "passed": true,
+      "detail": "15500"
+    },
+    {
+      "name": "case gold-bk-veg-lunch: oracle value offers",
+      "passed": true,
+      "detail": "['off-bk-adm-lantern', 'off-bk-meals', 'off-bk-transfer-subway']"
+    },
+    {
+      "name": "case gold-bx-cap-fee: oracle missing value=over_cap",
+      "passed": true,
+      "detail": "over_cap"
+    },
+    {
+      "name": "case gold-bx-family: oracle value total 22800",
+      "passed": true,
+      "detail": "22800"
+    },
+    {
+      "name": "case gold-bx-family: oracle value offers",
+      "passed": true,
+      "detail": "['off-bx-adm-wildlife', 'off-bx-meals', 'off-bx-transfer-subway']"
+    },
+    {
+      "name": "case gold-bx-veg-lunch: oracle value total 22800",
+      "passed": true,
+      "detail": "22800"
+    },
+    {
+      "name": "case gold-bx-veg-lunch: oracle value offers",
+      "passed": true,
+      "detail": "['off-bx-adm-wildlife', 'off-bx-meals', 'off-bx-transfer-subway']"
+    },
+    {
+      "name": "case gold-bx-weekend: oracle value total 105500",
+      "passed": true,
+      "detail": "105500"
+    },
+    {
+      "name": "case gold-bx-weekend: oracle balanced total 110000",
+      "passed": true,
+      "detail": "110000"
+    },
+    {
+      "name": "case gold-bx-weekend: oracle missing flexible_comfort=no_refundable_lodging",
+      "passed": true,
+      "detail": "no_refundable_lodging"
+    },
+    {
+      "name": "case gold-bx-weekend: oracle missing interest_led=no_distinct_choice",
+      "passed": true,
+      "detail": "no_distinct_choice"
+    },
+    {
+      "name": "case gold-bx-weekend: oracle value offers",
+      "passed": true,
+      "detail": "['off-bxmd-adm-orchid', 'off-bxmd-air', 'off-bxmd-hotel', 'off-bxmd-meals', 'off-bxmd-transfer-car']"
+    },
+    {
+      "name": "case gold-mn-dst-flex: oracle value total 138000",
+      "passed": true,
+      "detail": "138000"
+    },
+    {
+      "name": "case gold-mn-dst-flex: oracle balanced total 141000",
+      "passed": true,
+      "detail": "141000"
+    },
+    {
+      "name": "case gold-mn-dst-flex: oracle flexible_comfort total 146000",
+      "passed": true,
+      "detail": "146000"
+    },
+    {
+      "name": "case gold-mn-dst-flex: oracle interest_led total 150000",
+      "passed": true,
+      "detail": "150000"
+    },
+    {
+      "name": "case gold-mn-dst-flex: oracle value holds 0",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "case gold-mn-dst-flex: oracle balanced holds 0",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "case gold-mn-dst-flex: oracle flexible_comfort holds 10000",
+      "passed": true,
+      "detail": "10000"
+    },
+    {
+      "name": "case gold-mn-dst-flex: oracle interest_led holds 0",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "case gold-mn-dst-flex: oracle value offers",
+      "passed": true,
+      "detail": "['off-mndst-adm-museum', 'off-mndst-air', 'off-mndst-hotel-std', 'off-mndst-meals', 'off-mndst-transfer-subway']"
+    },
+    {
+      "name": "case gold-mn-dst-flex: oracle policy off-mndst-hotel-flex@2027-03-12T15:59 \u2192 supported 0",
+      "passed": true,
+      "detail": "supported 0 ['cl-mndst-flex-cancel']"
+    },
+    {
+      "name": "case gold-mn-dst-flex: oracle policy off-mndst-hotel-flex@2027-03-12T16:00 \u2192 supported 29000",
+      "passed": true,
+      "detail": "supported 29000 ['cl-mndst-flex-cancel']"
+    },
+    {
+      "name": "case gold-mn-dst-flex: oracle policy off-mndst-hotel-flex@None \u2192 needs_input",
+      "passed": true,
+      "detail": "needs_input None []"
+    },
+    {
+      "name": "case gold-mn-dst-flex: oracle policy off-mndst-hotel-std@2027-03-12T15:59 \u2192 unknown",
+      "passed": true,
+      "detail": "unknown None []"
+    },
+    {
+      "name": "case gold-mn-forecast-advisory: oracle value total 17700",
+      "passed": true,
+      "detail": "17700"
+    },
+    {
+      "name": "case gold-mn-forecast-advisory: oracle value offers",
+      "passed": true,
+      "detail": "['off-mnfc-adm-museum', 'off-mnfc-meals', 'off-mnfc-transfer-subway']"
+    },
+    {
+      "name": "case gold-mn-theater: oracle value total 119700",
+      "passed": true,
+      "detail": "119700"
+    },
+    {
+      "name": "case gold-mn-theater: oracle balanced total 123700",
+      "passed": true,
+      "detail": "123700"
+    },
+    {
+      "name": "case gold-mn-theater: oracle missing flexible_comfort=no_refundable_lodging",
+      "passed": true,
+      "detail": "no_refundable_lodging"
+    },
+    {
+      "name": "case gold-mn-theater: oracle missing interest_led=no_distinct_choice",
+      "passed": true,
+      "detail": "no_distinct_choice"
+    },
+    {
+      "name": "case gold-mn-theater: oracle value offers",
+      "passed": true,
+      "detail": "['off-mnth-adm-show', 'off-mnth-air', 'off-mnth-hotel', 'off-mnth-meals', 'off-mnth-transfer-subway']"
+    },
+    {
+      "name": "case gold-qn-bags-cap: oracle missing value=over_cap",
+      "passed": true,
+      "detail": "over_cap"
+    },
+    {
+      "name": "case gold-qn-bags: oracle value total 90000",
+      "passed": true,
+      "detail": "90000"
+    },
+    {
+      "name": "case gold-qn-bags: oracle value offers",
+      "passed": true,
+      "detail": "['off-qn-adm-science', 'off-qn-air-std', 'off-qn-hotel', 'off-qn-meals', 'off-qn-transfer-subway']"
+    },
+    {
+      "name": "case gold-qn-expired-quote: oracle value total 117500",
+      "passed": true,
+      "detail": "117500"
+    },
+    {
+      "name": "case gold-qn-expired-quote: oracle missing balanced=no_distinct_choice",
+      "passed": true,
+      "detail": "no_distinct_choice"
+    },
+    {
+      "name": "case gold-qn-expired-quote: oracle missing flexible_comfort=no_refundable_lodging",
+      "passed": true,
+      "detail": "no_refundable_lodging"
+    },
+    {
+      "name": "case gold-qn-expired-quote: oracle missing interest_led=no_distinct_choice",
+      "passed": true,
+      "detail": "no_distinct_choice"
+    },
+    {
+      "name": "case gold-qn-expired-quote: oracle value offers",
+      "passed": true,
+      "detail": "['off-qnex-adm-science', 'off-qnex-air', 'off-qnex-hotel', 'off-qnex-meals', 'off-qnex-transfer-subway']"
+    },
+    {
+      "name": "case gold-qn-party-mismatch: oracle missing value=infeasible",
+      "passed": true,
+      "detail": "infeasible"
+    },
+    {
+      "name": "case gold-qn-party-mismatch: oracle missing balanced=infeasible",
+      "passed": true,
+      "detail": "infeasible"
+    },
+    {
+      "name": "case gold-qn-party-mismatch: oracle missing flexible_comfort=infeasible",
+      "passed": true,
+      "detail": "infeasible"
+    },
+    {
+      "name": "case gold-qn-party-mismatch: oracle missing interest_led=infeasible",
+      "passed": true,
+      "detail": "infeasible"
+    },
+    {
+      "name": "case gold-qn-saver-conflict: oracle policy off-qn-air-saver@2027-02-10T12:00 \u2192 conflict",
+      "passed": true,
+      "detail": "conflict None ['cl-air-saver-24h', 'cl-air-saver-nonrefundable']"
+    },
+    {
+      "name": "case gold-si-horizon-edge: oracle value total 98600",
+      "passed": true,
+      "detail": "98600"
+    },
+    {
+      "name": "case gold-si-horizon-edge: oracle value offers",
+      "passed": true,
+      "detail": "['off-sihz-adm-museum', 'off-sihz-air', 'off-sihz-hotel', 'off-sihz-meals', 'off-sihz-transfer-subway']"
+    },
+    {
+      "name": "case gold-si-museum: oracle value total 13600",
+      "passed": true,
+      "detail": "13600"
+    },
+    {
+      "name": "case gold-si-museum: oracle value offers",
+      "passed": true,
+      "detail": "['off-si-adm-museum', 'off-si-meals-b', 'off-si-transfer-b']"
+    },
+    {
+      "name": "case gold-si-step-free: oracle missing value=infeasible",
+      "passed": true,
+      "detail": "infeasible"
+    },
+    {
+      "name": "scenario bronx/gold-bx-family: oracle value total",
+      "passed": true,
+      "detail": "oracle 22800, file 22800"
+    },
+    {
+      "name": "scenario bronx/gold-bx-family: oracle value offers",
+      "passed": true,
+      "detail": "('off-bx-adm-wildlife', 'off-bx-meals', 'off-bx-transfer-subway')"
+    },
+    {
+      "name": "scenario bronx/gold-bx-cap-fee: oracle value over_cap",
+      "passed": true,
+      "detail": "missing {'value': 'over_cap', 'balanced': 'over_cap', 'flexible_comfort': 'no_refundable_lodging', 'interest_led': 'over_cap'}"
+    },
+    {
+      "name": "scenario bronx/gold-bx-veg-lunch: oracle value total",
+      "passed": true,
+      "detail": "oracle 22800, file 22800"
+    },
+    {
+      "name": "scenario bronx/gold-bx-veg-lunch: oracle value offers",
+      "passed": true,
+      "detail": "('off-bx-adm-wildlife', 'off-bx-meals', 'off-bx-transfer-subway')"
+    },
+    {
+      "name": "scenario bronx/gold-bx-weekend: oracle value total",
+      "passed": true,
+      "detail": "oracle 105500, file 105500"
+    },
+    {
+      "name": "scenario bronx/gold-bx-weekend: oracle value offers",
+      "passed": true,
+      "detail": "('off-bxmd-adm-orchid', 'off-bxmd-air', 'off-bxmd-hotel', 'off-bxmd-meals', 'off-bxmd-transfer-car')"
+    },
+    {
+      "name": "scenario brooklyn/gold-bk-veg-lunch: oracle value total",
+      "passed": true,
+      "detail": "oracle 15500, file 15500"
+    },
+    {
+      "name": "scenario brooklyn/gold-bk-veg-lunch: oracle value offers",
+      "passed": true,
+      "detail": "('off-bk-adm-lantern', 'off-bk-meals', 'off-bk-transfer-subway')"
+    },
+    {
+      "name": "scenario brooklyn/gold-bk-veg-dinner-preferred: oracle value total",
+      "passed": true,
+      "detail": "oracle 15500, file 15500"
+    },
+    {
+      "name": "scenario brooklyn/gold-bk-veg-dinner-preferred: oracle value offers",
+      "passed": true,
+      "detail": "('off-bk-adm-lantern', 'off-bk-meals', 'off-bk-transfer-subway')"
+    },
+    {
+      "name": "scenario brooklyn/gold-bk-theme-park: oracle value total",
+      "passed": true,
+      "detail": "oracle 23400, file 23400"
+    },
+    {
+      "name": "scenario brooklyn/gold-bk-theme-park: oracle value offers",
+      "passed": true,
+      "detail": "('off-bktp-adm-wonder', 'off-bktp-meals', 'off-bktp-transfer-subway')"
+    },
+    {
+      "name": "scenario manhattan/dev-family-weekend: oracle value total",
+      "passed": true,
+      "detail": "oracle 99500, file 99500"
+    },
+    {
+      "name": "scenario manhattan/dev-family-weekend: oracle value offers",
+      "passed": true,
+      "detail": "('off-adm-museum', 'off-air-bos-jfk', 'off-hotel-std', 'off-meals-family', 'off-transfer-subway')"
+    },
+    {
+      "name": "scenario manhattan/gold-mn-theater: oracle value total",
+      "passed": true,
+      "detail": "oracle 119700, file 119700"
+    },
+    {
+      "name": "scenario manhattan/gold-mn-theater: oracle value offers",
+      "passed": true,
+      "detail": "('off-mnth-adm-show', 'off-mnth-air', 'off-mnth-hotel', 'off-mnth-meals', 'off-mnth-transfer-subway')"
+    },
+    {
+      "name": "scenario manhattan/gold-mn-dst-flex: oracle value total",
+      "passed": true,
+      "detail": "oracle 138000, file 138000"
+    },
+    {
+      "name": "scenario manhattan/gold-mn-dst-flex: oracle value offers",
+      "passed": true,
+      "detail": "('off-mndst-adm-museum', 'off-mndst-air', 'off-mndst-hotel-std', 'off-mndst-meals', 'off-mndst-transfer-subway')"
+    },
+    {
+      "name": "scenario manhattan/gold-mn-forecast-advisory: oracle value total",
+      "passed": true,
+      "detail": "oracle 17700, file 17700"
+    },
+    {
+      "name": "scenario manhattan/gold-mn-forecast-advisory: oracle value offers",
+      "passed": true,
+      "detail": "('off-mnfc-adm-museum', 'off-mnfc-meals', 'off-mnfc-transfer-subway')"
+    },
+    {
+      "name": "scenario queens/gold-qn-bags: oracle value total",
+      "passed": true,
+      "detail": "oracle 90000, file 90000"
+    },
+    {
+      "name": "scenario queens/gold-qn-bags: oracle value offers",
+      "passed": true,
+      "detail": "('off-qn-adm-science', 'off-qn-air-std', 'off-qn-hotel', 'off-qn-meals', 'off-qn-transfer-subway')"
+    },
+    {
+      "name": "scenario queens/gold-qn-bags-cap: oracle value over_cap",
+      "passed": true,
+      "detail": "missing {'value': 'over_cap', 'balanced': 'over_cap', 'flexible_comfort': 'no_refundable_lodging', 'interest_led': 'over_cap'}"
+    },
+    {
+      "name": "scenario queens/gold-qn-saver-conflict: oracle policy",
+      "passed": true,
+      "detail": "conflict ['cl-air-saver-24h', 'cl-air-saver-nonrefundable']"
+    },
+    {
+      "name": "scenario queens/gold-qn-expired-quote: oracle value total",
+      "passed": true,
+      "detail": "oracle 117500, file 117500"
+    },
+    {
+      "name": "scenario queens/gold-qn-expired-quote: oracle value offers",
+      "passed": true,
+      "detail": "('off-qnex-adm-science', 'off-qnex-air', 'off-qnex-hotel', 'off-qnex-meals', 'off-qnex-transfer-subway')"
+    },
+    {
+      "name": "scenario staten-island/gold-si-museum: oracle value total",
+      "passed": true,
+      "detail": "oracle 13600, file 13600"
+    },
+    {
+      "name": "scenario staten-island/gold-si-museum: oracle value offers",
+      "passed": true,
+      "detail": "('off-si-adm-museum', 'off-si-meals-b', 'off-si-transfer-b')"
+    },
+    {
+      "name": "scenario staten-island/gold-si-horizon-edge: oracle value total",
+      "passed": true,
+      "detail": "oracle 98600, file 98600"
+    },
+    {
+      "name": "scenario staten-island/gold-si-horizon-edge: oracle value offers",
+      "passed": true,
+      "detail": "('off-sihz-adm-museum', 'off-sihz-air', 'off-sihz-hotel', 'off-sihz-meals', 'off-sihz-transfer-subway')"
+    },
+    {
+      "name": "oracle: worked totals 99500/102500/105500/111500",
+      "passed": true,
+      "detail": "{'value': 99500, 'balanced': 102500, 'flexible_comfort': 105500, 'interest_led': 111500}"
+    },
+    {
+      "name": "oracle: cap 100000 \u2192 value only + 3 over_cap",
+      "passed": true,
+      "detail": "{'value': 99500} {'balanced': 'over_cap', 'flexible_comfort': 'over_cap', 'interest_led': 'over_cap'}"
+    },
+    {
+      "name": "oracle: exactly-at-cap 99500 keeps value",
+      "passed": true,
+      "detail": "{'value': 99500}"
+    },
+    {
+      "name": "oracle: one cent below cap \u2192 all four over_cap",
+      "passed": true,
+      "detail": "{'value': 'over_cap', 'balanced': 'over_cap', 'flexible_comfort': 'over_cap', 'interest_led': 'over_cap'}"
+    },
+    {
+      "name": "oracle: hold 10000 outside cash on flexible_comfort",
+      "passed": true,
+      "detail": "cash 105500 holds 10000"
+    },
+    {
+      "name": "oracle: resort-fee revision \u2192 flexible_comfort 107500 (new runs only)",
+      "passed": true,
+      "detail": "{'value': 99500, 'balanced': 102500, 'flexible_comfort': 107500, 'interest_led': 111500}"
+    },
+    {
+      "name": "oracle: step_free required excludes pl-museum-annex",
+      "passed": true,
+      "detail": "{'pl-museum-annex': 'step_free', 'pl-qn-rink': 'step_free'}"
+    },
+    {
+      "name": "oracle: policy off-hotel-flex at 2027-01-15T17:59 \u2192 0",
+      "passed": true,
+      "detail": "supported 0"
+    },
+    {
+      "name": "oracle: policy off-hotel-flex at 2027-01-15T18:00 \u2192 32000",
+      "passed": true,
+      "detail": "supported 32000"
+    },
+    {
+      "name": "oracle: policy off-hotel-flex at 2027-01-15T18:01 \u2192 32000",
+      "passed": true,
+      "detail": "supported 32000"
+    },
+    {
+      "name": "oracle: policy off-hotel-std \u2192 unknown (no clause)",
+      "passed": true,
+      "detail": "unknown"
+    },
+    {
+      "name": "oracle: policy without scenario time \u2192 needs_input",
+      "passed": true,
+      "detail": "needs_input"
+    },
+    {
+      "name": "oracle: clock 2026-12-13T15:00-05:00 \u2192 today 2026-12-13",
+      "passed": true,
+      "detail": "2026-12-13"
+    },
+    {
+      "name": "oracle: horizon_last_day(2026-12-13) = 2027-06-30",
+      "passed": true,
+      "detail": "2027-06-30"
+    },
+    {
+      "name": "oracle: horizon_last_day(2027-01-01) = 2027-09-30",
+      "passed": true,
+      "detail": "2027-09-30"
+    },
+    {
+      "name": "oracle: horizon_last_day(2027-03-31) = 2027-09-30",
+      "passed": true,
+      "detail": "2027-09-30"
+    },
+    {
+      "name": "oracle: horizon_last_day(2027-04-01) = 2027-12-31",
+      "passed": true,
+      "detail": "2027-12-31"
+    },
+    {
+      "name": "oracle: horizon_last_day(2027-07-15) = 2028-03-31",
+      "passed": true,
+      "detail": "2028-03-31"
+    },
+    {
+      "name": "oracle: horizon_last_day(2027-10-01) = 2028-06-30",
+      "passed": true,
+      "detail": "2028-06-30"
+    },
+    {
+      "name": "oracle: brief ending 2027-06-30 accepted",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "oracle: brief ending 2027-07-01 \u2192 outside_horizon@dates.end",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "checks: variants-result__completed_four passes (with oracle)",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "checks: variants-result__cap_1000_value_only passes (with oracle)",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "checks: mutation total_off_by_100 is rejected",
+      "passed": true,
+      "detail": "cash_total_mismatch, oracle_cash_mismatch"
+    },
+    {
+      "name": "checks: mutation overlapping_rows is rejected",
+      "passed": true,
+      "detail": "overlapping_rows"
+    },
+    {
+      "name": "checks: mutation duplicate_variant is rejected",
+      "passed": true,
+      "detail": "duplicate_variant_id, not_distinct"
+    },
+    {
+      "name": "checks: mutation duration_not_utc_delta is rejected",
+      "passed": true,
+      "detail": "duration_mismatch"
+    },
+    {
+      "name": "checks: mutation hold_in_cash is rejected",
+      "passed": true,
+      "detail": "fixture_mismatch, hold_in_cash, oracle_cash_mismatch, schema_invalid"
+    },
+    {
+      "name": "checks: mutation label_twice is rejected",
+      "passed": true,
+      "detail": "label_coverage"
+    },
+    {
+      "name": "checks: mutation quantity_times_party is rejected",
+      "passed": true,
+      "detail": "fixture_mismatch, oracle_cash_mismatch"
+    },
+    {
+      "name": "checks: mutation annex_scheduled_step_free is rejected",
+      "passed": true,
+      "detail": "required_condition_violated"
+    },
+    {
+      "name": "checks: four variants under a 100000 cap \u2192 over_cap violations",
+      "passed": true,
+      "detail": "['over_cap']"
+    },
+    {
+      "name": "checks: events-page__first_page passes (no terminal required)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "checks: event seq gap is rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "checks: policy-answer__flex_1759_zero scores correct",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "checks: policy-answer__flex_1800_full scores correct",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "checks: policy-answer__std_unknown scores correct",
+      "passed": true,
+      "detail": "[]"
+    }
+  ],
+  "passed": 158,
+  "total": 158
+}

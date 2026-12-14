@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-planner.example/contracts/schemas/run-status.schema.json",
+  "title": "RunStatus",
+  "description": "GET /api/v1/runs/{run_id}, also the 202 body of run admission and the 200 body of cancel. Rebuilt from durable state on reload. result_url is set only when state is completed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "trip_id", "state", "stage", "attempt", "last_event_seq", "error_code", "result_url"],
+  "properties": {
+    "run_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "trip_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "trip_revision": { "type": "integer", "minimum": 1, "description": "Trip revision snapshotted by this run." },
+    "state": { "$ref": "common.schema.json#/$defs/run_state" },
+    "stage": {
+      "oneOf": [{ "$ref": "common.schema.json#/$defs/stage" }, { "type": "null" }],
+      "description": "Latest stage started; null before the worker claims the run."
+    },
+    "attempt": { "type": "integer", "minimum": 0, "maximum": 3, "description": "0 while queued and never claimed." },
+    "last_event_seq": { "type": "integer", "minimum": 1, "description": "Admission inserts run_queued as seq 1." },
+    "error_code": {
+      "oneOf": [{ "$ref": "common.schema.json#/$defs/code" }, { "type": "null" }],
+      "description": "Typed failure reason when state is failed (e.g. provider_timeout, attempts_exhausted, deadline_exceeded)."
+    },
+    "result_url": {
+      "type": ["string", "null"],
+      "description": "Relative URL of GET /api/v1/runs/{run_id}/variants once completed."
+    },
+    "retry_after_ms": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Suggested polling delay; clients back off to at most 5000 ms."
+    },
+    "created_at": { "$ref": "common.schema.json#/$defs/instant" },
+    "finished_at": {
+      "oneOf": [{ "$ref": "common.schema.json#/$defs/instant" }, { "type": "null" }]
+    },
+    "history_expired": {
+      "type": "boolean",
+      "description": "True after retention expiry: summary retained, detailed events return 410."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "state": { "const": "completed" } } },
+      "then": { "properties": { "result_url": { "type": "string" }, "error_code": { "type": "null" } } },
+      "else": { "properties": { "result_url": { "type": "null" } } }
+    },
+    {
+      "if": { "properties": { "state": { "const": "failed" } } },
+      "then": { "properties": { "error_code": { "type": "string" } } }
+    }
+  ]
+}

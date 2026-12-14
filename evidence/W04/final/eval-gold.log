@@ -1,0 +1,37 @@
+warning: `VIRTUAL_ENV=<workspace>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+PASS  gold-bk-seasonal-closed            plan            3329.5 ms
+PASS  gold-bk-theme-park                 plan            3386.0 ms
+PASS  gold-bk-veg-dinner-preferred       plan            3386.7 ms
+PASS  gold-bk-veg-dinner                 plan            3359.5 ms
+PASS  gold-bk-veg-lunch                  plan            3411.8 ms
+PASS  gold-bx-cap-fee                    plan            3286.5 ms
+PASS  gold-bx-family                     plan            3435.9 ms
+PASS  gold-bx-step-free                  plan            3311.9 ms
+PASS  gold-bx-veg-lunch                  plan            3394.4 ms
+XFAIL gold-bx-weekend                    plan            3401.2 ms  day_excerpt
+PASS  gold-mn-dst-flex                   plan            3320.2 ms
+PASS  gold-mn-forecast-advisory          plan            3378.9 ms
+PASS  gold-mn-last-entry                 plan            3322.2 ms
+XFAIL gold-mn-theater                    plan            3458.7 ms  feasible, cash_total.value, cash_total.balanced, labels, missing_label.flexible_comfort, missing_label.interest_led, value_offer_ids
+PASS  gold-qn-bags-cap                   plan            3367.2 ms
+PASS  gold-qn-bags                       plan            3345.0 ms
+PASS  gold-qn-expired-quote              plan            3436.2 ms
+PASS  gold-qn-party-mismatch             plan            3353.6 ms
+PASS  gold-qn-rooms-reject               reject             1.1 ms
+PASS  gold-qn-saver-conflict             policy          3380.5 ms
+PASS  gold-si-ferry-buffer               plan            3388.7 ms
+PASS  gold-si-flex-dates                 plan            3373.6 ms
+PASS  gold-si-horizon-edge               plan            3363.8 ms
+PASS  gold-si-museum                     plan            3275.0 ms
+XFAIL gold-si-step-free                  plan            3462.9 ms  missing_label.value
+
+gate hard_constraint_validity         PASS  0/20  0 violation(s) over 20 published variants and 24 event streams (incl. response-schema checks)
+gate feasible_classification_gold_candidate PASS (advisory)  20/20  20/20 gold-candidate cases classified as expected (non-xfail; errors count as wrong)
+gate policy_correctness               PASS  10/10  10/10 critical policy assertions correct; 0 unsupported answer(s) overall
+gate citation_linkage                 PASS  2/2  2/2 supported answers cite an existing clause of the offer (section, verbatim quote, cutoff)
+gate comparable_cheapest              PASS (advisory)  13/13  value variant total equals the oracle's enumerated minimum
+gate no_runner_errors                 PASS  0/25  no setup/timeout errors in non-xfail cases
+gate required_cases_present           PASS  25/25  all required cases present
+
+cases {'pass': 22, 'xfail': 3}  report: evidence/W04/final/eval-gold/report.json  summary: evidence/W04/final/eval-gold/summary.md
+exit 0

@@ -1,0 +1,12 @@
+{
+  "status": "unknown",
+  "display": "Unknown",
+  "penalty_minor": 0,
+  "currency": null,
+  "cutoff_local": null,
+  "cutoff_zone": null,
+  "section": null,
+  "quote": null,
+  "clause_ids": [],
+  "reason": "no_terms_for_rate"
+}

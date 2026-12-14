@@ -1,0 +1,554 @@
+warning: unused workspace dependency `tokio-stream`
+  --> Cargo.toml:25:1
+   |
+25 | tokio-stream = "0.1"
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `tokio-stream`
+warning: workspace (manifest) generated 1 warning
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling serde v1.0.230
+   Compiling serde_core v1.0.230
+   Compiling memchr v2.8.4
+   Compiling pin-project-lite v0.2.19
+   Compiling once_cell v1.21.4
+   Compiling errno v0.3.15
+   Compiling parking_lot_core v0.9.12
+   Compiling subtle v2.6.1
+   Compiling scopeguard v1.2.0
+   Compiling serde_json v1.0.157
+   Compiling digest v0.10.7
+   Compiling futures-core v0.3.34
+   Compiling lock_api v0.4.14
+   Compiling bytes v1.12.2
+   Compiling num-traits v0.2.19
+   Compiling sha2 v0.10.9
+   Compiling stable_deref_trait v1.2.1
+   Compiling mio v1.2.6
+   Compiling socket2 v0.6.7
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling tracing-core v0.1.37
+   Compiling litemap v0.8.3
+   Compiling utf8_iter v1.1.0
+   Compiling signal-hook-registry v1.4.9
+   Compiling log v0.4.35
+   Compiling icu_normalizer_data v2.4.0
+   Compiling percent-encoding v2.3.2
+   Compiling icu_properties_data v2.4.0
+   Compiling futures-task v0.3.34
+   Compiling thiserror v2.0.21
+   Compiling slab v0.4.12
+   Compiling futures-io v0.3.34
+   Compiling zerocopy v0.8.66
+   Compiling equivalent v1.0.3
+   Compiling rustix v1.1.6
+   Compiling shlex v2.0.1
+   Compiling syn v3.0.10
+   Compiling allocator-api2 v0.2.22
+   Compiling find-msvc-tools v0.1.18
+   Compiling getrandom v0.2.17
+   Compiling cc v1.14.0
+   Compiling futures-sink v0.3.34
+   Compiling tempfile v3.27.0
+   Compiling zeroize v1.9.2
+   Compiling futures-channel v0.3.34
+   Compiling crossbeam-utils v0.8.23
+   Compiling rustls-pki-types v1.16.0
+   Compiling untrusted v0.9.0
+   Compiling rustls v0.23.49
+   Compiling foldhash v0.1.5
+   Compiling hashbrown v0.15.5
+   Compiling webpki-roots v1.0.12
+   Compiling syn v2.0.119
+   Compiling form_urlencoded v1.2.3
+   Compiling foldhash v0.2.0
+   Compiling parking v2.2.1
+   Compiling crc-catalog v2.5.0
+   Compiling ring v0.17.14
+   Compiling crossbeam-queue v0.3.14
+   Compiling crc v3.4.0
+   Compiling event-listener v5.4.2
+   Compiling hashlink v0.10.0
+   Compiling hashbrown v0.17.2
+   Compiling webpki-roots v0.26.11
+   Compiling rand_core v0.6.4
+   Compiling synstructure v0.14.0
+   Compiling base64 v0.22.1
+   Compiling tinyvec v1.13.3
+   Compiling tokio v1.54.2
+   Compiling unicode-normalization v0.1.26
+   Compiling hmac v0.12.1
+   Compiling unicode-properties v0.1.5
+   Compiling heck v0.5.0
+   Compiling unicode-bidi v0.3.18
+   Compiling hkdf v0.12.4
+   Compiling indexmap v2.15.0
+   Compiling serde_derive v1.0.230
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling tracing-attributes v0.1.32
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling zerofrom v0.1.8
+   Compiling futures-macro v0.3.34
+   Compiling ppv-lite86 v0.2.21
+   Compiling stringprep v0.1.5
+   Compiling yoke v0.8.4
+   Compiling rand_chacha v0.3.1
+   Compiling tracing v0.1.44
+   Compiling futures-util v0.3.34
+   Compiling rand v0.8.8
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tokio-stream v0.1.19
+   Compiling chrono v0.4.46
+   Compiling md-5 v0.10.6
+   Compiling home v0.5.12
+   Compiling uuid v1.29.3
+   Compiling whoami v1.6.1
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling byteorder v1.5.1
+   Compiling dotenvy v0.15.7
+   Compiling atoi v2.0.0
+   Compiling bitflags v2.13.2
+   Compiling icu_provider v2.4.0
+   Compiling smallvec v1.16.6
+   Compiling either v1.19.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling tp-store v0.1.0 (<repo>/../worktrees/w04a/crates/store)
+   Compiling parking_lot v0.12.5
+   Compiling async-trait v0.1.92
+   Compiling aho-corasick v1.1.5
+   Compiling http v1.6.0
+   Compiling chrono-tz v0.10.4
+   Compiling futures-intrusive v0.5.0
+   Compiling lazy_static v1.5.1
+   Compiling idna_adapter v1.2.2
+   Compiling regex-automata v0.4.19
+   Compiling sharded-slab v0.1.7
+   Compiling http-body v1.1.0
+   Compiling tracing-serde v0.2.0
+   Compiling idna v1.1.0
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling url v2.5.9
+   Compiling nu-ansi-term v0.50.3
+   Compiling rusty-fork v0.3.1
+   Compiling sync_wrapper v1.0.3
+   Compiling ahash v0.8.17
+   Compiling ref-cast v1.0.27
+   Compiling tower-service v0.3.3
+   Compiling httparse v1.10.1
+   Compiling proptest v1.12.0
+   Compiling ref-cast-impl v1.0.27
+   Compiling unicase v2.10.0
+   Compiling httpdate v1.0.3
+   Compiling rustls-webpki v0.103.17
+   Compiling mime v0.3.18
+   Compiling tower-layer v0.3.3
+   Compiling try-lock v0.2.5
+   Compiling want v0.3.2
+   Compiling mime_guess v2.0.5
+   Compiling matchers v0.2.0
+   Compiling tracing-subscriber v0.3.23
+   Compiling http-body-util v0.1.5
+   Compiling futures-executor v0.3.34
+   Compiling atomic-waker v1.1.2
+   Compiling jsonschema-value v0.66.0
+   Compiling borrow-or-share v0.2.4
+   Compiling futures v0.3.34
+   Compiling fluent-uri v0.4.1
+   Compiling base64 v0.23.1
+   Compiling bytecount v0.6.9
+   Compiling tp-domain v0.1.0 (<repo>/../worktrees/w04a/crates/domain)
+   Compiling unicode-general-category v1.1.0
+   Compiling bit-vec v0.8.0
+   Compiling tp-adapters v0.1.0 (<repo>/../worktrees/w04a/crates/adapters)
+   Compiling tower v0.5.3
+   Compiling hyper v1.13.1
+   Compiling micromap v0.3.0
+   Compiling ipnet v2.12.3
+   Compiling referencing v0.66.0
+   Compiling bit-set v0.8.0
+   Compiling sqlx-core v0.8.6
+   Compiling tokio-util v0.7.20
+   Compiling hyper-util v0.1.22
+   Compiling strum_macros v0.28.0
+   Compiling num-integer v0.1.47
+   Compiling http-range-header v0.4.2
+   Compiling vsimd v0.8.0
+   Compiling outref v0.5.2
+   Compiling ryu v1.0.23
+   Compiling serde_urlencoded v0.7.1
+   Compiling uuid-simd v0.8.0
+   Compiling tower-http v0.6.11
+   Compiling sqlx-postgres v0.8.6
+   Compiling num-bigint v0.4.8
+   Compiling strum v0.28.0
+   Compiling jsonschema-graph v0.66.0
+   Compiling fancy-regex v0.21.0
+   Compiling axum-core v0.5.6
+   Compiling regex v1.13.2
+   Compiling email_address v0.2.10
+   Compiling async-stream-impl v0.3.6
+   Compiling jsonschema-regex v0.66.0
+   Compiling serde_path_to_error v0.1.20
+   Compiling matchit v0.8.4
+   Compiling data-encoding v2.11.1
+   Compiling async-stream v0.3.6
+   Compiling minimal-lexical v0.2.1
+   Compiling reqwest v0.13.5
+   Compiling axum v0.8.9
+   Compiling jsonschema v0.66.0
+   Compiling nom v7.1.3
+   Compiling sqlx-macros-core v0.8.6
+   Compiling eventsource-stream v0.2.3
+   Compiling sqlx-macros v0.8.6
+   Compiling sqlx v0.8.6
+   Compiling tp-worker v0.1.0 (<repo>/../worktrees/w04a/crates/worker)
+   Compiling tp-api v0.1.0 (<repo>/../worktrees/w04a/crates/api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 29.88s
+     Running unittests src/lib.rs (target/debug/build/tp-adapters/5b76e5e292342060/out/tp_adapters-5b76e5e292342060)
+
+running 24 tests
+test replay::tests::missing_dir_is_an_error ... ok
+test codex::tests::model_candidates_dedupe ... ok
+test codex::tests::parse_output_cases ... ok
+test codex::tests::classify_maps_errors ... ok
+test canonical::tests::hash_is_sha256_of_canonical_envelope ... ok
+test canonical::tests::keys_sorted_recursively_and_compact ... ok
+test canonical::tests::hash_ignores_key_order_but_not_array_order ... ok
+test replay::tests::unix_to_rfc3339 ... ok
+test schema::tests::accepts_valid ... ok
+test schema::tests::caps_sizes ... ok
+test schema::tests::strict_check ... ok
+test schema::tests::rejects_violations ... ok
+test tasks::tests::clause_output_checks ... ok
+test replay::tests::record_refuses_invalid_output ... ok
+test tasks::tests::embedded_schemas_are_strict ... ok
+test tasks::tests::new_sorts_canonically ... ok
+test tasks::tests::prompt_quotes_evidence_and_neutralizes_tag ... ok
+test tasks::tests::new_treats_conditions_as_sets ... ok
+test tasks::tests::unknown_task_is_unavailable ... ok
+test tasks::tests::proposal_schema_validation ... ok
+test worked_case::tests::worked_case_totals_match_spec ... ok
+test tasks::tests::rejects_unknown_and_duplicate_ids ... ok
+test replay::tests::record_then_replay_hit_and_miss ... ok
+test replay::tests::load_rejects_tampered_entries ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/env_override.rs (target/debug/build/tp-adapters/14005657ba35984e/out/env_override-14005657ba35984e)
+
+running 1 test
+test env_selects_provider_and_strips_api_keys ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/fake_codex.rs (target/debug/build/tp-adapters/5ce447456f4e8e5d/out/fake_codex-5ce447456f4e8e5d)
+
+running 13 tests
+test missing_binary_is_unavailable ... ok
+test oversized_output_and_prompt_are_capped ... ok
+test rate_limit_is_throttled ... ok
+test refused_default_model_falls_back_once ... ok
+test bad_json_is_invalid_output ... ok
+test nonzero_exit_is_unavailable ... ok
+test every_model_refused_is_unavailable ... ok
+test schema_mismatch_is_invalid_output ... ok
+test refusal_text_is_refused ... ok
+test missing_final_message_is_invalid_output ... ok
+test success_validates_and_records_model ... ok
+test unknown_candidate_from_model_is_rejected_by_helper ... ok
+test timeout_kills_process_group ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.80s
+
+     Running tests/live_codex.rs (target/debug/build/tp-adapters/76fffe7914abd5e2/out/live_codex-76fffe7914abd5e2)
+
+running 1 test
+test live_codex_worked_case ... ignored, live local Codex inference; run with --ignored live_
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/replay_fixtures.rs (target/debug/build/tp-adapters/64193a11f74d9922/out/replay_fixtures-64193a11f74d9922)
+
+running 1 test
+test checked_in_replays_hit_worked_case ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/tp-api/4c0e8c1aeea1cd10/out/tp_api-4c0e8c1aeea1cd10)
+
+running 3 tests
+test domain_port::tests::horizon_matches_domain ... ok
+test contracts::tests::pointer_to_dotted ... ok
+test contracts::tests::all_schemas_compile_and_examples_check ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running unittests src/main.rs (target/debug/build/tp-api/bd9affa6ac1007a8/out/tp_api-bd9affa6ac1007a8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api.rs (target/debug/build/tp-api/98f3b6532d966a83/out/api-98f3b6532d966a83)
+
+running 15 tests
+test export_is_501_and_health_endpoints ... ok
+test events_page_with_cursor_and_limit ... ok
+test delete_trip_twice_then_gone ... ok
+test run_admission_is_idempotent ... ok
+test other_owner_sees_404_everywhere ... ok
+test policy_answers_from_fixture_clauses ... ok
+test create_get_trip_with_etag_and_location ... ok
+test selection_of_expired_quote_is_409_offer_expired ... ok
+test invalid_briefs_are_422_with_contract_codes ... ok
+test patch_requires_if_match_and_rejects_stale ... ok
+test sse_heartbeat_404_and_stream_cap ... ok
+test selection_put_get_stale_and_invalid ... ok
+test sse_replays_then_tails_live_events_and_closes_on_terminal ... ok
+test ten_concurrent_same_key_posts_create_one_run ... ok
+test variants_pending_then_completed_result ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/tp-domain/24b9e28fb7a2ef4f/out/tp_domain-24b9e28fb7a2ef4f)
+
+running 4 tests
+test wire::tests::maps_url_encodes ... ok
+test money::tests::formats ... ok
+test wire::tests::label_serde ... ok
+test horizon::tests::quarter_edges ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/brief.rs (target/debug/build/tp-domain/3b822e02a6184d37/out/brief-3b822e02a6184d37)
+
+running 11 tests
+test origin_destination_party_budget ... ok
+test rooms_must_not_exceed_adults ... ok
+test flexible_latest_outside_horizon ... ok
+test currency_must_be_usd ... ok
+test brief_json_roundtrip_matches_wire_example ... ok
+test horizon_boundary_2027_06_30_ok_2027_07_01_rejected ... ok
+test local_only_removes_origin_requirement_and_allows_zero_rooms ... ok
+test same_day_trip_has_zero_nights ... ok
+test date_errors ... ok
+test worked_brief_normalizes ... ok
+test flexible_window_enumerates_starts ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/ferry.rs (target/debug/build/tp-domain/f2b5f25bdaf50ac8/out/ferry-f2b5f25bdaf50ac8)
+
+running 5 tests
+test boundary_arrival_at_departure_minus_buffer_boards_one_minute_later_waits ... ok
+test blocking_round_trips_and_plain_reasons_do_not_decode ... ok
+test gold_si_ferry_buffer_schedule_reports_exact_refs_and_arithmetic ... ok
+test gold_si_ferry_buffer_is_infeasible_with_departure_buffer_missed ... ok
+test gold_si_museum_stays_feasible_with_crossings_on_listed_departures ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/fixtures.rs (target/debug/build/tp-domain/c60d2db754b5e090/out/fixtures-c60d2db754b5e090)
+
+running 5 tests
+test load_reports_missing_required_file ... ok
+test required_vegetarian_dinner_is_never_dropped ... ok
+test preferred_vegetarian_dinner_becomes_a_tradeoff_not_a_failure ... ok
+test load_roundtrip_with_extra_fields ... ok
+test real_fixtures_nyc_v1 ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/planner.rs (target/debug/build/tp-domain/28aad0cd40dea542/out/planner-28aad0cd40dea542)
+
+running 21 tests
+test duplicate_only_and_no_qualifying_reasons ... ok
+test admission_at_unverified_place_is_excluded_when_required ... ok
+test lodging_below_party_size_is_excluded ... ok
+test local_only_trip_needs_no_transport ... ok
+test cost_lines_sorted_by_total_then_checked_then_id ... ok
+test hold_is_separate_from_cash ... ok
+test flexible_requires_refundable_with_clause ... ok
+test cap_100000_only_value_and_three_over_cap ... ok
+test offers_for_other_dates_or_party_are_not_in_the_search ... ok
+test preferred_step_free_is_a_tradeoff_not_exclusion ... ok
+test stage_counts_cover_stages ... ok
+test exactly_at_cap_is_included ... ok
+test variant_wire_json_field_names ... ok
+test vegetarian_lunch_with_unknown_dietary_is_insufficient_evidence ... ok
+test vegetarian_lunch_required_but_absent_is_infeasible ... ok
+test model_ranking_reorders_only_eligible_candidates ... ok
+test step_free_unknown_annex_excluded ... ok
+test resort_fee_revision_gives_107500_for_flexible ... ok
+test worked_case_four_labels_at_cap_120000 ... ok
+test variants_are_pairwise_distinct ... ok
+test variant_ids_deterministic_by_seed ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/policy.rs (target/debug/build/tp-domain/2d32e48094bcfb0b/out/policy-2d32e48094bcfb0b)
+
+running 9 tests
+test unknown_offer ... ok
+test conflicting_clauses_are_conflict_displayed_unknown ... ok
+test ambiguous_rate_needs_input ... ok
+test std_rate_without_clause_is_unknown_missing_terms ... ok
+test flex_rate_1800_costs_32000 ... ok
+test flex_rate_1759_is_free ... ok
+test revision_v2_carries_forward_v1_terms_when_no_v2_clause ... ok
+test missing_scenario_time_needs_input_with_cutoff ... ok
+test scenario_zone_is_respected ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/props.rs (target/debug/build/tp-domain/cf36f452be7b29eb/out/props-cf36f452be7b29eb)
+
+running 1 test
+test invariants_hold ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/schedule.rs (target/debug/build/tp-domain/8735a3546f2c09b5/out/schedule-8735a3546f2c09b5)
+
+running 7 tests
+test dst_spring_forward_row_duration_from_instants ... ok
+test missed_timed_entry_makes_combo_infeasible ... ok
+test buffer_between_consecutive_stops_and_rest_row ... ok
+test day_one_starts_after_arrival_plus_transfer_and_last_day_respects_departure ... ok
+test flexible_variant_has_same_schedule_shape ... ok
+test day_matches_product_excerpt ... ok
+test rows_fit_opening_and_timed_entry_and_have_maps_urls ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/tp-store/470f4ece369e961f/out/tp_store-470f4ece369e961f)
+
+running 6 tests
+test jobs::tests::tool_span_round_trips ... ok
+test jobs::tests::retry_delay_is_bounded_and_respects_hint ... ok
+test trips::tests::if_match_forms ... ok
+test seed::tests::wrong_hash_and_unsafe_names_are_rejected ... ok
+test seed::tests::computed_digest_matches_documented_rule_when_absent ... ok
+test seed::tests::manifest_hashes_verify_and_digest_is_taken_from_manifest ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/tp-admin.rs (target/debug/build/tp-store/fa16cc5e5d137cb7/out/tp_admin-fa16cc5e5d137cb7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/jobs.rs (target/debug/build/tp-store/c3e62d4d3a73bd32/out/jobs-c3e62d4d3a73bd32)
+
+running 13 tests
+test heartbeat_fails_after_cancel_or_delete ... ok
+test fenced_events_are_gapless_and_carry_attempt ... ok
+test claim_sets_lease_and_deadline_and_emits_nothing ... ok
+test sweeper_fails_runs_past_the_deadline ... ok
+test commit_is_atomic_variants_and_terminal_event_together ... ok
+test non_retryable_error_fails_immediately ... ok
+test stale_token_cannot_append_or_commit_after_reclaim ... ok
+test canceled_run_rejects_commit_and_gets_zero_variants ... ok
+test fail_or_requeue_retries_then_fails_at_limit ... ok
+test heartbeat_extends_lease ... ok
+test sweeper_requeues_expired_lease_then_fails_after_three_attempts ... ok
+test two_concurrent_claimers_never_get_the_same_run ... ok
+test zero_variant_commit_completes_with_reasons ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/store.rs (target/debug/build/tp-store/3fd6a5799d120275/out/store-3fd6a5799d120275)
+
+running 15 tests
+test changed_body_with_same_key_conflicts ... ok
+test create_run_queues_with_first_event ... ok
+test cancel_is_idempotent_and_terminal_runs_reject_events ... ok
+test delete_trip_cascades_and_retry_is_safe ... ok
+test migrate_on_empty_db_creates_all_tables_and_local_owner ... ok
+test migrate_twice_is_a_noop ... ok
+test run_records_manifest_digest_after_seed ... ok
+test concurrent_appends_allocate_gapless_seq ... ok
+test second_owner_gets_not_found_everywhere ... ok
+test concurrent_duplicate_submits_create_one_run ... ok
+test seed_rejects_tampered_file_and_writes_nothing ... ok
+test seed_twice_yields_identical_counts ... ok
+test selection_revisions_and_mismatched_trip ... ok
+test trip_create_get_patch_and_stale_revision ... ok
+test variants_pending_until_completed ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/tp-worker/79bd95aa61dca7d4/out/tp_worker-79bd95aa61dca7d4)
+
+running 2 tests
+test model::tests::party_matches_worked_case ... ok
+test model::tests::input_is_order_independent_and_skips_holds ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/tp-worker/100949d11ab04a9f/out/tp_worker-100949d11ab04a9f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/pipeline.rs (target/debug/build/tp-worker/49494e0a98ed216d/out/pipeline-49494e0a98ed216d)
+
+running 10 tests
+test invalid_brief_fails_without_retry ... ok
+test zero_feasible_variants_still_completes_with_reasons ... ok
+test model_unavailable_falls_back_with_four_variants ... ok
+test cancel_mid_run_stops_worker_without_variants ... ok
+test forced_shutdown_releases_lease_for_another_worker ... ok
+test crash_recovery_second_worker_completes_after_lease_expiry ... ok
+test cap_100000_publishes_value_only_with_three_over_cap ... ok
+test worked_case_publishes_four_variants_with_model_replay_hit ... ok
+test deterministic_plan_passes_validation ... ok
+test propose_input_hash_is_stable_across_plans ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests tp_adapters
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests tp_api
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests tp_domain
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests tp_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests tp_worker
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

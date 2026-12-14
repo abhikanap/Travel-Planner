@@ -1,0 +1,57 @@
+     Running unittests src/lib.rs (target/debug/build/tp-adapters/5b76e5e292342060/out/tp_adapters-5b76e5e292342060)
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/env_override.rs (target/debug/build/tp-adapters/14005657ba35984e/out/env_override-14005657ba35984e)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+     Running tests/fake_codex.rs (target/debug/build/tp-adapters/5ce447456f4e8e5d/out/fake_codex-5ce447456f4e8e5d)
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.48s
+     Running tests/live_codex.rs (target/debug/build/tp-adapters/76fffe7914abd5e2/out/live_codex-76fffe7914abd5e2)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/replay_fixtures.rs (target/debug/build/tp-adapters/64193a11f74d9922/out/replay_fixtures-64193a11f74d9922)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/build/tp-api/4c0e8c1aeea1cd10/out/tp_api-4c0e8c1aeea1cd10)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+     Running unittests src/main.rs (target/debug/build/tp-api/bd9affa6ac1007a8/out/tp_api-bd9affa6ac1007a8)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/api.rs (target/debug/build/tp-api/98f3b6532d966a83/out/api-98f3b6532d966a83)
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/build/tp-domain/24b9e28fb7a2ef4f/out/tp_domain-24b9e28fb7a2ef4f)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/access.rs (target/debug/build/tp-domain/17b409b68990b1ec/out/access-17b409b68990b1ec)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+     Running tests/brief.rs (target/debug/build/tp-domain/3b822e02a6184d37/out/brief-3b822e02a6184d37)
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/conditions.rs (target/debug/build/tp-domain/5b3273464ada94b9/out/conditions-5b3273464ada94b9)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/ferry.rs (target/debug/build/tp-domain/f2b5f25bdaf50ac8/out/ferry-f2b5f25bdaf50ac8)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/fixtures.rs (target/debug/build/tp-domain/c60d2db754b5e090/out/fixtures-c60d2db754b5e090)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/multistop.rs (target/debug/build/tp-domain/7c10f7637fdb5111/out/multistop-7c10f7637fdb5111)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/planner.rs (target/debug/build/tp-domain/28aad0cd40dea542/out/planner-28aad0cd40dea542)
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/policy.rs (target/debug/build/tp-domain/2d32e48094bcfb0b/out/policy-2d32e48094bcfb0b)
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/props.rs (target/debug/build/tp-domain/cf36f452be7b29eb/out/props-cf36f452be7b29eb)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+     Running tests/schedule.rs (target/debug/build/tp-domain/8735a3546f2c09b5/out/schedule-8735a3546f2c09b5)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/build/tp-store/470f4ece369e961f/out/tp_store-470f4ece369e961f)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/bin/tp-admin.rs (target/debug/build/tp-store/fa16cc5e5d137cb7/out/tp_admin-fa16cc5e5d137cb7)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/jobs.rs (target/debug/build/tp-store/c3e62d4d3a73bd32/out/jobs-c3e62d4d3a73bd32)
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/store.rs (target/debug/build/tp-store/3fd6a5799d120275/out/store-3fd6a5799d120275)
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/build/tp-worker/79bd95aa61dca7d4/out/tp_worker-79bd95aa61dca7d4)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/main.rs (target/debug/build/tp-worker/100949d11ab04a9f/out/tp_worker-100949d11ab04a9f)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/pipeline.rs (target/debug/build/tp-worker/49494e0a98ed216d/out/pipeline-49494e0a98ed216d)
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

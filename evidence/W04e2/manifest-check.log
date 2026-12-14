@@ -1,0 +1,21 @@
+note: files hashed: 15; digest 5b8eb849e8e4aa839e5e898d03b0a1b1649116b77d63cc89409fccc588f26a13
+note: labels @cap 120000: value=99500, balanced=102500, flexible_comfort=105500, interest_led=111500
+note: labels @cap 100000: {'value': 99500} missing={'balanced': 'over_cap', 'flexible_comfort': 'over_cap', 'interest_led': 'over_cap'}
+note: labels after resort-fee revision: {'value': 99500, 'balanced': 102500, 'flexible_comfort': 107500, 'interest_led': 111500}
+note: gold-bx-family: value=22800
+note: gold-bx-cap-fee: value over_cap as expected
+note: gold-bx-veg-lunch: value=22800
+note: gold-bx-weekend: value=105500
+note: gold-bk-veg-lunch: value=15500
+note: gold-bk-veg-dinner-preferred: value=15500
+note: gold-bk-theme-park: value=23400
+note: dev-family-weekend: value=99500
+note: gold-mn-theater: value=119700
+note: gold-mn-dst-flex: value=138000
+note: gold-mn-forecast-advisory: value=17700
+note: gold-qn-bags: value=90000
+note: gold-qn-bags-cap: value over_cap as expected
+note: gold-qn-expired-quote: value=117500
+note: gold-si-museum: value=13600
+note: gold-si-horizon-edge: value=98600
+OK: 0 error(s) in fixtures/nyc/v1

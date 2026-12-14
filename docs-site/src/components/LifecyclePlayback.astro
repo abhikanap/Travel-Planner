@@ -1,0 +1,73 @@
+---
+const events = [
+  ["Queued", "seq 1 · run_queued. NYC family-weekend run accepted."],
+  ["Brief checked", "seq 2–3 · four constraints. Two adults and one child, cash cap USD 1,200."],
+  ["Research", "seq 4–9 · offers.search, places.lookup, routes.lookup and policies.lookup report."],
+  ["Eligibility", "seq 10–11 · one museum excluded: required step-free access is unverified."],
+  ["Scheduling", "seq 12–13 · eight feasible combinations with buffers, lunch and rest."],
+  ["Model proposal", "seq 14–15 · fixture replay ranks the candidate IDs; Rust re-checks every pick."],
+  ["Validation", "seq 16–17 · four distinct plans fit the cap. USD 100 hold excluded from cash."],
+  ["Published", "seq 18–20 · Value $995 · Balanced $1,025 · Flexible/Comfort $1,055 · Interest-led $1,115."]
+];
+---
+<section class="playback" aria-labelledby="playback-title">
+  <h2 id="playback-title">Play the family-weekend fixture</h2>
+  <p>A step-by-step playback of the events a real fixture run of the worked case produces (20 events, grouped by stage).</p>
+  <div class="controls" hidden>
+    <button type="button" data-play>Play</button>
+    <button type="button" data-step>Next step</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <p class="status" role="status" aria-live="polite"></p>
+  <ol>{events.map(([stage, outcome]) => <li><strong>{stage}</strong> · {outcome}</li>)}</ol>
+</section>
+<script>
+  const panel = document.querySelector<HTMLElement>(".playback");
+  if (panel) {
+    const rows = Array.from(panel.querySelectorAll("li"));
+    const play = panel.querySelector<HTMLButtonElement>("[data-play]")!;
+    const step = panel.querySelector<HTMLButtonElement>("[data-step]")!;
+    const reset = panel.querySelector<HTMLButtonElement>("[data-reset]")!;
+    const status = panel.querySelector<HTMLElement>(".status")!;
+    let shown = 0;
+    let timer: number | undefined;
+
+    function pause() {
+      window.clearInterval(timer);
+      timer = undefined;
+    }
+    function render() {
+      rows.forEach((row, i) => { row.hidden = i >= shown; });
+      status.textContent = shown
+        ? shown + " of " + rows.length + " · " + rows[shown - 1].querySelector("strong")!.textContent
+        : "Ready to play";
+      play.textContent = timer !== undefined ? "Pause" : shown === rows.length ? "Replay" : "Play";
+      step.disabled = shown === rows.length;
+    }
+    function advance() {
+      shown = Math.min(shown + 1, rows.length);
+      if (shown === rows.length) pause();
+      render();
+    }
+    play.addEventListener("click", () => {
+      if (timer !== undefined) pause();
+      else {
+        if (shown === rows.length) shown = 0;
+        timer = window.setInterval(advance, 1100);
+        advance();
+      }
+      render();
+    });
+    step.addEventListener("click", () => { pause(); advance(); });
+    reset.addEventListener("click", () => { pause(); shown = 0; render(); });
+    window.addEventListener("pagehide", pause);
+    panel.querySelector<HTMLElement>(".controls")!.hidden = false;
+    render();
+  }
+</script>
+<style>
+.playback{padding:1rem 1.2rem;margin:2rem 0;background:#f2f8f5;border:1px solid #ccded2;border-radius:.5rem}
+.playback h2{margin:.2rem 0}.controls{display:flex;flex-wrap:wrap;gap:.5rem}.controls[hidden]{display:none}
+button{font:inherit;padding:.35rem .8rem;color:#123f38;background:white;border:1px solid #438374;border-radius:.3rem;cursor:pointer}
+button:focus-visible{outline:3px solid #9b5600;outline-offset:2px}button:disabled{opacity:.55;cursor:default}.status{font-weight:600}
+</style>

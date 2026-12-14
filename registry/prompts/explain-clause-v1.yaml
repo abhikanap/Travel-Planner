@@ -1,0 +1,7 @@
+# Placeholder registered by W02a; task framing and schema are owned by W03c.
+id: explain-clause
+version: 1
+owner_packet: W03c
+status: placeholder
+task: explain_clause
+output_schema: '{"status": "supported|unknown|conflict|needs_input", "clause_ids": [], "explanation": ""}'

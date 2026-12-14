@@ -1,0 +1,16 @@
+{
+  "$comment": "Why each invalid example must be rejected. rejected_by: schema (JSON Schema fails), semantic (schema passes, semantic check returns code/field) or both.",
+  "trip-brief__ends_2027_07_01": { "rejected_by": "semantic", "code": "outside_horizon", "field": "dates.end" },
+  "trip-brief__both_fixed_and_flexible": { "rejected_by": "both", "code": "conflicting_dates", "field": "dates" },
+  "trip-brief__end_before_start": { "rejected_by": "semantic", "code": "invalid_range", "field": "dates.end" },
+  "trip-brief__zero_adults": { "rejected_by": "both", "code": "inconsistent_party", "field": "party.adults" },
+  "trip-brief__negative_budget": { "rejected_by": "both", "code": "invalid_budget", "field": "budget.minor" },
+  "trip-brief__missing_origin": { "rejected_by": "semantic", "code": "missing_origin", "field": "origin" },
+  "variants-result__unknown_label": { "rejected_by": "schema" },
+  "variants-result__hold_counted_in_cash": { "rejected_by": "both", "code": "hold_in_cash", "field": "variants[2].cost_lines" },
+  "run-event__private_field": { "rejected_by": "schema" },
+  "run-status__completed_without_result": { "rejected_by": "schema" },
+  "policy-answer__unknown_with_penalty": { "rejected_by": "schema" },
+  "policy-answer__supported_without_quote": { "rejected_by": "schema" },
+  "error__unknown_code": { "rejected_by": "schema" }
+}

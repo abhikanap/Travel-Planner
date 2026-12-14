@@ -1,0 +1,319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-planner.example/evals/case.schema.json",
+  "title": "EvalCase",
+  "description": "One W06a scenario case (docs/evaluation.md 'Runner protocol'). The brief comes from input_ref (a named input in evals/cases/inputs.yaml, or scenario:<file>/<case_id> from fixtures/nyc/v1/scenarios) plus an optional deep-merge brief_patch, or is given inline as brief.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "split",
+    "requirements",
+    "clock",
+    "dataset",
+    "mode",
+    "expect"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,80}$"
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "gold-candidate",
+        "gold"
+      ]
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^TP-[0-9]{2}$"
+      }
+    },
+    "clock": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "dataset": {
+      "const": "nyc-offers/v1"
+    },
+    "mode": {
+      "enum": [
+        "plan",
+        "reject",
+        "idempotency",
+        "select_reload",
+        "policy"
+      ]
+    },
+    "critical": {
+      "type": "boolean",
+      "description": "Policy checks of critical cases must all be correct (gate)."
+    },
+    "required": {
+      "type": "boolean",
+      "description": "Missing from the suite \u2192 runner exits nonzero. Default true."
+    },
+    "borough": {
+      "enum": [
+        "Manhattan",
+        "Brooklyn",
+        "Queens",
+        "Bronx",
+        "Staten Island"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "description": "Where the expected facts were traced from."
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 20,
+      "description": "Human explanation of the expected result, with the hand arithmetic from the fixture records."
+    },
+    "xfail": {
+      "type": "string",
+      "minLength": 5,
+      "description": "Known planner gap; the case still runs and is reported as xfail/xpass."
+    },
+    "input_ref": {
+      "type": "string"
+    },
+    "brief_patch": {
+      "type": "object"
+    },
+    "brief": {
+      "type": "object"
+    },
+    "select_label": {
+      "enum": [
+        "value",
+        "balanced",
+        "flexible_comfort",
+        "interest_led"
+      ]
+    },
+    "expect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "feasible": {
+          "type": "boolean"
+        },
+        "cash_totals_minor": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer"
+            },
+            "balanced": {
+              "type": "integer"
+            },
+            "flexible_comfort": {
+              "type": "integer"
+            },
+            "interest_led": {
+              "type": "integer"
+            }
+          }
+        },
+        "holds_total_minor": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "value_offer_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "value",
+              "balanced",
+              "flexible_comfort",
+              "interest_led"
+            ]
+          }
+        },
+        "missing_labels": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "over_cap",
+              "infeasible",
+              "insufficient_evidence",
+              "no_distinct_choice",
+              "no_refundable_lodging"
+            ]
+          }
+        },
+        "excluded_items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "blocking": {
+          "type": "object",
+          "required": [
+            "reason_code"
+          ],
+          "properties": {
+            "reason_code": {
+              "type": "string"
+            },
+            "ref_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "day_excerpt": {
+          "type": "object",
+          "required": [
+            "date",
+            "rows"
+          ],
+          "properties": {
+            "date": {
+              "type": "string"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "minItems": 5,
+                "maxItems": 5
+              }
+            }
+          }
+        },
+        "policy": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "offer_id",
+              "status"
+            ],
+            "properties": {
+              "offer_id": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string"
+              },
+              "scenario_time_local": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "scenario_zone": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "supported",
+                  "unknown",
+                  "conflict",
+                  "needs_input"
+                ]
+              },
+              "penalty_minor": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "clause_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cutoff_local": {
+                "type": "string"
+              },
+              "section": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "error": {
+          "type": "object",
+          "required": [
+            "status",
+            "code"
+          ],
+          "properties": {
+            "status": {
+              "type": "integer"
+            },
+            "code": {
+              "type": "string"
+            },
+            "field": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "same_run_id": {
+          "type": "boolean"
+        },
+        "changed_body_conflict": {
+          "type": "boolean"
+        },
+        "selection_persists": {
+          "type": "boolean"
+        },
+        "stale_selection_rejected": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "input_ref"
+      ],
+      "not": {
+        "required": [
+          "brief"
+        ]
+      }
+    },
+    {
+      "required": [
+        "brief"
+      ],
+      "not": {
+        "required": [
+          "input_ref"
+        ]
+      }
+    }
+  ]
+}

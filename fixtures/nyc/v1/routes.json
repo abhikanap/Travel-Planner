@@ -1,0 +1,492 @@
+[
+  {
+    "id": "rt-jfk-hotel-subway",
+    "from_place": "pl-airport-jfk",
+    "to_place": "pl-hotel-midtown",
+    "mode": "subway",
+    "minutes": 45,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-hotel-jfk-subway",
+    "from_place": "pl-hotel-midtown",
+    "to_place": "pl-airport-jfk",
+    "mode": "subway",
+    "minutes": 45,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-jfk-hotel-car",
+    "from_place": "pl-airport-jfk",
+    "to_place": "pl-hotel-midtown",
+    "mode": "car",
+    "minutes": 20,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-hotel-jfk-car",
+    "from_place": "pl-hotel-midtown",
+    "to_place": "pl-airport-jfk",
+    "mode": "car",
+    "minutes": 20,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-hotel-museum-subway",
+    "from_place": "pl-hotel-midtown",
+    "to_place": "pl-museum-main",
+    "mode": "subway",
+    "minutes": 15,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-museum-annex-walk",
+    "from_place": "pl-museum-main",
+    "to_place": "pl-museum-annex",
+    "mode": "walk",
+    "minutes": 5,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-museum-lunch-subway",
+    "from_place": "pl-museum-main",
+    "to_place": "pl-lunch-veg",
+    "mode": "subway",
+    "minutes": 20,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture",
+    "buffer_min": 15,
+    "buffer_note": "walk to station and allow for delay"
+  },
+  {
+    "id": "rt-lunch-rest-walk",
+    "from_place": "pl-lunch-veg",
+    "to_place": "pl-rest-plaza",
+    "mode": "walk",
+    "minutes": 0,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture",
+    "buffer_min": 0,
+    "buffer_note": "same block; rest follows lunch directly"
+  },
+  {
+    "id": "rt-rest-hotel-subway",
+    "from_place": "pl-rest-plaza",
+    "to_place": "pl-hotel-midtown",
+    "mode": "subway",
+    "minutes": 15,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-hotel-show-walk",
+    "from_place": "pl-hotel-midtown",
+    "to_place": "pl-mn-show",
+    "mode": "walk",
+    "minutes": 12,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-hotel-lunch-subway",
+    "from_place": "pl-hotel-midtown",
+    "to_place": "pl-lunch-veg",
+    "mode": "subway",
+    "minutes": 15,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-lga-gallery-car",
+    "from_place": "pl-airport-lga",
+    "to_place": "pl-mn-gallery-late",
+    "mode": "car",
+    "minutes": 25,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-lga-hotel-car",
+    "from_place": "pl-airport-lga",
+    "to_place": "pl-hotel-midtown",
+    "mode": "car",
+    "minutes": 25,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-hotel-lga-car",
+    "from_place": "pl-hotel-midtown",
+    "to_place": "pl-airport-lga",
+    "mode": "car",
+    "minutes": 25,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-hotel-gallery-subway",
+    "from_place": "pl-hotel-midtown",
+    "to_place": "pl-mn-gallery-late",
+    "mode": "subway",
+    "minutes": 15,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-hotel-bk-veg-subway",
+    "from_place": "pl-hotel-midtown",
+    "to_place": "pl-bk-veg-cafe",
+    "mode": "subway",
+    "minutes": 35,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-bk-veg-park-walk",
+    "from_place": "pl-bk-veg-cafe",
+    "to_place": "pl-bk-park",
+    "mode": "walk",
+    "minutes": 10,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-bk-park-hearth-walk",
+    "from_place": "pl-bk-park",
+    "to_place": "pl-bk-hearth",
+    "mode": "walk",
+    "minutes": 15,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-bk-park-lantern-subway",
+    "from_place": "pl-bk-park",
+    "to_place": "pl-bk-lantern",
+    "mode": "subway",
+    "minutes": 20,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-bk-hearth-lantern-subway",
+    "from_place": "pl-bk-hearth",
+    "to_place": "pl-bk-lantern",
+    "mode": "subway",
+    "minutes": 15,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-bk-lantern-hotel-subway",
+    "from_place": "pl-bk-lantern",
+    "to_place": "pl-hotel-midtown",
+    "mode": "subway",
+    "minutes": 30,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-bk-park-wonder-subway",
+    "from_place": "pl-bk-park",
+    "to_place": "pl-bk-wonder-park",
+    "mode": "subway",
+    "minutes": 40,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-hotel-bk-wonder-subway",
+    "from_place": "pl-hotel-midtown",
+    "to_place": "pl-bk-wonder-park",
+    "mode": "subway",
+    "minutes": 55,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-bk-wonder-hotel-subway",
+    "from_place": "pl-bk-wonder-park",
+    "to_place": "pl-hotel-midtown",
+    "mode": "subway",
+    "minutes": 55,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-lga-inn-bus",
+    "from_place": "pl-airport-lga",
+    "to_place": "pl-qn-inn",
+    "mode": "bus",
+    "minutes": 30,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-jfk-inn-subway",
+    "from_place": "pl-airport-jfk",
+    "to_place": "pl-qn-inn",
+    "mode": "subway",
+    "minutes": 40,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-inn-jfk-subway",
+    "from_place": "pl-qn-inn",
+    "to_place": "pl-airport-jfk",
+    "mode": "subway",
+    "minutes": 40,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-inn-science-subway",
+    "from_place": "pl-qn-inn",
+    "to_place": "pl-qn-science",
+    "mode": "subway",
+    "minutes": 15,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-science-foodhall-subway",
+    "from_place": "pl-qn-science",
+    "to_place": "pl-qn-food-hall",
+    "mode": "subway",
+    "minutes": 15,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-science-rink-walk",
+    "from_place": "pl-qn-science",
+    "to_place": "pl-qn-rink",
+    "mode": "walk",
+    "minutes": 12,
+    "step_free": false,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-foodhall-inn-walk",
+    "from_place": "pl-qn-food-hall",
+    "to_place": "pl-qn-inn",
+    "mode": "walk",
+    "minutes": 8,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-inn-mn-show-subway",
+    "from_place": "pl-qn-inn",
+    "to_place": "pl-mn-show",
+    "mode": "subway",
+    "minutes": 50,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-hotel-bx-wildlife-subway",
+    "from_place": "pl-hotel-midtown",
+    "to_place": "pl-bx-wildlife",
+    "mode": "subway",
+    "minutes": 45,
+    "step_free": false,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-hotel-bx-wildlife-accessible",
+    "from_place": "pl-hotel-midtown",
+    "to_place": "pl-bx-wildlife",
+    "mode": "bus",
+    "minutes": 60,
+    "step_free": true,
+    "available": false,
+    "source_id": "src-routes-fixture",
+    "unavailable_reason": "Step-free shuttle connection suspended on 2027-04-10 (synthetic)"
+  },
+  {
+    "id": "rt-bx-wildlife-hotel-subway",
+    "from_place": "pl-bx-wildlife",
+    "to_place": "pl-hotel-midtown",
+    "mode": "subway",
+    "minutes": 45,
+    "step_free": false,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-bx-wildlife-orchid-walk",
+    "from_place": "pl-bx-wildlife",
+    "to_place": "pl-bx-orchid-show",
+    "mode": "walk",
+    "minutes": 15,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-bx-wildlife-lunch-walk",
+    "from_place": "pl-bx-wildlife",
+    "to_place": "pl-bx-arthur-lunch",
+    "mode": "walk",
+    "minutes": 10,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-hotel-bx-orchid-subway",
+    "from_place": "pl-hotel-midtown",
+    "to_place": "pl-bx-orchid-show",
+    "mode": "subway",
+    "minutes": 50,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-bx-orchid-hotel-subway",
+    "from_place": "pl-bx-orchid-show",
+    "to_place": "pl-hotel-midtown",
+    "mode": "subway",
+    "minutes": 50,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-hotel-mn-ferry-subway",
+    "from_place": "pl-hotel-midtown",
+    "to_place": "pl-mn-ferry-terminal",
+    "mode": "subway",
+    "minutes": 20,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-si-ferry-out",
+    "from_place": "pl-mn-ferry-terminal",
+    "to_place": "pl-si-ferry-terminal",
+    "mode": "ferry",
+    "minutes": 25,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-ferry-fixture",
+    "departures_local": [
+      "09:00",
+      "10:00",
+      "11:00",
+      "12:00"
+    ],
+    "boarding_buffer_min": 10
+  },
+  {
+    "id": "rt-si-ferry-return",
+    "from_place": "pl-si-ferry-terminal",
+    "to_place": "pl-mn-ferry-terminal",
+    "mode": "ferry",
+    "minutes": 25,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-ferry-fixture",
+    "departures_local": [
+      "13:00",
+      "15:00",
+      "16:00",
+      "17:00"
+    ],
+    "boarding_buffer_min": 10,
+    "last_departure_note": "Spring weekend schedule: last return crossing 17:00 (synthetic)"
+  },
+  {
+    "id": "rt-si-terminal-greenbelt-bus",
+    "from_place": "pl-si-ferry-terminal",
+    "to_place": "pl-si-greenbelt",
+    "mode": "bus",
+    "minutes": 35,
+    "step_free": false,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-si-greenbelt-terminal-bus",
+    "from_place": "pl-si-greenbelt",
+    "to_place": "pl-si-ferry-terminal",
+    "mode": "bus",
+    "minutes": 35,
+    "step_free": false,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-si-terminal-museum-walk",
+    "from_place": "pl-si-ferry-terminal",
+    "to_place": "pl-si-museum",
+    "mode": "walk",
+    "minutes": 10,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-si-museum-terminal-walk",
+    "from_place": "pl-si-museum",
+    "to_place": "pl-si-ferry-terminal",
+    "mode": "walk",
+    "minutes": 10,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  },
+  {
+    "id": "rt-mn-ferry-hotel-subway",
+    "from_place": "pl-mn-ferry-terminal",
+    "to_place": "pl-hotel-midtown",
+    "mode": "subway",
+    "minutes": 20,
+    "step_free": true,
+    "available": true,
+    "source_id": "src-routes-fixture"
+  }
+]

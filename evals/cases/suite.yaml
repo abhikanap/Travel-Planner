@@ -1,0 +1,45 @@
+# Suite manifest: required case IDs per split (a missing one makes the runner exit nonzero) and
+# the held-out gold target from docs/evaluation.md ("Start with 25 held-out trips, five per borough").
+gold_target: 25
+gold_status: >-
+  25 gold candidates exist (5 per borough: 10 from W02a, 15 added by W04d, all traced to
+  fixtures/nyc/v1/scenarios with hand arithmetic in each case's explanation); none is frozen as
+  `gold` yet. A human reviewer must trace every expected fact to a seed record and sign off
+  before the release suite exists.
+required:
+  dev:
+    - dev-family-cutoff
+    - dev-family-cap-1000
+    - dev-family-exactly-at-cap
+    - dev-family-step-free
+    - dev-horizon-reject
+    - dev-conflicting-dates
+    - dev-idempotency
+    - dev-select-reload
+    - dev-family-weekend
+  gold-candidate:
+    - gold-mn-last-entry
+    - gold-bk-veg-lunch
+    - gold-bk-veg-dinner
+    - gold-qn-bags
+    - gold-qn-bags-cap
+    - gold-qn-saver-conflict
+    - gold-bx-family
+    - gold-bx-step-free
+    - gold-si-museum
+    - gold-si-ferry-buffer
+    - gold-mn-theater
+    - gold-mn-dst-flex
+    - gold-mn-forecast-advisory
+    - gold-bk-veg-dinner-preferred
+    - gold-bk-theme-park
+    - gold-bk-seasonal-closed
+    - gold-qn-expired-quote
+    - gold-qn-party-mismatch
+    - gold-qn-rooms-reject
+    - gold-bx-cap-fee
+    - gold-bx-veg-lunch
+    - gold-bx-weekend
+    - gold-si-flex-dates
+    - gold-si-step-free
+    - gold-si-horizon-edge

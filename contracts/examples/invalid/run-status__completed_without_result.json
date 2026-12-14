@@ -1,0 +1,10 @@
+{
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "trip_id": "00000000-0000-4000-8000-000000000010",
+  "state": "completed",
+  "stage": "publication",
+  "attempt": 1,
+  "last_event_seq": 21,
+  "error_code": null,
+  "result_url": null
+}

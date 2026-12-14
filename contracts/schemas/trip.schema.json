@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-planner.example/contracts/schemas/trip.schema.json",
+  "title": "Trip",
+  "description": "Trip resource returned by POST /trips (201), GET and PATCH /trips/{trip_id}. The ETag header equals the quoted revision, e.g. \"1\".",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["trip_id", "revision", "schema_version", "brief", "created_at", "updated_at"],
+  "properties": {
+    "trip_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "schema_version": { "type": "string", "const": "trip-brief/1" },
+    "brief": { "$ref": "trip-brief.schema.json", "description": "Normalized brief (required/preferred arrays de-duplicated, local_only explicit)." },
+    "created_at": { "$ref": "common.schema.json#/$defs/instant" },
+    "updated_at": { "$ref": "common.schema.json#/$defs/instant" }
+  }
+}

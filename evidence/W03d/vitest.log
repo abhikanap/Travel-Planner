@@ -1,0 +1,13 @@
+
+> travel-planner-web@0.1.0 test
+> vitest --run
+
+
+ RUN  v5.1.2 <repo>/../worktrees/agent-ae90cc67f8e6977c3/apps/web
+
+
+ Test Files  8 passed (8)
+      Tests  32 passed (32)
+   Start at  16:38:16
+   Duration  3.39s (environment 86%, setup 5%, transform 4%, tests 2%, import 1%, worker 1%)
+

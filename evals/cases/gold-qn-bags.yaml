@@ -1,0 +1,13 @@
+case_id: gold-qn-bags
+split: gold-candidate
+requirements: [TP-03, TP-05]
+clock: "2026-12-13T15:00:00-05:00"
+dataset: nyc-offers/v1
+mode: plan
+borough: Queens
+source: fixtures/nyc/v1/scenarios/queens.json case gold-qn-bags
+input_ref: scenario:queens/gold-qn-bags
+expect:
+  feasible: true
+  cash_totals_minor: {value: 90000}
+  value_offer_ids: [off-qn-air-std, off-qn-hotel, off-qn-meals, off-qn-transfer-subway, off-qn-adm-science]

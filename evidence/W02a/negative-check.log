@@ -1,0 +1,58 @@
+### Case A: copy, change off-hotel-flex 32000 -> 31000 without refreshing the manifest
+$ python3 tools/manifest.py --check --dir <scratch>/a --no-registry
+ERROR: sha256 mismatch: offers.json manifest=0523aadfdad5... actual=ee02ce8d8d6f...
+ERROR: digest mismatch: manifest=ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215 actual=aab47c9e558ce0dbc8f205636e16da3f5ae131485992579b92be998553ba002c
+ERROR: sources.json:src-hotel-fixture: content_sha256 stale (run --write)
+ERROR: worked case drift: off-hotel-flex kind=lodging total=31000, expected lodging/32000
+ERROR: label totals {'value': 99500, 'balanced': 102500, 'flexible_comfort': 104500, 'interest_led': 111500} != expected {'value': 99500, 'balanced': 102500, 'flexible_comfort': 105500, 'interest_led': 111500}
+note: files hashed: 15; digest aab47c9e558ce0dbc8f205636e16da3f5ae131485992579b92be998553ba002c
+note: labels @cap 120000: value=99500, balanced=102500, flexible_comfort=104500, interest_led=111500
+note: labels @cap 100000: {'value': 99500} missing={'balanced': 'over_cap', 'flexible_comfort': 'over_cap', 'interest_led': 'over_cap'}
+note: labels after resort-fee revision: {'value': 99500, 'balanced': 102500, 'flexible_comfort': 107500, 'interest_led': 111500}
+note: gold-bx-family: value=22800
+note: gold-bk-veg-lunch: value=15500
+note: dev-family-weekend: value=99500
+note: gold-qn-bags: value=90000
+note: gold-qn-bags-cap: value over_cap as expected
+note: gold-si-museum: value=13600
+FAIL: 5 error(s) in <scratch>/a
+exit=1
+
+### Case B: copy, inject dangling place_id, unknown source_id, duplicate id, dangling parent and route endpoint; then --write so hashes match
+wrote <scratch>/b/manifest.json: 15 files, digest 1ff196313adc8c3ee832bafa845e63810ebe22ab18011295b2379b7d8d96f987
+$ python3 tools/manifest.py --check --dir <scratch>/b --no-registry
+ERROR: duplicate id 'off-air-bos-jfk' in offers.json (first in offers.json)
+ERROR: offers.json:off-air-bos-jfk: unknown source_id 'src-unregistered'
+ERROR: offers.json:off-hold-flex: dangling parent_offer_id 'off-ghost'
+ERROR: offers.json:off-adm-museum: dangling place_id 'pl-does-not-exist'
+ERROR: routes.json:rt-jfk-hotel-subway: dangling to_place 'pl-nowhere'
+ERROR: worked case drift: off-adm-museum.attributes.place_id='pl-does-not-exist', expected 'pl-museum-main'
+ERROR: worked case drift: off-hold-flex must be refundable_hold, excluded, parent off-hotel-flex
+note: files hashed: 15; digest 1ff196313adc8c3ee832bafa845e63810ebe22ab18011295b2379b7d8d96f987
+note: labels @cap 120000: value=99500, balanced=102500, flexible_comfort=105500, interest_led=111500
+note: labels @cap 100000: {'value': 99500} missing={'balanced': 'over_cap', 'flexible_comfort': 'over_cap', 'interest_led': 'over_cap'}
+note: labels after resort-fee revision: {'value': 99500, 'balanced': 102500, 'flexible_comfort': 107500, 'interest_led': 111500}
+note: gold-bx-family: value=22800
+note: gold-bk-veg-lunch: value=15500
+note: dev-family-weekend: value=99500
+note: gold-qn-bags: value=90000
+note: gold-qn-bags-cap: value over_cap as expected
+note: gold-si-museum: value=13600
+FAIL: 7 error(s) in <scratch>/b
+exit=1
+
+### Case C: copy, remove the resort-fee mandatory_fee offer from the revision; --write; check
+$ python3 tools/manifest.py --check --dir <scratch>/c --no-registry
+ERROR: revision label totals {'value': 99500, 'balanced': 102500, 'flexible_comfort': 105500, 'interest_led': 111500} != {'value': 99500, 'balanced': 102500, 'flexible_comfort': 107500, 'interest_led': 111500}
+note: files hashed: 15; digest 7d2c0e9eec40a9502fc53c40d85782ad0b6fe518ed956ffdec8dee6f7836c3e6
+note: labels @cap 120000: value=99500, balanced=102500, flexible_comfort=105500, interest_led=111500
+note: labels @cap 100000: {'value': 99500} missing={'balanced': 'over_cap', 'flexible_comfort': 'over_cap', 'interest_led': 'over_cap'}
+note: labels after resort-fee revision: {'value': 99500, 'balanced': 102500, 'flexible_comfort': 105500, 'interest_led': 111500}
+note: gold-bx-family: value=22800
+note: gold-bk-veg-lunch: value=15500
+note: dev-family-weekend: value=99500
+note: gold-qn-bags: value=90000
+note: gold-qn-bags-cap: value over_cap as expected
+note: gold-si-museum: value=13600
+FAIL: 1 error(s) in <scratch>/c
+exit=1

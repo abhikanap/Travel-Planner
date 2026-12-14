@@ -1,0 +1,5 @@
+$ cargo clippy -p tp-store -p tp-worker --all-targets -- -D warnings
+warning: workspace (manifest) generated 3 warnings
+    Checking tp-store v0.1.0 (<repo>/../worktrees/agent-a6cd558bc9b8e4b04/crates/store)
+    Checking tp-worker v0.1.0 (<repo>/../worktrees/agent-a6cd558bc9b8e4b04/crates/worker)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.68s

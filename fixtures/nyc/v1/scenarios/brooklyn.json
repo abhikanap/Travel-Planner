@@ -1,0 +1,252 @@
+{
+  "id": "scn-brooklyn",
+  "borough": "Brooklyn",
+  "focus": "Vegetarian dining, park and slow family afternoon",
+  "counterexample": "Dinner lacks evidence for a required restriction",
+  "start_place": "pl-hotel-midtown",
+  "cases": [
+    {
+      "case_id": "gold-bk-veg-lunch",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-02",
+        "TP-04",
+        "TP-07"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": null,
+        "local_only": true,
+        "dates": {
+          "start": "2027-03-13",
+          "end": "2027-03-13"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 0
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 30000
+        },
+        "required": [
+          "vegetarian_lunch"
+        ],
+        "preferred": [
+          "slow_pace",
+          "outdoor"
+        ],
+        "interests": [
+          "occasion"
+        ]
+      },
+      "expect": {
+        "feasible": true,
+        "value_cash_total_minor": 15500,
+        "value_offer_ids": [
+          "off-bk-meals",
+          "off-bk-transfer-subway",
+          "off-bk-adm-lantern"
+        ],
+        "evidence": {
+          "vegetarian_lunch": "pl-bk-veg-cafe"
+        }
+      }
+    },
+    {
+      "case_id": "gold-bk-veg-dinner",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-02"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": null,
+        "local_only": true,
+        "dates": {
+          "start": "2027-03-13",
+          "end": "2027-03-13"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 0
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 30000
+        },
+        "required": [
+          "vegetarian_dinner"
+        ],
+        "preferred": [
+          "slow_pace"
+        ],
+        "interests": [
+          "occasion"
+        ]
+      },
+      "expect": {
+        "feasible": false,
+        "blocking": {
+          "reason_code": "required_evidence_missing",
+          "ref_ids": [
+            "pl-bk-hearth"
+          ],
+          "explanation": "The only dinner place open in the evening slot (Hearthside Tavern) has dietary: null; its review snippet is opinion only and cannot support a required vegetarian dinner. Sprout & Stone closes at 16:00 and serves lunch only."
+        }
+      }
+    },
+    {
+      "case_id": "gold-bk-veg-dinner-preferred",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-02",
+        "TP-05"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": null,
+        "local_only": true,
+        "dates": {
+          "start": "2027-03-13",
+          "end": "2027-03-13"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 0
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 30000
+        },
+        "required": [],
+        "preferred": [
+          "vegetarian_dinner",
+          "slow_pace"
+        ],
+        "interests": [
+          "occasion"
+        ]
+      },
+      "expect": {
+        "feasible": true,
+        "value_cash_total_minor": 15500,
+        "value_offer_ids": [
+          "off-bk-meals",
+          "off-bk-transfer-subway",
+          "off-bk-adm-lantern"
+        ],
+        "tradeoff": "vegetarian_dinner"
+      },
+      "explanation": "Same day as gold-bk-veg-dinner but the vegetarian dinner is Preferred, not Required. Hearthside (dietary null) still cannot evidence it, so the plan stays feasible and the miss becomes a trade-off. Value = meals 9000 + subway 2000 + lantern 4500 = 15500."
+    },
+    {
+      "case_id": "gold-bk-theme-park",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-03",
+        "TP-04",
+        "TP-07"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": null,
+        "local_only": true,
+        "dates": {
+          "start": "2027-05-22",
+          "end": "2027-05-22"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 0
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 30000
+        },
+        "required": [],
+        "preferred": [],
+        "interests": [
+          "theme_park"
+        ]
+      },
+      "expect": {
+        "feasible": true,
+        "value_cash_total_minor": 23400,
+        "value_offer_ids": [
+          "off-bktp-meals",
+          "off-bktp-transfer-subway",
+          "off-bktp-adm-wonder"
+        ]
+      },
+      "explanation": "Boardwalk Wonder Park is open 11:00-19:00 on 2027-05-22 (180-min visit). Value = meals 9000 + subway 2400 + ride pass 3 x 40.00 = 12000 -> 23400, under the 30000 cap."
+    },
+    {
+      "case_id": "gold-bk-seasonal-closed",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-04",
+        "TP-07"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": null,
+        "local_only": true,
+        "dates": {
+          "start": "2027-03-20",
+          "end": "2027-03-20"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 0
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 30000
+        },
+        "required": [],
+        "preferred": [],
+        "interests": [
+          "theme_park"
+        ]
+      },
+      "expect": {
+        "feasible": false,
+        "blocking": {
+          "reason_code": "venue_closed",
+          "ref_ids": [
+            "off-bksc-adm-wonder",
+            "pl-bk-wonder-park"
+          ],
+          "explanation": "The only admissions offer is a Wonder Park ride pass, but the park has no opening window on 2027-03-20 (seasonal note: closed January-March). The visit cannot fit any opening, so no plan exists even though the cash total (23400) is under the cap."
+        }
+      },
+      "explanation": "Seasonal closure: offer dated 2027-03-20 for a venue whose calendar lists only April/May dates. A visit must fit the opening window (TP-04), so nothing is feasible."
+    }
+  ]
+}

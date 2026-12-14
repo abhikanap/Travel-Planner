@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-planner.example/contracts/schemas/policy-question.schema.json",
+  "title": "PolicyQuestion",
+  "description": "POST /api/v1/runs/{run_id}/policy-answers body (TP-06). Asks about one offer of the run. scenario_time_local is the traveler's hypothetical action time in the offer's local zone (scenario_zone defaults to the offer's local_zone). Omitting it for a time-dependent question yields status needs_input.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["offer_id", "question"],
+  "properties": {
+    "offer_id": { "$ref": "common.schema.json#/$defs/id" },
+    "offer_version": { "type": "integer", "minimum": 1, "description": "Exact offer version; defaults to the version used by the run." },
+    "question": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "scenario_time_local": {
+      "oneOf": [{ "$ref": "common.schema.json#/$defs/civil_time" }, { "type": "null" }]
+    },
+    "scenario_zone": { "$ref": "common.schema.json#/$defs/iana_zone" }
+  }
+}

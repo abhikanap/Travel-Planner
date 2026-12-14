@@ -1,0 +1,68 @@
+# Local topology (docs/operations.md). Ports bind to loopback only.
+# TP_DB_PORT lets parallel agents/worktrees run isolated databases; use -p <project> too.
+name: travel-planner
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tp
+      POSTGRES_PASSWORD: tp-local-only
+      POSTGRES_DB: travel_planner
+    ports:
+      - "127.0.0.1:${TP_DB_PORT:-55432}:5432"
+    volumes:
+      - tp-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tp -d travel_planner"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  # ---- Local fixture profile (W05a): one image, the command picks the binary. ----
+  # Parallel stacks: TP_APP_PORT=8090 TP_DB_PORT=55431 docker compose -p tp-w05a up -d --build --wait
+  migrate:
+    image: travel-planner:${TP_IMAGE_TAG:-local}
+    build: .
+    command: ["sh", "-c", "tp-admin migrate && tp-admin seed fixtures/nyc/v1"]
+    environment: &app-env
+      DATABASE_URL: postgres://tp:tp-local-only@db:5432/travel_planner
+      TP_FIXTURE_CLOCK: "2026-12-13T15:00:00-05:00"
+      RUST_LOG: info
+      NO_COLOR: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+  api:
+    image: travel-planner:${TP_IMAGE_TAG:-local}
+    command: ["tp-api"]
+    environment:
+      <<: *app-env
+      TP_API_ADDR: 0.0.0.0:8080
+    ports:
+      - "127.0.0.1:${TP_APP_PORT:-8080}:8080"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/readyz"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 2s
+    restart: unless-stopped
+  worker:
+    image: travel-planner:${TP_IMAGE_TAG:-local}
+    command: ["tp-worker"]
+    environment:
+      <<: *app-env
+      MODEL_PROVIDER: fixture
+      TP_STAGE_DELAY_MS: ${TP_STAGE_DELAY_MS:-400}
+      TP_LEASE_MS: ${TP_LEASE_MS:-60000}
+      TP_HEARTBEAT_MS: ${TP_HEARTBEAT_MS:-15000}
+      TP_WORKER_ID: compose-worker
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+volumes:
+  tp-db:

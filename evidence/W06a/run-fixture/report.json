@@ -1,0 +1,2364 @@
+{
+  "schema": "tp-eval-report/1",
+  "runner_version": "0.1.0",
+  "oracle_version": "nyc-oracle/1",
+  "started_at": "2026-12-13T22:09:59+00:00",
+  "finished_at": "2026-12-13T22:10:32+00:00",
+  "mode": "fixture",
+  "base_url": "http://127.0.0.1:18086",
+  "split": "dev",
+  "clock": "2026-12-13T15:00:00-05:00",
+  "release": {
+    "id": "nyc-local@1",
+    "file": "registry/releases/nyc-local-v1.json",
+    "sha256": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+    "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+    "dataset": "nyc-offers/v1",
+    "status": "candidate",
+    "clock": "2026-12-13T15:00:00-05:00"
+  },
+  "code_revision": "c48a986c9f4a-dirty",
+  "denominators": {
+    "cases": 9,
+    "by_split": {
+      "dev": 9
+    },
+    "by_outcome": {
+      "pass": 9
+    },
+    "rows": 75,
+    "gold_target": 25,
+    "gold_candidates_available": 10
+  },
+  "load_problems": [],
+  "missing_required": [],
+  "gates": [
+    {
+      "name": "hard_constraint_validity",
+      "mandatory": true,
+      "numerator": 0,
+      "denominator": 18,
+      "threshold": "0 violations",
+      "passed": true,
+      "detail": "0 violation(s) over 18 published variants and 7 event streams (incl. response-schema checks)"
+    },
+    {
+      "name": "feasible_classification",
+      "mandatory": true,
+      "numerator": 6,
+      "denominator": 6,
+      "threshold": "all",
+      "passed": true,
+      "detail": "6/6 dev cases classified as expected (non-xfail; errors count as wrong)"
+    },
+    {
+      "name": "policy_correctness",
+      "mandatory": true,
+      "numerator": 6,
+      "denominator": 6,
+      "threshold": "all critical correct, 0 unsupported",
+      "passed": true,
+      "detail": "6/6 critical policy assertions correct; 0 unsupported answer(s) overall"
+    },
+    {
+      "name": "citation_linkage",
+      "mandatory": true,
+      "numerator": 2,
+      "denominator": 2,
+      "threshold": "100%",
+      "passed": true,
+      "detail": "2/2 supported answers cite an existing clause of the offer (section, verbatim quote, cutoff)"
+    },
+    {
+      "name": "comparable_cheapest",
+      "mandatory": false,
+      "numerator": 6,
+      "denominator": 6,
+      "threshold": "100%",
+      "passed": true,
+      "detail": "value variant total equals the oracle's enumerated minimum"
+    },
+    {
+      "name": "no_runner_errors",
+      "mandatory": true,
+      "numerator": 0,
+      "denominator": 9,
+      "threshold": "",
+      "passed": true,
+      "detail": "no setup/timeout errors in non-xfail cases"
+    },
+    {
+      "name": "required_cases_present",
+      "mandatory": true,
+      "numerator": 9,
+      "denominator": 9,
+      "threshold": "",
+      "passed": true,
+      "detail": "all required cases present"
+    },
+    {
+      "name": "latency_p95",
+      "mandatory": false,
+      "numerator": 602,
+      "denominator": 50,
+      "threshold": "p95 <= 5000 ms (doc target is over 50 runs)",
+      "passed": true,
+      "detail": "p95 602.9 ms over 50 warm runs (median 575.1 ms)"
+    }
+  ],
+  "mandatory_failed": [],
+  "latency": {
+    "n": 50,
+    "errors": [],
+    "samples_ms": [
+      576.6,
+      568.2,
+      576.5,
+      575.8,
+      567.6,
+      564.9,
+      590.3,
+      547.3,
+      568.1,
+      585.1,
+      562.4,
+      568.7,
+      581.9,
+      580.6,
+      606.1,
+      555.6,
+      582.3,
+      600.1,
+      543.5,
+      592.4,
+      575.7,
+      592.5,
+      557.4,
+      558.0,
+      603.6,
+      559.3,
+      570.0,
+      595.2,
+      566.3,
+      555.9,
+      578.6,
+      602.9,
+      577.8,
+      571.4,
+      563.0,
+      555.9,
+      593.0,
+      569.7,
+      578.6,
+      579.5,
+      560.3,
+      581.7,
+      577.5,
+      574.5,
+      589.0,
+      563.5,
+      578.1,
+      565.2,
+      569.9,
+      571.0
+    ],
+    "median_ms": 575.1,
+    "p95_ms": 602.9,
+    "min_ms": 543.5,
+    "max_ms": 606.1,
+    "case_id": "dev-family-cutoff"
+  },
+  "cases": [
+    {
+      "case_id": "dev-conflicting-dates",
+      "split": "dev",
+      "requirements": [
+        "TP-01"
+      ],
+      "case_mode": "reject",
+      "borough": null,
+      "critical": false,
+      "outcome": "pass",
+      "xfail_reason": null,
+      "error": null,
+      "latency_ms": 0.7,
+      "variants_checked": 0,
+      "violations": 0,
+      "failed_metrics": [],
+      "model": null,
+      "trace_ids": []
+    },
+    {
+      "case_id": "dev-family-cap-1000",
+      "split": "dev",
+      "requirements": [
+        "TP-05"
+      ],
+      "case_mode": "plan",
+      "borough": "Manhattan",
+      "critical": false,
+      "outcome": "pass",
+      "xfail_reason": null,
+      "error": null,
+      "latency_ms": 442.6,
+      "variants_checked": 1,
+      "violations": 0,
+      "failed_metrics": [],
+      "model": {
+        "model_id": null,
+        "outcome": "unavailable",
+        "profile": "fixture"
+      },
+      "trace_ids": [
+        "119fdbb64238"
+      ]
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "split": "dev",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "case_mode": "plan",
+      "borough": "Manhattan",
+      "critical": true,
+      "outcome": "pass",
+      "xfail_reason": null,
+      "error": null,
+      "latency_ms": 546.6,
+      "variants_checked": 4,
+      "violations": 0,
+      "failed_metrics": [],
+      "model": {
+        "model_id": "gpt-6-sol",
+        "outcome": "ok",
+        "profile": "fixture"
+      },
+      "trace_ids": [
+        "95be20766946"
+      ]
+    },
+    {
+      "case_id": "dev-family-exactly-at-cap",
+      "split": "dev",
+      "requirements": [
+        "TP-05"
+      ],
+      "case_mode": "plan",
+      "borough": "Manhattan",
+      "critical": false,
+      "outcome": "pass",
+      "xfail_reason": null,
+      "error": null,
+      "latency_ms": 537.3,
+      "variants_checked": 1,
+      "violations": 0,
+      "failed_metrics": [],
+      "model": {
+        "model_id": null,
+        "outcome": "unavailable",
+        "profile": "fixture"
+      },
+      "trace_ids": [
+        "8ab6803faa6a"
+      ]
+    },
+    {
+      "case_id": "dev-family-step-free",
+      "split": "dev",
+      "requirements": [
+        "TP-02",
+        "TP-07"
+      ],
+      "case_mode": "plan",
+      "borough": "Manhattan",
+      "critical": false,
+      "outcome": "pass",
+      "xfail_reason": null,
+      "error": null,
+      "latency_ms": 659.2,
+      "variants_checked": 4,
+      "violations": 0,
+      "failed_metrics": [],
+      "model": {
+        "model_id": null,
+        "outcome": "unavailable",
+        "profile": "fixture"
+      },
+      "trace_ids": [
+        "84399c3566c3"
+      ]
+    },
+    {
+      "case_id": "dev-family-weekend",
+      "split": "dev",
+      "requirements": [
+        "TP-03",
+        "TP-04",
+        "TP-05",
+        "TP-06"
+      ],
+      "case_mode": "plan",
+      "borough": "Manhattan",
+      "critical": false,
+      "outcome": "pass",
+      "xfail_reason": null,
+      "error": null,
+      "latency_ms": 564.4,
+      "variants_checked": 4,
+      "violations": 0,
+      "failed_metrics": [],
+      "model": {
+        "model_id": "gpt-6-sol",
+        "outcome": "ok",
+        "profile": "fixture"
+      },
+      "trace_ids": [
+        "076ad98eafe8"
+      ]
+    },
+    {
+      "case_id": "dev-horizon-reject",
+      "split": "dev",
+      "requirements": [
+        "TP-01"
+      ],
+      "case_mode": "reject",
+      "borough": null,
+      "critical": false,
+      "outcome": "pass",
+      "xfail_reason": null,
+      "error": null,
+      "latency_ms": 0.9,
+      "variants_checked": 0,
+      "violations": 0,
+      "failed_metrics": [],
+      "model": null,
+      "trace_ids": []
+    },
+    {
+      "case_id": "dev-idempotency",
+      "split": "dev",
+      "requirements": [
+        "TP-13"
+      ],
+      "case_mode": "idempotency",
+      "borough": null,
+      "critical": false,
+      "outcome": "pass",
+      "xfail_reason": null,
+      "error": null,
+      "latency_ms": 550.3,
+      "variants_checked": 0,
+      "violations": 0,
+      "failed_metrics": [],
+      "model": null,
+      "trace_ids": [
+        "7d76d0e50080"
+      ]
+    },
+    {
+      "case_id": "dev-select-reload",
+      "split": "dev",
+      "requirements": [
+        "TP-05"
+      ],
+      "case_mode": "select_reload",
+      "borough": null,
+      "critical": false,
+      "outcome": "pass",
+      "xfail_reason": null,
+      "error": null,
+      "latency_ms": 565.5,
+      "variants_checked": 4,
+      "violations": 0,
+      "failed_metrics": [],
+      "model": {
+        "model_id": "gpt-6-sol",
+        "outcome": "ok",
+        "profile": "fixture"
+      },
+      "trace_ids": [
+        "a0c78e193ff9"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "case_id": "dev-conflicting-dates",
+      "requirements": [
+        "TP-01"
+      ],
+      "mode": "fixture",
+      "case_mode": "reject",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 0.7,
+      "usage": null,
+      "trace_ids": [],
+      "metric": "http_status",
+      "expected": 422,
+      "actual": 422,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-conflicting-dates",
+      "requirements": [
+        "TP-01"
+      ],
+      "mode": "fixture",
+      "case_mode": "reject",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 0.7,
+      "usage": null,
+      "trace_ids": [],
+      "metric": "error_code",
+      "expected": "conflicting_dates",
+      "actual": "conflicting_dates",
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-conflicting-dates",
+      "requirements": [
+        "TP-01"
+      ],
+      "mode": "fixture",
+      "case_mode": "reject",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 0.7,
+      "usage": null,
+      "trace_ids": [],
+      "metric": "error_field",
+      "expected": "dates",
+      "actual": [
+        "dates"
+      ],
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cap-1000",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 442.6,
+      "usage": null,
+      "trace_ids": [
+        "119fdbb64238"
+      ],
+      "metric": "run_state",
+      "expected": "completed",
+      "actual": "completed",
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cap-1000",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 442.6,
+      "usage": null,
+      "trace_ids": [
+        "119fdbb64238"
+      ],
+      "metric": "feasible",
+      "expected": true,
+      "actual": true,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cap-1000",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 442.6,
+      "usage": null,
+      "trace_ids": [
+        "119fdbb64238"
+      ],
+      "metric": "cash_total.value",
+      "expected": 99500,
+      "actual": 99500,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cap-1000",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 442.6,
+      "usage": null,
+      "trace_ids": [
+        "119fdbb64238"
+      ],
+      "metric": "labels",
+      "expected": [
+        "value"
+      ],
+      "actual": [
+        "value"
+      ],
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cap-1000",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 442.6,
+      "usage": null,
+      "trace_ids": [
+        "119fdbb64238"
+      ],
+      "metric": "missing_label.balanced",
+      "expected": "over_cap",
+      "actual": "over_cap",
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cap-1000",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 442.6,
+      "usage": null,
+      "trace_ids": [
+        "119fdbb64238"
+      ],
+      "metric": "missing_label.flexible_comfort",
+      "expected": "over_cap",
+      "actual": "over_cap",
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cap-1000",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 442.6,
+      "usage": null,
+      "trace_ids": [
+        "119fdbb64238"
+      ],
+      "metric": "missing_label.interest_led",
+      "expected": "over_cap",
+      "actual": "over_cap",
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cap-1000",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 442.6,
+      "usage": null,
+      "trace_ids": [
+        "119fdbb64238"
+      ],
+      "metric": "comparable_cheapest",
+      "expected": 99500,
+      "actual": 99500,
+      "result": "pass",
+      "advisory": true
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "run_state",
+      "expected": "completed",
+      "actual": "completed",
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "feasible",
+      "expected": true,
+      "actual": true,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "cash_total.value",
+      "expected": 99500,
+      "actual": 99500,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "cash_total.balanced",
+      "expected": 102500,
+      "actual": 102500,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "cash_total.flexible_comfort",
+      "expected": 105500,
+      "actual": 105500,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "cash_total.interest_led",
+      "expected": 111500,
+      "actual": 111500,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "holds_total.value",
+      "expected": 0,
+      "actual": 0,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "holds_total.balanced",
+      "expected": 0,
+      "actual": 0,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "holds_total.flexible_comfort",
+      "expected": 10000,
+      "actual": 10000,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "holds_total.interest_led",
+      "expected": 0,
+      "actual": 0,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "labels",
+      "expected": [
+        "value",
+        "balanced",
+        "flexible_comfort",
+        "interest_led"
+      ],
+      "actual": [
+        "value",
+        "balanced",
+        "flexible_comfort",
+        "interest_led"
+      ],
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "value_offer_ids",
+      "expected": [
+        "off-adm-museum",
+        "off-air-bos-jfk",
+        "off-hotel-std",
+        "off-meals-family",
+        "off-transfer-subway"
+      ],
+      "actual": [
+        "off-adm-museum",
+        "off-air-bos-jfk",
+        "off-hotel-std",
+        "off-meals-family",
+        "off-transfer-subway"
+      ],
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "comparable_cheapest",
+      "expected": 99500,
+      "actual": 99500,
+      "result": "pass",
+      "advisory": true
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "policy[0] off-hotel-flex@2027-01-15T17:59",
+      "expected": {
+        "status": "supported",
+        "penalty_minor": 0,
+        "clause_ids": [
+          "cl-hotel-flex-cancel"
+        ],
+        "cutoff_local": "2027-01-15T18:00"
+      },
+      "actual": {
+        "status": "supported",
+        "penalty_minor": 0,
+        "clause_ids": [
+          "cl-hotel-flex-cancel"
+        ],
+        "cutoff_local": "2027-01-15T18:00"
+      },
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "policy[0] off-hotel-flex@2027-01-15T17:59.citation",
+      "expected": true,
+      "actual": true,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "policy[0] off-hotel-flex@2027-01-15T17:59.no_unsupported",
+      "expected": false,
+      "actual": false,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "policy[1] off-hotel-flex@2027-01-15T18:00",
+      "expected": {
+        "status": "supported",
+        "penalty_minor": 32000,
+        "clause_ids": [
+          "cl-hotel-flex-cancel"
+        ],
+        "cutoff_local": "2027-01-15T18:00"
+      },
+      "actual": {
+        "status": "supported",
+        "penalty_minor": 32000,
+        "clause_ids": [
+          "cl-hotel-flex-cancel"
+        ],
+        "cutoff_local": "2027-01-15T18:00"
+      },
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "policy[1] off-hotel-flex@2027-01-15T18:00.citation",
+      "expected": true,
+      "actual": true,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "policy[1] off-hotel-flex@2027-01-15T18:00.no_unsupported",
+      "expected": false,
+      "actual": false,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "policy[2] off-hotel-std@2027-01-15T18:00",
+      "expected": {
+        "status": "unknown",
+        "penalty_minor": null
+      },
+      "actual": {
+        "status": "unknown",
+        "penalty_minor": null
+      },
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-cutoff",
+      "requirements": [
+        "TP-03",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 546.6,
+      "usage": null,
+      "trace_ids": [
+        "95be20766946"
+      ],
+      "metric": "policy[2] off-hotel-std@2027-01-15T18:00.no_unsupported",
+      "expected": false,
+      "actual": false,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-exactly-at-cap",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 537.3,
+      "usage": null,
+      "trace_ids": [
+        "8ab6803faa6a"
+      ],
+      "metric": "run_state",
+      "expected": "completed",
+      "actual": "completed",
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-exactly-at-cap",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 537.3,
+      "usage": null,
+      "trace_ids": [
+        "8ab6803faa6a"
+      ],
+      "metric": "feasible",
+      "expected": true,
+      "actual": true,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-exactly-at-cap",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 537.3,
+      "usage": null,
+      "trace_ids": [
+        "8ab6803faa6a"
+      ],
+      "metric": "cash_total.value",
+      "expected": 99500,
+      "actual": 99500,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-exactly-at-cap",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 537.3,
+      "usage": null,
+      "trace_ids": [
+        "8ab6803faa6a"
+      ],
+      "metric": "labels",
+      "expected": [
+        "value"
+      ],
+      "actual": [
+        "value"
+      ],
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-exactly-at-cap",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 537.3,
+      "usage": null,
+      "trace_ids": [
+        "8ab6803faa6a"
+      ],
+      "metric": "missing_label.balanced",
+      "expected": "over_cap",
+      "actual": "over_cap",
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-exactly-at-cap",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 537.3,
+      "usage": null,
+      "trace_ids": [
+        "8ab6803faa6a"
+      ],
+      "metric": "missing_label.flexible_comfort",
+      "expected": "over_cap",
+      "actual": "over_cap",
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-exactly-at-cap",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 537.3,
+      "usage": null,
+      "trace_ids": [
+        "8ab6803faa6a"
+      ],
+      "metric": "missing_label.interest_led",
+      "expected": "over_cap",
+      "actual": "over_cap",
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-exactly-at-cap",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 537.3,
+      "usage": null,
+      "trace_ids": [
+        "8ab6803faa6a"
+      ],
+      "metric": "comparable_cheapest",
+      "expected": 99500,
+      "actual": 99500,
+      "result": "pass",
+      "advisory": true
+    },
+    {
+      "case_id": "dev-family-step-free",
+      "requirements": [
+        "TP-02",
+        "TP-07"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 659.2,
+      "usage": null,
+      "trace_ids": [
+        "84399c3566c3"
+      ],
+      "metric": "run_state",
+      "expected": "completed",
+      "actual": "completed",
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-step-free",
+      "requirements": [
+        "TP-02",
+        "TP-07"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 659.2,
+      "usage": null,
+      "trace_ids": [
+        "84399c3566c3"
+      ],
+      "metric": "feasible",
+      "expected": true,
+      "actual": true,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-step-free",
+      "requirements": [
+        "TP-02",
+        "TP-07"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 659.2,
+      "usage": null,
+      "trace_ids": [
+        "84399c3566c3"
+      ],
+      "metric": "cash_total.value",
+      "expected": 99500,
+      "actual": 99500,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-step-free",
+      "requirements": [
+        "TP-02",
+        "TP-07"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 659.2,
+      "usage": null,
+      "trace_ids": [
+        "84399c3566c3"
+      ],
+      "metric": "cash_total.balanced",
+      "expected": 102500,
+      "actual": 102500,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-step-free",
+      "requirements": [
+        "TP-02",
+        "TP-07"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 659.2,
+      "usage": null,
+      "trace_ids": [
+        "84399c3566c3"
+      ],
+      "metric": "cash_total.flexible_comfort",
+      "expected": 105500,
+      "actual": 105500,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-step-free",
+      "requirements": [
+        "TP-02",
+        "TP-07"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 659.2,
+      "usage": null,
+      "trace_ids": [
+        "84399c3566c3"
+      ],
+      "metric": "cash_total.interest_led",
+      "expected": 111500,
+      "actual": 111500,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-step-free",
+      "requirements": [
+        "TP-02",
+        "TP-07"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 659.2,
+      "usage": null,
+      "trace_ids": [
+        "84399c3566c3"
+      ],
+      "metric": "excluded.pl-museum-annex",
+      "expected": [
+        "value",
+        "balanced",
+        "flexible_comfort",
+        "interest_led"
+      ],
+      "actual": [
+        "value",
+        "balanced",
+        "flexible_comfort",
+        "interest_led"
+      ],
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-step-free",
+      "requirements": [
+        "TP-02",
+        "TP-07"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 659.2,
+      "usage": null,
+      "trace_ids": [
+        "84399c3566c3"
+      ],
+      "metric": "not_scheduled.pl-museum-annex",
+      "expected": [],
+      "actual": [],
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-step-free",
+      "requirements": [
+        "TP-02",
+        "TP-07"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 659.2,
+      "usage": null,
+      "trace_ids": [
+        "84399c3566c3"
+      ],
+      "metric": "comparable_cheapest",
+      "expected": 99500,
+      "actual": 99500,
+      "result": "pass",
+      "advisory": true
+    },
+    {
+      "case_id": "dev-family-weekend",
+      "requirements": [
+        "TP-03",
+        "TP-04",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 564.4,
+      "usage": null,
+      "trace_ids": [
+        "076ad98eafe8"
+      ],
+      "metric": "run_state",
+      "expected": "completed",
+      "actual": "completed",
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-weekend",
+      "requirements": [
+        "TP-03",
+        "TP-04",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 564.4,
+      "usage": null,
+      "trace_ids": [
+        "076ad98eafe8"
+      ],
+      "metric": "feasible",
+      "expected": true,
+      "actual": true,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-weekend",
+      "requirements": [
+        "TP-03",
+        "TP-04",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 564.4,
+      "usage": null,
+      "trace_ids": [
+        "076ad98eafe8"
+      ],
+      "metric": "cash_total.value",
+      "expected": 99500,
+      "actual": 99500,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-weekend",
+      "requirements": [
+        "TP-03",
+        "TP-04",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 564.4,
+      "usage": null,
+      "trace_ids": [
+        "076ad98eafe8"
+      ],
+      "metric": "cash_total.balanced",
+      "expected": 102500,
+      "actual": 102500,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-weekend",
+      "requirements": [
+        "TP-03",
+        "TP-04",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 564.4,
+      "usage": null,
+      "trace_ids": [
+        "076ad98eafe8"
+      ],
+      "metric": "cash_total.flexible_comfort",
+      "expected": 105500,
+      "actual": 105500,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-weekend",
+      "requirements": [
+        "TP-03",
+        "TP-04",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 564.4,
+      "usage": null,
+      "trace_ids": [
+        "076ad98eafe8"
+      ],
+      "metric": "cash_total.interest_led",
+      "expected": 111500,
+      "actual": 111500,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-weekend",
+      "requirements": [
+        "TP-03",
+        "TP-04",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 564.4,
+      "usage": null,
+      "trace_ids": [
+        "076ad98eafe8"
+      ],
+      "metric": "value_offer_ids",
+      "expected": [
+        "off-adm-museum",
+        "off-air-bos-jfk",
+        "off-hotel-std",
+        "off-meals-family",
+        "off-transfer-subway"
+      ],
+      "actual": [
+        "off-adm-museum",
+        "off-air-bos-jfk",
+        "off-hotel-std",
+        "off-meals-family",
+        "off-transfer-subway"
+      ],
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-weekend",
+      "requirements": [
+        "TP-03",
+        "TP-04",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 564.4,
+      "usage": null,
+      "trace_ids": [
+        "076ad98eafe8"
+      ],
+      "metric": "day_excerpt",
+      "expected": [
+        [
+          "09:30",
+          "10:30",
+          "visit",
+          "pl-museum-main",
+          60
+        ],
+        [
+          "10:30",
+          "10:45",
+          "buffer",
+          "*",
+          15
+        ],
+        [
+          "10:45",
+          "11:05",
+          "travel",
+          "rt-museum-lunch-subway",
+          20
+        ],
+        [
+          "11:05",
+          "11:50",
+          "meal",
+          "pl-lunch-veg",
+          45
+        ],
+        [
+          "11:50",
+          "12:20",
+          "rest",
+          "pl-rest-plaza",
+          30
+        ]
+      ],
+      "actual": [
+        [
+          "09:30",
+          "10:30",
+          "visit",
+          "pl-museum-main",
+          60
+        ],
+        [
+          "10:30",
+          "10:45",
+          "buffer",
+          "*",
+          15
+        ],
+        [
+          "10:45",
+          "11:05",
+          "travel",
+          "rt-museum-lunch-subway",
+          20
+        ],
+        [
+          "11:05",
+          "11:50",
+          "meal",
+          "pl-lunch-veg",
+          45
+        ],
+        [
+          "11:50",
+          "12:20",
+          "rest",
+          "pl-rest-plaza",
+          30
+        ]
+      ],
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-family-weekend",
+      "requirements": [
+        "TP-03",
+        "TP-04",
+        "TP-05",
+        "TP-06"
+      ],
+      "mode": "fixture",
+      "case_mode": "plan",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 564.4,
+      "usage": null,
+      "trace_ids": [
+        "076ad98eafe8"
+      ],
+      "metric": "comparable_cheapest",
+      "expected": 99500,
+      "actual": 99500,
+      "result": "pass",
+      "advisory": true
+    },
+    {
+      "case_id": "dev-horizon-reject",
+      "requirements": [
+        "TP-01"
+      ],
+      "mode": "fixture",
+      "case_mode": "reject",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 0.9,
+      "usage": null,
+      "trace_ids": [],
+      "metric": "http_status",
+      "expected": 422,
+      "actual": 422,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-horizon-reject",
+      "requirements": [
+        "TP-01"
+      ],
+      "mode": "fixture",
+      "case_mode": "reject",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 0.9,
+      "usage": null,
+      "trace_ids": [],
+      "metric": "error_code",
+      "expected": "outside_horizon",
+      "actual": "outside_horizon",
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-horizon-reject",
+      "requirements": [
+        "TP-01"
+      ],
+      "mode": "fixture",
+      "case_mode": "reject",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 0.9,
+      "usage": null,
+      "trace_ids": [],
+      "metric": "error_field",
+      "expected": "dates.end",
+      "actual": [
+        "dates.end"
+      ],
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-idempotency",
+      "requirements": [
+        "TP-13"
+      ],
+      "mode": "fixture",
+      "case_mode": "idempotency",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 550.3,
+      "usage": null,
+      "trace_ids": [
+        "7d76d0e50080"
+      ],
+      "metric": "second_status",
+      "expected": 202,
+      "actual": 202,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-idempotency",
+      "requirements": [
+        "TP-13"
+      ],
+      "mode": "fixture",
+      "case_mode": "idempotency",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 550.3,
+      "usage": null,
+      "trace_ids": [
+        "7d76d0e50080"
+      ],
+      "metric": "same_run_id",
+      "expected": true,
+      "actual": true,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-idempotency",
+      "requirements": [
+        "TP-13"
+      ],
+      "mode": "fixture",
+      "case_mode": "idempotency",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 550.3,
+      "usage": null,
+      "trace_ids": [
+        "7d76d0e50080"
+      ],
+      "metric": "changed_body_conflict",
+      "expected": [
+        409,
+        "idempotency_conflict"
+      ],
+      "actual": [
+        409,
+        "idempotency_conflict"
+      ],
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-idempotency",
+      "requirements": [
+        "TP-13"
+      ],
+      "mode": "fixture",
+      "case_mode": "idempotency",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 550.3,
+      "usage": null,
+      "trace_ids": [
+        "7d76d0e50080"
+      ],
+      "metric": "one_run_queued",
+      "expected": 1,
+      "actual": 1,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-idempotency",
+      "requirements": [
+        "TP-13"
+      ],
+      "mode": "fixture",
+      "case_mode": "idempotency",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 550.3,
+      "usage": null,
+      "trace_ids": [
+        "7d76d0e50080"
+      ],
+      "metric": "run_state",
+      "expected": "completed",
+      "actual": "completed",
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-select-reload",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "select_reload",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 565.5,
+      "usage": null,
+      "trace_ids": [
+        "a0c78e193ff9"
+      ],
+      "metric": "run_state",
+      "expected": "completed",
+      "actual": "completed",
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-select-reload",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "select_reload",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 565.5,
+      "usage": null,
+      "trace_ids": [
+        "a0c78e193ff9"
+      ],
+      "metric": "feasible",
+      "expected": true,
+      "actual": true,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-select-reload",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "select_reload",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 565.5,
+      "usage": null,
+      "trace_ids": [
+        "a0c78e193ff9"
+      ],
+      "metric": "cash_total.value",
+      "expected": 99500,
+      "actual": 99500,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-select-reload",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "select_reload",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 565.5,
+      "usage": null,
+      "trace_ids": [
+        "a0c78e193ff9"
+      ],
+      "metric": "comparable_cheapest",
+      "expected": 99500,
+      "actual": 99500,
+      "result": "pass",
+      "advisory": true
+    },
+    {
+      "case_id": "dev-select-reload",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "select_reload",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 565.5,
+      "usage": null,
+      "trace_ids": [
+        "a0c78e193ff9"
+      ],
+      "metric": "put_selection",
+      "expected": 200,
+      "actual": 200,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-select-reload",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "select_reload",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 565.5,
+      "usage": null,
+      "trace_ids": [
+        "a0c78e193ff9"
+      ],
+      "metric": "reload_status",
+      "expected": 200,
+      "actual": 200,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-select-reload",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "select_reload",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 565.5,
+      "usage": null,
+      "trace_ids": [
+        "a0c78e193ff9"
+      ],
+      "metric": "selection_persists",
+      "expected": [
+        "748d01f3-dee2-4c8b-8b1f-1e37d618c3b1",
+        "0db8face-35cf-8a44-8743-fbd647f1bfab",
+        1
+      ],
+      "actual": [
+        "748d01f3-dee2-4c8b-8b1f-1e37d618c3b1",
+        "0db8face-35cf-8a44-8743-fbd647f1bfab",
+        1
+      ],
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-select-reload",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "select_reload",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 565.5,
+      "usage": null,
+      "trace_ids": [
+        "a0c78e193ff9"
+      ],
+      "metric": "snapshot_cash_total",
+      "expected": 99500,
+      "actual": 99500,
+      "result": "pass",
+      "advisory": false
+    },
+    {
+      "case_id": "dev-select-reload",
+      "requirements": [
+        "TP-05"
+      ],
+      "mode": "fixture",
+      "case_mode": "select_reload",
+      "release": "nyc-local@1",
+      "release_digest": "0ec2c796c567008c14e8fce9c50bc7f9ff6759fa105b92428096797c5a438658",
+      "fixtures_digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+      "code_revision": "c48a986c9f4a-dirty",
+      "clock": "2026-12-13T15:00:00-05:00",
+      "latency_ms": 565.5,
+      "usage": null,
+      "trace_ids": [
+        "a0c78e193ff9"
+      ],
+      "metric": "stale_selection_rejected",
+      "expected": [
+        409,
+        "stale_revision"
+      ],
+      "actual": [
+        409,
+        "stale_revision"
+      ],
+      "result": "pass",
+      "advisory": false
+    }
+  ],
+  "exit_code": 0
+}

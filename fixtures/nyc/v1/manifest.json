@@ -1,0 +1,24 @@
+{
+  "id": "nyc-offers/v1",
+  "clock": "2026-12-13T15:00:00-05:00",
+  "timezone": "America/New_York",
+  "currency": "USD",
+  "files": {
+    "clauses.json": "f593a639db95bf5409b2a6e135931114ef08696a080bc7d6da74039901b31321",
+    "contacts.json": "5e8982fad5cdd70da8b018e86038411cdaffd1b33fa2eeef74a087ae6e9fbb1d",
+    "forecast.json": "2873f7d67a638173409c03fd0319f9c05d192968593e68d94ee8e78568ad3b00",
+    "notices.json": "6c339d3fb7bb344bf234de7eb6035d79ee18aee2242bc3ee7bd098e21f70f59b",
+    "offers.json": "41b05d414cf15923c8308c930d1d3fe36affdb1c859abca4a2ddf6dce3304007",
+    "photos/pl-museum-main.svg": "4d6890633fac12c0daae2ba8ae1e543996ea26da6acb183598728e9f2914ca9d",
+    "places.json": "d18f8972b4fe7f031e946584a0dd03637d4236a029d99f3155efac238052665e",
+    "revisions/off-hotel-flex-v2.json": "6c7dcca5c0a7e1a9b499b44ea3d0dce3a8cfcaeed5e6de235b531cba8575e211",
+    "routes.json": "16e672baf0fac5a446b49527025f58d69123037841fdac7cf277a372e738e290",
+    "scenarios/bronx.json": "82ff4195b08421b7cdef90663fa724b506a004c5b3ff9c41bf44b084c2e7665f",
+    "scenarios/brooklyn.json": "b6b6a915592aab4fbd6926a25af79c73e90cc581f03331cea3b7ad8e1d0a91fa",
+    "scenarios/manhattan.json": "264844d6b89263fa9ba861952f6fe8765f2a14a12473d340744f63bfed2f61e3",
+    "scenarios/queens.json": "26ff3e1f0550945576f3911d6d7868850cd8125639d6c0c40b376e6043a0f699",
+    "scenarios/staten-island.json": "e8d25a6b6b7b0c89d0441e725153e0eacb212bee64647d8b6ad4eb055a0e8e88",
+    "sources.json": "a09c01cfc7122fc9a48b54992a05b6f20bc69ce2fc29a597bcf560246e065c26"
+  },
+  "digest": "5b8eb849e8e4aa839e5e898d03b0a1b1649116b77d63cc89409fccc588f26a13"
+}

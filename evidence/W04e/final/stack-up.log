@@ -1,0 +1,396 @@
+docker compose -p tp-w04main up -d --build --wait && docker compose -p tp-w04main ps
+ Image travel-planner:tp-w04main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 649B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.75kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#3 DONE 0.5s
+
+#4 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/rust:1-bookworm
+#5 DONE 0.1s
+
+#6 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#6 DONE 0.2s
+
+#7 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#7 DONE 0.1s
+
+#8 [internal] load .dockerignore
+#8 transferring context: 292B done
+#8 DONE 0.0s
+
+#9 [rust-build 1/7] FROM docker.io/library/rust:1-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85
+#9 DONE 0.0s
+
+#10 [runtime 1/8] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#10 DONE 0.0s
+
+#11 [web-build 1/7] FROM docker.io/library/node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+#11 DONE 0.0s
+
+#12 [internal] load build context
+#12 transferring context: 134.27kB 0.0s done
+#12 DONE 0.0s
+
+#13 [rust-build 2/7] WORKDIR /src
+#13 CACHED
+
+#14 [rust-build 3/7] COPY Cargo.toml Cargo.lock ./
+#14 CACHED
+
+#15 [rust-build 4/7] COPY crates ./crates
+#15 DONE 0.0s
+
+#16 [rust-build 5/7] COPY migrations ./migrations
+#16 DONE 0.0s
+
+#17 [rust-build 6/7] COPY contracts/schemas ./contracts/schemas
+#17 DONE 0.0s
+
+#18 [rust-build 7/7] RUN --mount=type=cache,id=tp-cargo-registry,target=/usr/local/cargo/registry     --mount=type=cache,id=tp-cargo-git,target=/usr/local/cargo/git     --mount=type=cache,id=tp-target,target=/src/target     find crates migrations contracts -type f -exec touch {} +  && cargo build --release --locked --bin tp-api --bin tp-worker --bin tp-admin  && mkdir -p /out  && cp target/release/tp-api target/release/tp-worker target/release/tp-admin /out/
+#18 0.194     Updating crates.io index
+#18 1.104  Downloading crates ...
+#18 1.346   Downloaded bit-vec v0.8.0
+#18 1.360   Downloaded want v0.3.2
+#18 1.361   Downloaded ahash v0.8.17
+#18 1.362   Downloaded crc v3.4.0
+#18 1.363   Downloaded cfg-if v1.0.5
+#18 1.364   Downloaded atomic-waker v1.1.2
+#18 1.366   Downloaded utf8_iter v1.1.0
+#18 1.369   Downloaded uuid-simd v0.8.0
+#18 1.369   Downloaded atoi v2.0.0
+#18 1.370   Downloaded cpufeatures v0.2.17
+#18 1.377   Downloaded version_check v0.9.5
+#18 1.378   Downloaded async-trait v0.1.92
+#18 1.379   Downloaded block-buffer v0.10.4
+#18 1.380   Downloaded borrow-or-share v0.2.4
+#18 1.380   Downloaded bit-set v0.8.0
+#18 1.383   Downloaded futures-core v0.3.34
+#18 1.394   Downloaded zerofrom-derive v0.1.8
+#18 1.395   Downloaded zerovec-derive v0.11.7
+#18 1.396   Downloaded autocfg v1.5.1
+#18 1.397   Downloaded crypto-common v0.1.7
+#18 1.398   Downloaded heck v0.5.0
+#18 1.398   Downloaded hex v0.4.3
+#18 1.399   Downloaded yoke-derive v0.8.4
+#18 1.400   Downloaded equivalent v1.0.3
+#18 1.400   Downloaded async-stream-impl v0.3.6
+#18 1.400   Downloaded generic-array v0.14.7
+#18 1.401   Downloaded form_urlencoded v1.2.3
+#18 1.402   Downloaded futures-io v0.3.34
+#18 1.402   Downloaded http-range-header v0.4.2
+#18 1.405   Downloaded async-stream v0.3.6
+#18 1.406   Downloaded errno v0.3.15
+#18 1.407   Downloaded futures-macro v0.3.34
+#18 1.408   Downloaded futures-sink v0.3.34
+#18 1.408   Downloaded futures-task v0.3.34
+#18 1.409   Downloaded home v0.5.12
+#18 1.409   Downloaded http-body v1.1.0
+#18 1.410   Downloaded zerofrom v0.1.8
+#18 1.415   Downloaded utf_types v1.0.0
+#18 1.416   Downloaded base64ct v1.8.3
+#18 1.417   Downloaded bytecount v0.6.9
+#18 1.418   Downloaded byteorder v1.5.1
+#18 1.419   Downloaded vsimd v0.8.0
+#18 1.420   Downloaded webpki-roots v0.26.11
+#18 1.421   Downloaded ref-cast v1.0.27
+#18 1.422   Downloaded sha1 v0.10.7
+#18 1.423   Downloaded crc-catalog v2.5.0
+#18 1.424   Downloaded whoami v1.6.1
+#18 1.425   Downloaded writeable v0.6.4
+#18 1.426   Downloaded zeroize v1.9.2
+#18 1.427   Downloaded crossbeam-queue v0.3.14
+#18 1.427   Downloaded data-encoding v2.11.1
+#18 1.428   Downloaded displaydoc v0.2.7
+#18 1.429   Downloaded dotenvy v0.15.7
+#18 1.431   Downloaded hashlink v0.10.0
+#18 1.432   Downloaded untrusted v0.9.0
+#18 1.433   Downloaded foldhash v0.2.0
+#18 1.433   Downloaded zmij v1.0.23
+#18 1.434   Downloaded fastrand v2.5.0
+#18 1.435   Downloaded axum-core v0.5.6
+#18 1.436   Downloaded http-body-util v0.1.5
+#18 1.437   Downloaded yoke v0.8.4
+#18 1.438   Downloaded signal-hook-registry v1.4.9
+#18 1.439   Downloaded const-oid v0.9.6
+#18 1.440   Downloaded either v1.19.0
+#18 1.441   Downloaded find-msvc-tools v0.1.18
+#18 1.442   Downloaded crossbeam-utils v0.8.23
+#18 1.444   Downloaded email_address v0.2.10
+#18 1.445   Downloaded futures-channel v0.3.34
+#18 1.446   Downloaded futures-executor v0.3.34
+#18 1.447   Downloaded getrandom v0.2.17
+#18 1.448   Downloaded digest v0.10.7
+#18 1.449   Downloaded event-listener v5.4.2
+#18 1.450   Downloaded hmac v0.12.1
+#18 1.451   Downloaded ref-cast-impl v1.0.27
+#18 1.452   Downloaded bitflags v2.13.2
+#18 1.454   Downloaded httparse v1.10.1
+#18 1.455   Downloaded base64 v0.22.1
+#18 1.457   Downloaded smallvec v1.16.6
+#18 1.458   Downloaded spin v0.9.9
+#18 1.459   Downloaded anyhow v1.0.105
+#18 1.461   Downloaded fluent-uri v0.4.1
+#18 1.463   Downloaded foldhash v0.1.5
+#18 1.464   Downloaded getrandom v0.4.4
+#18 1.466   Downloaded uuid v1.29.3
+#18 1.468   Downloaded base64 v0.23.1
+#18 1.470   Downloaded sqlx-macros v0.8.6
+#18 1.470   Downloaded ryu v1.0.23
+#18 1.472   Downloaded serde_derive v1.0.230
+#18 1.474   Downloaded slab v0.4.12
+#18 1.474   Downloaded url v2.5.9
+#18 1.476   Downloaded jsonschema-regex v0.66.0
+#18 1.477   Downloaded ppv-lite86 v0.2.21
+#18 1.478   Downloaded iana-time-zone v0.1.65
+#18 1.479   Downloaded tempfile v3.27.0
+#18 1.481   Downloaded sharded-slab v0.1.7
+#18 1.482   Downloaded shlex v2.0.1
+#18 1.483   Downloaded sqlx-macros-core v0.8.6
+#18 1.485   Downloaded stable_deref_trait v1.2.1
+#18 1.485   Downloaded zerotrie v0.2.5
+#18 1.487   Downloaded allocator-api2 v0.2.22
+#18 1.489   Downloaded flume v0.11.1
+#18 1.491   Downloaded bytes v1.12.2
+#18 1.493   Downloaded der v0.7.10
+#18 1.496   Downloaded futures-intrusive v0.5.0
+#18 1.498   Downloaded referencing v0.66.0
+#18 1.501   Downloaded serde_urlencoded v0.7.1
+#18 1.501   Downloaded socket2 v0.6.7
+#18 1.503   Downloaded rustls-pki-types v1.16.0
+#18 1.504   Downloaded scopeguard v1.2.0
+#18 1.505   Downloaded sqlx-mysql v0.8.6
+#18 1.507   Downloaded http v1.6.0
+#18 1.510   Downloaded signature v2.2.0
+#18 1.510   Downloaded serde_path_to_error v0.1.20
+#18 1.511   Downloaded sha2 v0.10.9
+#18 1.513   Downloaded itoa v1.0.19
+#18 1.513   Downloaded siphasher v1.0.5
+#18 1.514   Downloaded sqlx-sqlite v0.8.6
+#18 1.516   Downloaded zerovec v0.11.9
+#18 1.520   Downloaded hashbrown v0.15.5
+#18 1.523   Downloaded spki v0.7.3
+#18 1.524   Downloaded rsa v0.9.10
+#18 1.526   Downloaded serde_core v1.0.230
+#18 1.528   Downloaded sync_wrapper v1.0.3
+#18 1.528   Downloaded parking v2.2.1
+#18 1.529   Downloaded strum v0.28.0
+#18 1.529   Downloaded percent-encoding v2.3.2
+#18 1.530   Downloaded lazy_static v1.5.1
+#18 1.530   Downloaded phf_shared v0.12.1
+#18 1.531   Downloaded axum v0.8.9
+#18 1.536   Downloaded futures-util v0.3.34
+#18 1.542   Downloaded hashbrown v0.17.2
+#18 1.545   Downloaded hkdf v0.12.4
+#18 1.546   Downloaded cc v1.14.0
+#18 1.549   Downloaded serde v1.0.230
+#18 1.551   Downloaded aho-corasick v1.1.5
+#18 1.554   Downloaded webpki-roots v1.0.12
+#18 1.556   Downloaded tokio-macros v2.7.2
+#18 1.557   Downloaded strum_macros v0.28.0
+#18 1.558   Downloaded lock_api v0.4.14
+#18 1.559   Downloaded tinystr v0.8.5
+#18 1.560   Downloaded outref v0.5.2
+#18 1.560   Downloaded rand_chacha v0.3.1
+#18 1.561   Downloaded matchers v0.2.0
+#18 1.561   Downloaded try-lock v0.2.5
+#18 1.562   Downloaded mime_guess v2.0.5
+#18 1.563   Downloaded tower-service v0.3.3
+#18 1.563   Downloaded mime v0.3.18
+#18 1.564   Downloaded pem-rfc7468 v0.7.0
+#18 1.565   Downloaded pkg-config v0.3.34
+#18 1.565   Downloaded stringprep v0.1.5
+#18 1.566   Downloaded quote v1.0.47
+#18 1.568   Downloaded rand_core v0.6.4
+#18 1.568   Downloaded subtle v2.6.1
+#18 1.569   Downloaded synstructure v0.14.0
+#18 1.570   Downloaded jsonschema-graph v0.66.0
+#18 1.570   Downloaded phf v0.12.1
+#18 1.571   Downloaded tracing-log v0.2.0
+#18 1.572   Downloaded unicode-general-category v1.1.0
+#18 1.573   Downloaded sqlx-postgres v0.8.6
+#18 1.577   Downloaded rustls-webpki v0.103.17
+#18 1.580   Downloaded sqlx-core v0.8.6
+#18 1.585   Downloaded chrono v0.4.46
+#18 1.590   Downloaded regex v1.13.2
+#18 1.593   Downloaded vcpkg v0.2.15
+#18 1.614   Downloaded sqlx v0.8.6
+#18 1.621   Downloaded serde_json v1.0.157
+#18 1.625   Downloaded fancy-regex v0.21.0
+#18 1.630   Downloaded zerocopy v0.8.66
+#18 1.643   Downloaded regex-syntax v0.8.12
+#18 1.647   Downloaded unicase v2.10.0
+#18 1.648   Downloaded potential_utf v0.1.6
+#18 1.649   Downloaded nu-ansi-term v0.50.3
+#18 1.650   Downloaded parking_lot v0.12.5
+#18 1.651   Downloaded pin-project-lite v0.2.19
+#18 1.654   Downloaded unicode-properties v0.1.5
+#18 1.655   Downloaded ipnet v2.12.3
+#18 1.657   Downloaded pkcs1 v0.7.5
+#18 1.658   Downloaded thiserror v2.0.21
+#18 1.660   Downloaded unicode-ident v1.0.27
+#18 1.662   Downloaded tokio-util v0.7.20
+#18 1.666   Downloaded unicode-bidi v0.3.18
+#18 1.668   Downloaded rustls v0.23.49
+#18 1.675   Downloaded rustix v1.1.6
+#18 1.688   Downloaded regex-automata v0.4.19
+#18 1.698   Downloaded chrono-tz v0.10.4
+#18 1.710   Downloaded icu_provider v2.4.0
+#18 1.712   Downloaded log v0.4.35
+#18 1.714   Downloaded num-traits v0.2.19
+#18 1.715   Downloaded tracing-attributes v0.1.32
+#18 1.717   Downloaded micromap v0.3.0
+#18 1.719   Downloaded ring v0.17.14
+#18 1.745   Downloaded proc-macro2 v1.0.107
+#18 1.747   Downloaded tokio-stream v0.1.19
+#18 1.750   Downloaded tracing-core v0.1.37
+#18 1.751   Downloaded rand v0.8.8
+#18 1.753   Downloaded indexmap v2.15.0
+#18 1.755   Downloaded tower v0.5.3
+#18 1.760   Downloaded num-bigint v0.4.8
+#18 1.762   Downloaded typenum v1.20.1
+#18 1.765   Downloaded icu_collections v2.4.0
+#18 1.768   Downloaded icu_normalizer_data v2.4.0
+#18 1.770   Downloaded jsonschema-value v0.66.0
+#18 1.772   Downloaded memchr v2.8.4
+#18 1.775   Downloaded mio v1.2.6
+#18 1.778   Downloaded unicode-normalization v0.1.26
+#18 1.780   Downloaded num-bigint-dig v0.8.6
+#18 1.783   Downloaded idna v1.1.0
+#18 1.786   Downloaded tower-http v0.6.11
+#18 1.791   Downloaded libm v0.2.16
+#18 1.796   Downloaded hyper v1.13.1
+#18 1.799   Downloaded tracing-subscriber v0.3.23
+#18 1.804   Downloaded syn v3.0.10
+#18 1.811   Downloaded syn v2.0.119
+#18 1.818   Downloaded tracing v0.1.44
+#18 1.830   Downloaded icu_normalizer v2.4.0
+#18 1.837   Downloaded tokio v1.54.2
+#18 1.862   Downloaded jsonschema v0.66.0
+#18 1.879   Downloaded linux-raw-sys v0.12.1
+#18 1.924   Downloaded num-integer v0.1.47
+#18 1.925   Downloaded litemap v0.8.3
+#18 1.927   Downloaded thread_local v1.1.10
+#18 1.927   Downloaded matchit v0.8.4
+#18 1.928   Downloaded tracing-serde v0.2.0
+#18 1.929   Downloaded httpdate v1.0.3
+#18 1.929   Downloaded icu_properties v2.4.0
+#18 1.932   Downloaded parking_lot_core v0.9.12
+#18 1.933   Downloaded hyper-util v0.1.22
+#18 1.937   Downloaded libc v0.2.191
+#18 1.960   Downloaded tinyvec v1.13.3
+#18 1.962   Downloaded icu_locale_core v2.4.0
+#18 1.965   Downloaded idna_adapter v1.2.2
+#18 1.966   Downloaded rand_core v0.10.1
+#18 1.966   Downloaded tower-layer v0.3.3
+#18 1.967   Downloaded pkcs8 v0.10.2
+#18 1.968   Downloaded num-iter v0.1.46
+#18 1.968   Downloaded thiserror-impl v2.0.21
+#18 1.969   Downloaded once_cell v1.21.4
+#18 1.970   Downloaded md-5 v0.10.6
+#18 1.971   Downloaded icu_properties_data v2.4.0
+#18 1.977   Downloaded libsqlite3-sys v0.30.1
+#18 2.066    Compiling tp-store v0.1.0 (/src/crates/store)
+#18 2.069    Compiling tp-adapters v0.1.0 (/src/crates/adapters)
+#18 2.070    Compiling tp-domain v0.1.0 (/src/crates/domain)
+#18 3.908    Compiling tp-worker v0.1.0 (/src/crates/worker)
+#18 3.908    Compiling tp-api v0.1.0 (/src/crates/api)
+#18 15.18     Finished `release` profile [optimized] target(s) in 15.00s
+#18 DONE 18.9s
+
+#19 [runtime 2/8] RUN apt-get update  && apt-get install -y --no-install-recommends ca-certificates curl tini  && rm -rf /var/lib/apt/lists/*  && groupadd --system --gid 10001 tp  && useradd --system --uid 10001 --gid tp --home-dir /app --shell /usr/sbin/nologin tp
+#19 CACHED
+
+#20 [runtime 3/8] WORKDIR /app
+#20 CACHED
+
+#21 [web-build 3/7] COPY apps/web/package.json apps/web/package-lock.json ./
+#21 CACHED
+
+#22 [web-build 5/7] COPY contracts/examples /src/contracts/examples
+#22 CACHED
+
+#23 [web-build 4/7] RUN --mount=type=cache,id=tp-npm,target=/root/.npm npm ci --no-audit --no-fund
+#23 CACHED
+
+#24 [web-build 6/7] COPY apps/web ./
+#24 CACHED
+
+#25 [web-build 2/7] WORKDIR /src/apps/web
+#25 CACHED
+
+#26 [runtime 4/8] COPY --from=rust-build /out/ /usr/local/bin/
+#26 ...
+
+#27 [web-build 7/7] RUN npm run build
+#27 CACHED
+
+#26 [runtime 4/8] COPY --from=rust-build /out/ /usr/local/bin/
+#26 DONE 0.3s
+
+#28 [runtime 5/8] COPY --from=web-build /src/apps/web/dist ./apps/web/dist
+#28 DONE 0.0s
+
+#29 [runtime 6/8] COPY fixtures ./fixtures
+#29 DONE 0.0s
+
+#30 [runtime 7/8] COPY registry ./registry
+#30 DONE 0.0s
+
+#31 [runtime 8/8] COPY migrations ./migrations
+#31 DONE 0.0s
+
+#32 exporting to image
+#32 exporting layers 0.1s done
+#32 writing image sha256:3b7c77650f21a1bfb2e6682c13b8055759cc1e252f724d6013096a95a405032e
+#32 writing image sha256:3b7c77650f21a1bfb2e6682c13b8055759cc1e252f724d6013096a95a405032e done
+#32 naming to docker.io/library/travel-planner:tp-w04main done
+#32 DONE 0.1s
+
+#33 resolving provenance for metadata file
+#33 DONE 0.0s
+ Image travel-planner:tp-w04main Built 
+ Network tp-w04main_default Creating 
+ Volume tp-w04main_tp-db Creating 
+ Volume tp-w04main_tp-db Created 
+ Network tp-w04main_default Created 
+ Container tp-w04main-db-1 Creating 
+ Container tp-w04main-db-1 Created 
+ Container tp-w04main-migrate-1 Creating 
+ Container tp-w04main-migrate-1 Created 
+ Container tp-w04main-worker-1 Creating 
+ Container tp-w04main-api-1 Creating 
+ Container tp-w04main-api-1 Created 
+ Container tp-w04main-worker-1 Created 
+ Container tp-w04main-db-1 Starting 
+ Container tp-w04main-db-1 Started 
+ Container tp-w04main-db-1 Waiting 
+ Container tp-w04main-db-1 Healthy 
+ Container tp-w04main-migrate-1 Starting 
+ Container tp-w04main-migrate-1 Started 
+ Container tp-w04main-migrate-1 Waiting 
+ Container tp-w04main-migrate-1 Exited 
+ Container tp-w04main-worker-1 Starting 
+ Container tp-w04main-api-1 Starting 
+ Container tp-w04main-worker-1 Started 
+ Container tp-w04main-api-1 Started 
+ Container tp-w04main-migrate-1 Waiting 
+ Container tp-w04main-api-1 Waiting 
+ Container tp-w04main-worker-1 Waiting 
+ Container tp-w04main-db-1 Waiting 
+ Container tp-w04main-migrate-1 Exited 
+ Container tp-w04main-worker-1 Healthy 
+ Container tp-w04main-db-1 Healthy 
+ Container tp-w04main-api-1 Healthy 
+NAME                  IMAGE                       COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+tp-w04main-api-1      travel-planner:tp-w04main   "/usr/bin/tini -- tp…"   api       5 seconds ago   Up 2 seconds (healthy)   127.0.0.1:8110->8080/tcp
+tp-w04main-db-1       postgres:17-alpine          "docker-entrypoint.s…"   db        5 seconds ago   Up 5 seconds (healthy)   127.0.0.1:55470->5432/tcp
+tp-w04main-worker-1   travel-planner:tp-w04main   "/usr/bin/tini -- tp…"   worker    5 seconds ago   Up 2 seconds             8080/tcp

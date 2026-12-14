@@ -1,0 +1,195 @@
+# manual run: fresh compose DB (project tp-w02c, port 55421), MODEL_PROVIDER=fixture, 2026-12-13T21:46:34Z
+$ docker compose -p tp-w02c down -v && TP_DB_PORT=55421 docker compose -p tp-w02c up -d --wait db
+ Network tp-w02c_default Removed 
+ Container tp-w02c-db-1 Healthy 
+$ cargo run -q -p tp-store --bin tp-admin -- seed fixtures/nyc/v1
+{
+  "manifest_id": "nyc-offers/v1",
+  "digest": "ad29b0ab0ca7d661b2a767c29e4bd196c6db2501f96b26aaf302dddb769d9215",
+  "records": {
+    "clauses.json": 3,
+    "offers.json": 36,
+    "places.json": 25,
+    "routes.json": 43,
+    "sources.json": 16
+  },
+  "counts": {
+    "clause": 3,
+    "offer": 36,
+    "place": 25,
+    "registry_release": 1,
+    "route_leg": 43,
+    "source_version": 16
+  }
+}
+
+########## worked brief, budget.minor=120000
+$ tp-worker enqueue brief(cap=120000)
+{"run_id":"78ed3b7c-a2b5-48e6-bceb-a65153189dfb","trip_id":"577df2b2-f65e-4230-8e65-27bc6a24cfe8"}
+$ MODEL_PROVIDER=fixture TP_WORKER_ID=w-manual TP_STAGE_DELAY_MS=100 tp-worker --once
+2026-12-13T21:46:41.980646Z  INFO tp_adapters::replay: model replay loaded dir=fixtures/model-replay/nyc-v1 entries=3
+2026-12-13T21:46:42.038770Z  INFO tp_store::jobs: lease acquired run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb attempt=1 worker_id="w-manual"
+2026-12-13T21:46:42.047200Z  INFO run{run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb attempt=1 worker=w-manual}: tp_worker::pipeline: stage started run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb stage="brief"
+2026-12-13T21:46:42.165423Z  INFO run{run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb attempt=1 worker=w-manual}: tp_worker::pipeline: stage started run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb stage="research"
+2026-12-13T21:46:42.300709Z  INFO run{run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb attempt=1 worker=w-manual}: tp_worker::pipeline: stage started run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb stage="eligibility"
+2026-12-13T21:46:42.416240Z  INFO run{run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb attempt=1 worker=w-manual}: tp_worker::pipeline: stage started run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb stage="scheduling"
+2026-12-13T21:46:42.531654Z  INFO run{run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb attempt=1 worker=w-manual}: tp_worker::pipeline: stage started run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb stage="model_proposal"
+2026-12-13T21:46:42.634935Z  INFO run{run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb attempt=1 worker=w-manual}: tp_worker::pipeline: model proposal accepted run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb profile="fixture" model_id=Some("gpt-6-sol") elapsed_ms=0
+2026-12-13T21:46:42.646807Z  INFO run{run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb attempt=1 worker=w-manual}: tp_worker::pipeline: stage started run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb stage="validation"
+2026-12-13T21:46:42.762454Z  INFO run{run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb attempt=1 worker=w-manual}: tp_worker::pipeline: stage started run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb stage="publication"
+2026-12-13T21:46:42.890619Z  INFO run{run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb attempt=1 worker=w-manual}: tp_store::jobs: run completed run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb variants=4
+2026-12-13T21:46:42.890653Z  INFO run{run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb attempt=1 worker=w-manual}: tp_worker::pipeline: published run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb variants=4 model_outcome=ok
+2026-12-13T21:46:42.890926Z  INFO run{run_id=78ed3b7c-a2b5-48e6-bceb-a65153189dfb attempt=1 worker=w-manual}: tp_worker::runner: attempt finished end=Completed { variants: 4 }
+2026-12-13T21:46:42.890953Z  INFO tp_worker: single iteration done it=Ran { run_id: 78ed3b7c-a2b5-48e6-bceb-a65153189dfb, attempt: 1, end: Completed { variants: 4 } }
+$ psql: events, run, variants, evidence for run 78ed3b7c-a2b5-48e6-bceb-a65153189dfb
+ seq |      kind      |     stage      | attempt |  outcome  | reason_code | duration_ms |         parent_span         |                                    counts                                    
+-----+----------------+----------------+---------+-----------+-------------+-------------+-----------------------------+------------------------------------------------------------------------------
+   1 | run_queued     |                |       0 |           |             |             |                             | 
+   2 | stage_started  | brief          |       1 |           |             |             |                             | 
+   3 | stage_finished | brief          |       1 | passed    |             |           0 |                             | {"constraints": 4}
+   4 | stage_started  | research       |       1 |           |             |             |                             | 
+   5 | tool_finished  | research       |       1 | passed    |             |           2 | research-a1/offers.search   | {"accepted": 9, "excluded": 0, "candidates": 9}
+   6 | tool_finished  | research       |       1 | passed    |             |          13 | research-a1/places.lookup   | {"records": 25}
+   7 | tool_finished  | research       |       1 | passed    |             |          17 | research-a1/routes.lookup   | {"records": 43}
+   8 | tool_finished  | research       |       1 | passed    |             |          22 | research-a1/policies.lookup | {"records": 3}
+   9 | stage_finished | research       |       1 | passed    |             |          25 |                             | {"accepted": 9, "excluded": 0, "candidates": 9}
+  10 | stage_started  | eligibility    |       1 |           |             |             |                             | 
+  11 | stage_finished | eligibility    |       1 | passed    |             |           0 |                             | {"accepted": 33, "excluded": 1, "candidates": 34, "exclusions": 1}
+  12 | stage_started  | scheduling     |       1 |           |             |             |                             | 
+  13 | stage_finished | scheduling     |       1 | passed    |             |           0 |                             | {"accepted": 8, "excluded": 0, "candidates": 8, "feasible_candidates": 8}
+  14 | stage_started  | model_proposal |       1 |           |             |             |                             | 
+  15 | stage_finished | model_proposal |       1 | passed    |             |           2 |                             | {"candidates": 8}
+  16 | stage_started  | validation     |       1 |           |             |             |                             | 
+  17 | stage_finished | validation     |       1 | passed    |             |           0 |                             | {"missing_labels": 0, "feasible_variants": 4, "holds_excluded_minor": 10000}
+  18 | stage_started  | publication    |       1 |           |             |             |                             | 
+  19 | stage_finished | publication    |       1 | passed    |             |           0 |                             | {"variants": 4, "missing_labels": 0}
+  20 | run_completed  |                |       1 | completed |             |             |                             | {"variants": 4, "missing_labels": 0}
+(20 rows)
+
+   state   | attempt | lease_token | lease_owner | finished 
+-----------+---------+-------------+-------------+----------
+ completed |       1 |             |             | t
+(1 row)
+
+             result              
+---------------------------------
+ {                              +
+     "model": {                 +
+         "outcome": "ok",       +
+         "profile": "fixture",  +
+         "model_id": "gpt-6-sol"+
+     },                         +
+     "warnings": [              +
+     ],                         +
+     "missing_labels": [        +
+     ]                          +
+ }
+(1 row)
+
+ rank |      label       | cash_total_minor | holds_total_minor | fallback | cost_lines 
+------+------------------+------------------+-------------------+----------+------------
+    1 | value            |            99500 |                 0 | false    |          5
+    2 | balanced         |           102500 |                 0 | false    |          5
+    3 | flexible_comfort |           105500 |             10000 | false    |          6
+    4 | interest_led     |           111500 |                 0 | false    |          5
+(4 rows)
+
+  evidence_kind   | count 
+------------------+-------
+ clause           |     1
+ offer            |     9
+ place            |     3
+ registry_release |     1
+(4 rows)
+
+
+########## worked brief, budget.minor=100000
+$ tp-worker enqueue brief(cap=100000)
+{"run_id":"8fd32f16-12a2-4a75-8616-f3155328e471","trip_id":"4563fee2-7e5e-4663-8b13-3f4fe0e687be"}
+$ MODEL_PROVIDER=fixture TP_WORKER_ID=w-manual TP_STAGE_DELAY_MS=100 tp-worker --once
+2026-12-13T21:46:44.520246Z  INFO tp_adapters::replay: model replay loaded dir=fixtures/model-replay/nyc-v1 entries=3
+2026-12-13T21:46:44.577938Z  INFO tp_store::jobs: lease acquired run_id=8fd32f16-12a2-4a75-8616-f3155328e471 attempt=1 worker_id="w-manual"
+2026-12-13T21:46:44.585682Z  INFO run{run_id=8fd32f16-12a2-4a75-8616-f3155328e471 attempt=1 worker=w-manual}: tp_worker::pipeline: stage started run_id=8fd32f16-12a2-4a75-8616-f3155328e471 stage="brief"
+2026-12-13T21:46:44.701769Z  INFO run{run_id=8fd32f16-12a2-4a75-8616-f3155328e471 attempt=1 worker=w-manual}: tp_worker::pipeline: stage started run_id=8fd32f16-12a2-4a75-8616-f3155328e471 stage="research"
+2026-12-13T21:46:44.832110Z  INFO run{run_id=8fd32f16-12a2-4a75-8616-f3155328e471 attempt=1 worker=w-manual}: tp_worker::pipeline: stage started run_id=8fd32f16-12a2-4a75-8616-f3155328e471 stage="eligibility"
+2026-12-13T21:46:44.944997Z  INFO run{run_id=8fd32f16-12a2-4a75-8616-f3155328e471 attempt=1 worker=w-manual}: tp_worker::pipeline: stage started run_id=8fd32f16-12a2-4a75-8616-f3155328e471 stage="scheduling"
+2026-12-13T21:46:45.053961Z  INFO run{run_id=8fd32f16-12a2-4a75-8616-f3155328e471 attempt=1 worker=w-manual}: tp_worker::pipeline: stage started run_id=8fd32f16-12a2-4a75-8616-f3155328e471 stage="model_proposal"
+2026-12-13T21:46:45.156246Z  WARN run{run_id=8fd32f16-12a2-4a75-8616-f3155328e471 attempt=1 worker=w-manual}: tp_worker::pipeline: model proposal unavailable; deterministic fallback run_id=8fd32f16-12a2-4a75-8616-f3155328e471 profile="fixture" error=model unavailable: no replay outcome="unavailable"
+2026-12-13T21:46:45.169434Z  INFO run{run_id=8fd32f16-12a2-4a75-8616-f3155328e471 attempt=1 worker=w-manual}: tp_worker::pipeline: stage started run_id=8fd32f16-12a2-4a75-8616-f3155328e471 stage="validation"
+2026-12-13T21:46:45.283138Z  INFO run{run_id=8fd32f16-12a2-4a75-8616-f3155328e471 attempt=1 worker=w-manual}: tp_worker::pipeline: stage started run_id=8fd32f16-12a2-4a75-8616-f3155328e471 stage="publication"
+2026-12-13T21:46:45.410781Z  INFO run{run_id=8fd32f16-12a2-4a75-8616-f3155328e471 attempt=1 worker=w-manual}: tp_store::jobs: run completed run_id=8fd32f16-12a2-4a75-8616-f3155328e471 variants=1
+2026-12-13T21:46:45.410824Z  INFO run{run_id=8fd32f16-12a2-4a75-8616-f3155328e471 attempt=1 worker=w-manual}: tp_worker::pipeline: published run_id=8fd32f16-12a2-4a75-8616-f3155328e471 variants=1 model_outcome=unavailable
+2026-12-13T21:46:45.410926Z  INFO run{run_id=8fd32f16-12a2-4a75-8616-f3155328e471 attempt=1 worker=w-manual}: tp_worker::runner: attempt finished end=Completed { variants: 1 }
+2026-12-13T21:46:45.410957Z  INFO tp_worker: single iteration done it=Ran { run_id: 8fd32f16-12a2-4a75-8616-f3155328e471, attempt: 1, end: Completed { variants: 1 } }
+$ psql: events, run, variants, evidence for run 8fd32f16-12a2-4a75-8616-f3155328e471
+ seq |      kind      |     stage      | attempt |  outcome  | reason_code | duration_ms |         parent_span         |                                  counts                                   
+-----+----------------+----------------+---------+-----------+-------------+-------------+-----------------------------+---------------------------------------------------------------------------
+   1 | run_queued     |                |       0 |           |             |             |                             | 
+   2 | stage_started  | brief          |       1 |           |             |             |                             | 
+   3 | stage_finished | brief          |       1 | passed    |             |           0 |                             | {"constraints": 4}
+   4 | stage_started  | research       |       1 |           |             |             |                             | 
+   5 | tool_finished  | research       |       1 | passed    |             |           2 | research-a1/offers.search   | {"accepted": 9, "excluded": 0, "candidates": 9}
+   6 | tool_finished  | research       |       1 | passed    |             |           7 | research-a1/places.lookup   | {"records": 25}
+   7 | tool_finished  | research       |       1 | passed    |             |          12 | research-a1/routes.lookup   | {"records": 43}
+   8 | tool_finished  | research       |       1 | passed    |             |          18 | research-a1/policies.lookup | {"records": 3}
+   9 | stage_finished | research       |       1 | passed    |             |          21 |                             | {"accepted": 9, "excluded": 0, "candidates": 9}
+  10 | stage_started  | eligibility    |       1 |           |             |             |                             | 
+  11 | stage_finished | eligibility    |       1 | passed    |             |           0 |                             | {"accepted": 33, "excluded": 1, "candidates": 34, "exclusions": 1}
+  12 | stage_started  | scheduling     |       1 |           |             |             |                             | 
+  13 | stage_finished | scheduling     |       1 | passed    |             |           0 |                             | {"accepted": 8, "excluded": 0, "candidates": 8, "feasible_candidates": 8}
+  14 | stage_started  | model_proposal |       1 |           |             |             |                             | 
+  15 | stage_finished | model_proposal |       1 | fallback  | unavailable |           0 |                             | {"candidates": 8}
+  16 | stage_started  | validation     |       1 |           |             |             |                             | 
+  17 | stage_finished | validation     |       1 | passed    |             |           0 |                             | {"missing_labels": 3, "feasible_variants": 1, "holds_excluded_minor": 0}
+  18 | stage_started  | publication    |       1 |           |             |             |                             | 
+  19 | stage_finished | publication    |       1 | passed    |             |           0 |                             | {"variants": 1, "missing_labels": 3}
+  20 | run_completed  |                |       1 | completed |             |             |                             | {"variants": 1, "missing_labels": 3}
+(20 rows)
+
+   state   | attempt | lease_token | lease_owner | finished 
+-----------+---------+-------------+-------------+----------
+ completed |       1 |             |             | t
+(1 row)
+
+                                                   result                                                    
+-------------------------------------------------------------------------------------------------------------
+ {                                                                                                          +
+     "model": {                                                                                             +
+         "outcome": "unavailable",                                                                          +
+         "profile": "fixture",                                                                              +
+         "model_id": null                                                                                   +
+     },                                                                                                     +
+     "warnings": [                                                                                          +
+     ],                                                                                                     +
+     "missing_labels": [                                                                                    +
+         {                                                                                                  +
+             "label": "balanced",                                                                           +
+             "reason": "The cheapest Balanced plan costs USD 1,025.00, above the USD 1,000.00 cap.",        +
+             "reason_code": "over_cap"                                                                      +
+         },                                                                                                 +
+         {                                                                                                  +
+             "label": "flexible_comfort",                                                                   +
+             "reason": "The cheapest Flexible/Comfort plan costs USD 1,055.00, above the USD 1,000.00 cap.",+
+             "reason_code": "over_cap"                                                                      +
+         },                                                                                                 +
+         {                                                                                                  +
+             "label": "interest_led",                                                                       +
+             "reason": "The cheapest Interest-led plan costs USD 1,025.00, above the USD 1,000.00 cap.",    +
+             "reason_code": "over_cap"                                                                      +
+         }                                                                                                  +
+     ]                                                                                                      +
+ }
+(1 row)
+
+ rank | label | cash_total_minor | holds_total_minor | fallback | cost_lines 
+------+-------+------------------+-------------------+----------+------------
+    1 | value |            99500 |                 0 | true     |          5
+(1 row)
+
+  evidence_kind   | count 
+------------------+-------
+ offer            |     5
+ place            |     3
+ registry_release |     1
+(3 rows)
+

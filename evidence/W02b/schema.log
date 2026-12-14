@@ -1,0 +1,20 @@
+              List of relations
+ Schema |        Name        | Type  | Owner 
+--------+--------------------+-------+-------
+ public | _sqlx_migrations   | table | tp
+ public | clause             | table | tp
+ public | idempotency_record | table | tp
+ public | offer              | table | tp
+ public | owner              | table | tp
+ public | place              | table | tp
+ public | registry_release   | table | tp
+ public | route_leg          | table | tp
+ public | run                | table | tp
+ public | run_event          | table | tp
+ public | run_evidence       | table | tp
+ public | selection          | table | tp
+ public | source_version     | table | tp
+ public | trip               | table | tp
+ public | variant            | table | tp
+(15 rows)
+

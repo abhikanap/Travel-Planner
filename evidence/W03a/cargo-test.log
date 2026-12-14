@@ -1,0 +1,191 @@
+warning: unused workspace dependency `axum`
+  --> Cargo.toml:27:1
+   |
+27 | axum = "0.8"
+   | ^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `axum`
+warning: unused workspace dependency `futures`
+  --> Cargo.toml:26:1
+   |
+26 | futures = "0.3"
+   | ^^^^^^^
+   |
+help: consider removing the workspace dependency `futures`
+warning: unused workspace dependency `sqlx`
+  --> Cargo.toml:29:1
+   |
+29 | sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "uuid", "chrono", "json",...
+   | ^^^^
+   |
+help: consider removing the workspace dependency `sqlx`
+warning: unused workspace dependency `tokio`
+  --> Cargo.toml:24:1
+   |
+24 | tokio = { version = "1", features = ["full"] }
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `tokio`
+warning: unused workspace dependency `tokio-stream`
+  --> Cargo.toml:25:1
+   |
+25 | tokio-stream = "0.1"
+   | ^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tokio-stream`
+warning: unused workspace dependency `tower-http`
+  --> Cargo.toml:28:1
+   |
+28 | tower-http = { version = "0.6", features = ["trace", "fs", "cors"] }
+   | ^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tower-http`
+warning: unused workspace dependency `tp-adapters`
+  --> Cargo.toml:14:1
+   |
+14 | tp-adapters = { path = "crates/adapters" }
+   | ^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tp-adapters`
+warning: unused workspace dependency `tp-domain`
+  --> Cargo.toml:12:1
+   |
+12 | tp-domain = { path = "crates/domain" }
+   | ^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tp-domain`
+warning: unused workspace dependency `tp-store`
+  --> Cargo.toml:13:1
+   |
+13 | tp-store = { path = "crates/store" }
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `tp-store`
+warning: unused workspace dependency `tracing`
+  --> Cargo.toml:30:1
+   |
+30 | tracing = "0.1"
+   | ^^^^^^^
+   |
+help: consider removing the workspace dependency `tracing`
+warning: unused workspace dependency `tracing-subscriber`
+  --> Cargo.toml:31:1
+   |
+31 | tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+   | ^^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tracing-subscriber`
+warning: unused workspace dependency `uuid`
+  --> Cargo.toml:21:1
+   |
+21 | uuid = { version = "1", features = ["v4", "serde"] }
+   | ^^^^
+   |
+help: consider removing the workspace dependency `uuid`
+warning: workspace (manifest) generated 12 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running unittests src/lib.rs (target/debug/build/tp-domain/2feee9ccf6316273/out/tp_domain-2feee9ccf6316273)
+
+running 4 tests
+test money::tests::formats ... ok
+test wire::tests::label_serde ... ok
+test wire::tests::maps_url_encodes ... ok
+test horizon::tests::quarter_edges ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/brief.rs (target/debug/build/tp-domain/64a44462c36283da/out/brief-64a44462c36283da)
+
+running 11 tests
+test currency_must_be_usd ... ok
+test flexible_latest_outside_horizon ... ok
+test brief_json_roundtrip_matches_wire_example ... ok
+test date_errors ... ok
+test flexible_window_enumerates_starts ... ok
+test local_only_removes_origin_requirement_and_allows_zero_rooms ... ok
+test horizon_boundary_2027_06_30_ok_2027_07_01_rejected ... ok
+test origin_destination_party_budget ... ok
+test same_day_trip_has_zero_nights ... ok
+test rooms_must_not_exceed_adults ... ok
+test worked_brief_normalizes ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fixtures.rs (target/debug/build/tp-domain/694466f45067184e/out/fixtures-694466f45067184e)
+
+running 3 tests
+test load_reports_missing_required_file ... ok
+test real_fixtures_nyc_v1 ... ok
+test load_roundtrip_with_extra_fields ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/planner.rs (target/debug/build/tp-domain/fa54215593eba69a/out/planner-fa54215593eba69a)
+
+running 21 tests
+test admission_at_unverified_place_is_excluded_when_required ... ok
+test duplicate_only_and_no_qualifying_reasons ... ok
+test lodging_below_party_size_is_excluded ... ok
+test cap_100000_only_value_and_three_over_cap ... ok
+test hold_is_separate_from_cash ... ok
+test cost_lines_sorted_by_total_then_checked_then_id ... ok
+test local_only_trip_needs_no_transport ... ok
+test flexible_requires_refundable_with_clause ... ok
+test preferred_step_free_is_a_tradeoff_not_exclusion ... ok
+test offers_for_other_dates_or_party_are_not_in_the_search ... ok
+test model_ranking_reorders_only_eligible_candidates ... ok
+test stage_counts_cover_stages ... ok
+test exactly_at_cap_is_included ... ok
+test vegetarian_lunch_required_but_absent_is_infeasible ... ok
+test variant_wire_json_field_names ... ok
+test vegetarian_lunch_with_unknown_dietary_is_insufficient_evidence ... ok
+test variants_are_pairwise_distinct ... ok
+test worked_case_four_labels_at_cap_120000 ... ok
+test resort_fee_revision_gives_107500_for_flexible ... ok
+test step_free_unknown_annex_excluded ... ok
+test variant_ids_deterministic_by_seed ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/policy.rs (target/debug/build/tp-domain/a54e4dbd86f61457/out/policy-a54e4dbd86f61457)
+
+running 9 tests
+test flex_rate_1759_is_free ... ok
+test missing_scenario_time_needs_input_with_cutoff ... ok
+test ambiguous_rate_needs_input ... ok
+test revision_v2_carries_forward_v1_terms_when_no_v2_clause ... ok
+test scenario_zone_is_respected ... ok
+test unknown_offer ... ok
+test std_rate_without_clause_is_unknown_missing_terms ... ok
+test conflicting_clauses_are_conflict_displayed_unknown ... ok
+test flex_rate_1800_costs_32000 ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/props.rs (target/debug/build/tp-domain/00b0ff693b00ace2/out/props-00b0ff693b00ace2)
+
+running 1 test
+test invariants_hold ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/schedule.rs (target/debug/build/tp-domain/6f8e428e56ff20f6/out/schedule-6f8e428e56ff20f6)
+
+running 7 tests
+test dst_spring_forward_row_duration_from_instants ... ok
+test missed_timed_entry_makes_combo_infeasible ... ok
+test flexible_variant_has_same_schedule_shape ... ok
+test day_matches_product_excerpt ... ok
+test rows_fit_opening_and_timed_entry_and_have_maps_urls ... ok
+test buffer_between_consecutive_stops_and_rest_row ... ok
+test day_one_starts_after_arrival_plus_transfer_and_last_day_respects_departure ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests tp_domain
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

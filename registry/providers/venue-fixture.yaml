@@ -1,0 +1,16 @@
+id: venue-fixture
+version: 1
+owner_packet: W02a
+capabilities: [search_places, get_sessions, get_routes]
+mode: synthetic
+dataset: nyc-offers/v1
+currency: USD
+freshness: frozen_fixture_clock
+rights: project-authored
+allowed_domains: [suppliers.example]
+max_results: 20
+request_budget_per_run: 8
+timeout_ms: 2000
+offer_kinds: [admissions, meals, transfers, mandatory_fee]
+categories: [museum, restaurant, show, outdoor, theme_park, occasion]
+failure_codes: [unavailable, closed, unknown_access, unknown_dietary]

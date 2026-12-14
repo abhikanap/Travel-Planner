@@ -1,0 +1,25 @@
+warning: `VIRTUAL_ENV=<workspace>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Using CPython 3.13.18
+Creating virtual environment at: .venv
+Installed 18 packages in 123ms
+PASS  gold-bk-veg-dinner                 plan            3393.6 ms
+XFAIL gold-bk-veg-lunch                  plan            3599.2 ms  feasible, cash_total.value, value_offer_ids
+PASS  gold-bx-family                     plan            3719.2 ms
+PASS  gold-bx-step-free                  plan            3411.7 ms
+PASS  gold-mn-last-entry                 plan            3426.7 ms
+PASS  gold-qn-bags-cap                   plan            3397.4 ms
+PASS  gold-qn-bags                       plan            3370.1 ms
+PASS  gold-qn-saver-conflict             policy          3376.0 ms
+XFAIL gold-si-ferry-buffer               plan            3407.8 ms  feasible
+PASS  gold-si-museum                     plan            3396.8 ms
+
+gate hard_constraint_validity         PASS  0/7  0 violation(s) over 7 published variants and 10 event streams (incl. response-schema checks)
+gate feasible_classification_gold_candidate PASS (advisory)  7/7  7/7 gold-candidate cases classified as expected (non-xfail; errors count as wrong)
+gate policy_correctness               PASS  2/2  2/2 critical policy assertions correct; 0 unsupported answer(s) overall
+gate citation_linkage                 PASS  0/0  0/0 supported answers cite an existing clause of the offer (section, verbatim quote, cutoff)
+gate comparable_cheapest              PASS (advisory)  5/5  value variant total equals the oracle's enumerated minimum
+gate no_runner_errors                 PASS  0/10  no setup/timeout errors in non-xfail cases
+gate required_cases_present           PASS  10/10  all required cases present
+
+cases {'pass': 8, 'xfail': 2}  report: evidence/W04b/eval-gold/report.json  summary: evidence/W04b/eval-gold/summary.md
+exit 0

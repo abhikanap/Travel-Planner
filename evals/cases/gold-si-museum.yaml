@@ -1,0 +1,13 @@
+case_id: gold-si-museum
+split: gold-candidate
+requirements: [TP-04, TP-08]
+clock: "2026-12-13T15:00:00-05:00"
+dataset: nyc-offers/v1
+mode: plan
+borough: Staten Island
+source: fixtures/nyc/v1/scenarios/staten-island.json case gold-si-museum
+input_ref: scenario:staten-island/gold-si-museum
+expect:
+  feasible: true
+  cash_totals_minor: {value: 13600}
+  value_offer_ids: [off-si-meals-b, off-si-transfer-b, off-si-adm-museum]

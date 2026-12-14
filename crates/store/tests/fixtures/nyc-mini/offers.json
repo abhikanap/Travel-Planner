@@ -1,0 +1,280 @@
+[
+ {
+  "id": "off-air-bos-jfk",
+  "version": 1,
+  "provider": "fixture",
+  "kind": "transport",
+  "title": "off-air-bos-jfk",
+  "party_total_minor": 45000,
+  "currency": "USD",
+  "price_label": "quote",
+  "checked_at": "2026-12-13T14:00:00Z",
+  "expires_at": "2027-01-10T05:00:00Z",
+  "local_zone": "America/New_York",
+  "supplier_url": "https://example.invalid/off-air-bos-jfk",
+  "included_in_cash": true,
+  "parent_offer_id": null,
+  "terms_version_id": null,
+  "dates": {
+   "start": "2027-01-16",
+   "end": "2027-01-17"
+  },
+  "party": {
+   "adults": 2,
+   "children": 1,
+   "rooms": 1
+  },
+  "attributes": {
+   "depart_local": "2027-01-16T06:00",
+   "arrive_local": "2027-01-16T07:30",
+   "airport": "JFK"
+  },
+  "source_id": "src-offers-v1"
+ },
+ {
+  "id": "off-hotel-std",
+  "version": 1,
+  "provider": "fixture",
+  "kind": "lodging",
+  "title": "off-hotel-std",
+  "party_total_minor": 26000,
+  "currency": "USD",
+  "price_label": "quote",
+  "checked_at": "2026-12-13T14:00:00Z",
+  "expires_at": "2027-01-10T05:00:00Z",
+  "local_zone": "America/New_York",
+  "supplier_url": "https://example.invalid/off-hotel-std",
+  "included_in_cash": true,
+  "parent_offer_id": null,
+  "terms_version_id": null,
+  "dates": {
+   "start": "2027-01-16",
+   "end": "2027-01-17"
+  },
+  "party": {
+   "adults": 2,
+   "children": 1,
+   "rooms": 1
+  },
+  "attributes": {
+   "refundable": null,
+   "comfort": 3
+  },
+  "source_id": "src-offers-v1"
+ },
+ {
+  "id": "off-hotel-flex",
+  "version": 1,
+  "provider": "fixture",
+  "kind": "lodging",
+  "title": "off-hotel-flex",
+  "party_total_minor": 32000,
+  "currency": "USD",
+  "price_label": "quote",
+  "checked_at": "2026-12-13T14:00:00Z",
+  "expires_at": "2027-01-10T05:00:00Z",
+  "local_zone": "America/New_York",
+  "supplier_url": "https://example.invalid/off-hotel-flex",
+  "included_in_cash": true,
+  "parent_offer_id": null,
+  "terms_version_id": "terms-hotel-flex-1",
+  "dates": {
+   "start": "2027-01-16",
+   "end": "2027-01-17"
+  },
+  "party": {
+   "adults": 2,
+   "children": 1,
+   "rooms": 1
+  },
+  "attributes": {
+   "refundable": true,
+   "comfort": 4
+  },
+  "source_id": "src-offers-v1"
+ },
+ {
+  "id": "off-hold-flex",
+  "version": 1,
+  "provider": "fixture",
+  "kind": "hold",
+  "title": "off-hold-flex",
+  "party_total_minor": 10000,
+  "currency": "USD",
+  "price_label": "refundable_hold",
+  "checked_at": "2026-12-13T14:00:00Z",
+  "expires_at": "2027-01-10T05:00:00Z",
+  "local_zone": "America/New_York",
+  "supplier_url": "https://example.invalid/off-hold-flex",
+  "included_in_cash": false,
+  "parent_offer_id": "off-hotel-flex",
+  "terms_version_id": null,
+  "dates": {
+   "start": "2027-01-16",
+   "end": "2027-01-17"
+  },
+  "party": {
+   "adults": 2,
+   "children": 1,
+   "rooms": 1
+  },
+  "attributes": {},
+  "source_id": "src-offers-v1"
+ },
+ {
+  "id": "off-meals-family",
+  "version": 1,
+  "provider": "fixture",
+  "kind": "meals",
+  "title": "off-meals-family",
+  "party_total_minor": 15000,
+  "currency": "USD",
+  "price_label": "estimate",
+  "checked_at": "2026-12-13T14:00:00Z",
+  "expires_at": "2027-01-10T05:00:00Z",
+  "local_zone": "America/New_York",
+  "supplier_url": "https://example.invalid/off-meals-family",
+  "included_in_cash": true,
+  "parent_offer_id": null,
+  "terms_version_id": null,
+  "dates": {
+   "start": "2027-01-16",
+   "end": "2027-01-17"
+  },
+  "party": {
+   "adults": 2,
+   "children": 1,
+   "rooms": 1
+  },
+  "attributes": {},
+  "source_id": "src-offers-v1"
+ },
+ {
+  "id": "off-transfer-subway",
+  "version": 1,
+  "provider": "fixture",
+  "kind": "transfers",
+  "title": "off-transfer-subway",
+  "party_total_minor": 6000,
+  "currency": "USD",
+  "price_label": "quote",
+  "checked_at": "2026-12-13T14:00:00Z",
+  "expires_at": "2027-01-10T05:00:00Z",
+  "local_zone": "America/New_York",
+  "supplier_url": "https://example.invalid/off-transfer-subway",
+  "included_in_cash": true,
+  "parent_offer_id": null,
+  "terms_version_id": null,
+  "dates": {
+   "start": "2027-01-16",
+   "end": "2027-01-17"
+  },
+  "party": {
+   "adults": 2,
+   "children": 1,
+   "rooms": 1
+  },
+  "attributes": {
+   "transfer_minutes": 90
+  },
+  "source_id": "src-offers-v1"
+ },
+ {
+  "id": "off-transfer-car",
+  "version": 1,
+  "provider": "fixture",
+  "kind": "transfers",
+  "title": "off-transfer-car",
+  "party_total_minor": 9000,
+  "currency": "USD",
+  "price_label": "quote",
+  "checked_at": "2026-12-13T14:00:00Z",
+  "expires_at": "2027-01-10T05:00:00Z",
+  "local_zone": "America/New_York",
+  "supplier_url": "https://example.invalid/off-transfer-car",
+  "included_in_cash": true,
+  "parent_offer_id": null,
+  "terms_version_id": null,
+  "dates": {
+   "start": "2027-01-16",
+   "end": "2027-01-17"
+  },
+  "party": {
+   "adults": 2,
+   "children": 1,
+   "rooms": 1
+  },
+  "attributes": {
+   "transfer_minutes": 40
+  },
+  "source_id": "src-offers-v1"
+ },
+ {
+  "id": "off-adm-museum",
+  "version": 1,
+  "provider": "fixture",
+  "kind": "admissions",
+  "title": "off-adm-museum",
+  "party_total_minor": 7500,
+  "currency": "USD",
+  "price_label": "quote",
+  "checked_at": "2026-12-13T14:00:00Z",
+  "expires_at": "2027-01-10T05:00:00Z",
+  "local_zone": "America/New_York",
+  "supplier_url": "https://example.invalid/off-adm-museum",
+  "included_in_cash": true,
+  "parent_offer_id": null,
+  "terms_version_id": null,
+  "dates": {
+   "start": "2027-01-16",
+   "end": "2027-01-17"
+  },
+  "party": {
+   "adults": 2,
+   "children": 1,
+   "rooms": 1
+  },
+  "attributes": {
+   "interest_score": 1,
+   "place_id": "pl-museum-main",
+   "interest_tags": [
+    "museum"
+   ]
+  },
+  "source_id": "src-offers-v1"
+ },
+ {
+  "id": "off-adm-museum-program",
+  "version": 1,
+  "provider": "fixture",
+  "kind": "admissions",
+  "title": "off-adm-museum-program",
+  "party_total_minor": 19500,
+  "currency": "USD",
+  "price_label": "quote",
+  "checked_at": "2026-12-13T14:00:00Z",
+  "expires_at": "2027-01-10T05:00:00Z",
+  "local_zone": "America/New_York",
+  "supplier_url": "https://example.invalid/off-adm-museum-program",
+  "included_in_cash": true,
+  "parent_offer_id": null,
+  "terms_version_id": null,
+  "dates": {
+   "start": "2027-01-16",
+   "end": "2027-01-17"
+  },
+  "party": {
+   "adults": 2,
+   "children": 1,
+   "rooms": 1
+  },
+  "attributes": {
+   "interest_score": 2,
+   "place_id": "pl-museum-main",
+   "interest_tags": [
+    "museum"
+   ]
+  },
+  "source_id": "src-offers-v1"
+ }
+]

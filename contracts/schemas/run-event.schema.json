@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-planner.example/contracts/schemas/run-event.schema.json",
+  "title": "RunEvent",
+  "description": "Public lifecycle event (TP-13), version 1. Identical in the JSON page and in SSE data (SSE id = seq). Only these allowlisted public fields may be serialized: no prompts, model deliberation, raw provider payloads, private traveler fields or operator traces (hence additionalProperties false). seq is run-local, starts at 1 (run_queued) and is strictly increasing. After a terminal event (run_completed, run_failed, run_canceled) no further events exist for the run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "seq", "version", "kind", "stage", "attempt", "at"],
+  "properties": {
+    "run_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "seq": { "type": "integer", "minimum": 1 },
+    "version": { "type": "integer", "const": 1 },
+    "kind": {
+      "type": "string",
+      "enum": ["run_queued", "stage_started", "stage_finished", "tool_finished", "run_completed", "run_failed", "run_canceled"]
+    },
+    "stage": {
+      "oneOf": [{ "$ref": "common.schema.json#/$defs/stage" }, { "type": "null" }],
+      "description": "null for run_queued and for run-level terminal events not tied to a stage."
+    },
+    "attempt": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "at": { "$ref": "common.schema.json#/$defs/instant", "description": "Server occurrence instant (UTC)." },
+    "span_id": { "type": ["string", "null"], "description": "Opaque ID of this stage or tool span." },
+    "parent_span": { "type": ["string", "null"], "description": "Opaque parent span (tool rows under a stage)." },
+    "tool": {
+      "type": ["string", "null"],
+      "pattern": "^[a-z][a-z0-9_.]*$",
+      "description": "Public tool name for tool_finished, e.g. offers.search, routes.lookup."
+    },
+    "duration_ms": { "type": ["integer", "null"], "minimum": 0, "description": "Measured from server timestamps; null while active." },
+    "outcome": {
+      "type": ["string", "null"],
+      "enum": ["passed", "failed", "partial", "retrying", "skipped", "fallback", "canceled", "completed", null]
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 },
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" },
+      "description": "Named non-negative counts, e.g. accepted, excluded, candidates, feasible_variants."
+    },
+    "reason_code": {
+      "oneOf": [{ "$ref": "common.schema.json#/$defs/code" }, { "type": "null" }]
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/id" },
+      "description": "Authorized evidence references only."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "enum": ["stage_started", "stage_finished", "tool_finished"] } } },
+      "then": { "properties": { "stage": { "$ref": "common.schema.json#/$defs/stage" } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "tool_finished" } } },
+      "then": { "required": ["tool"], "properties": { "tool": { "type": "string" } } }
+    }
+  ]
+}

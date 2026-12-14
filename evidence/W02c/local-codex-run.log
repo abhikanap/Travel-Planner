@@ -1,0 +1,106 @@
+$ cargo run -q -p tp-store --bin tp-admin -- seed fixtures/nyc/v1
+    "source_version": 16
+  }
+}
+$ tp-worker enqueue evidence/W02c/worked-brief.json
+warning: unused workspace dependency `axum`
+  --> Cargo.toml:27:1
+   |
+27 | axum = "0.8"
+   | ^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `axum`
+warning: unused workspace dependency `tokio-stream`
+  --> Cargo.toml:25:1
+   |
+25 | tokio-stream = "0.1"
+   | ^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tokio-stream`
+warning: unused workspace dependency `tower-http`
+  --> Cargo.toml:28:1
+   |
+28 | tower-http = { version = "0.6", features = ["trace", "fs", "cors"] }
+   | ^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tower-http`
+2026-12-13T21:43:43.141457Z  INFO tp_store::runs: run queued run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 trip_id=9491fef4-80b5-43f8-a8d3-894b91c4bd83
+{"run_id":"88061674-99ed-4f6d-9791-4afb9c7672c9","trip_id":"9491fef4-80b5-43f8-a8d3-894b91c4bd83"}
+$ MODEL_PROVIDER=local-codex TP_RECORD_REPLAY=1 TP_WORKER_ID=w-codex tp-worker --once
+warning: unused workspace dependency `axum`
+  --> Cargo.toml:27:1
+   |
+27 | axum = "0.8"
+   | ^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `axum`
+warning: unused workspace dependency `tokio-stream`
+  --> Cargo.toml:25:1
+   |
+25 | tokio-stream = "0.1"
+   | ^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tokio-stream`
+warning: unused workspace dependency `tower-http`
+  --> Cargo.toml:28:1
+   |
+28 | tower-http = { version = "0.6", features = ["trace", "fs", "cors"] }
+   | ^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tower-http`
+2026-12-13T21:43:44.071514Z  INFO tp_store::jobs: lease acquired run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 attempt=1 worker_id="w-codex"
+2026-12-13T21:43:44.080309Z  INFO run{run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 attempt=1 worker=w-codex}: tp_worker::pipeline: stage started run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 stage="brief"
+2026-12-13T21:43:44.093465Z  INFO run{run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 attempt=1 worker=w-codex}: tp_worker::pipeline: stage started run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 stage="research"
+2026-12-13T21:43:44.119708Z  INFO run{run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 attempt=1 worker=w-codex}: tp_worker::pipeline: stage started run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 stage="eligibility"
+2026-12-13T21:43:44.130759Z  INFO run{run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 attempt=1 worker=w-codex}: tp_worker::pipeline: stage started run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 stage="scheduling"
+2026-12-13T21:43:44.140268Z  INFO run{run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 attempt=1 worker=w-codex}: tp_worker::pipeline: stage started run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 stage="model_proposal"
+2026-12-13T21:43:47.642707Z  WARN run{run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 attempt=1 worker=w-codex}: tp_adapters::codex: codex refused model for this sign-in; trying next model=<configured>
+2026-12-13T21:43:55.697077Z  INFO run{run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 attempt=1 worker=w-codex}: tp_adapters::codex: codex model resolved model=gpt-6-sol
+2026-12-13T21:43:55.697334Z  INFO run{run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 attempt=1 worker=w-codex}: tp_worker::pipeline: model proposal accepted run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 profile="local-codex" model_id=Some("gpt-6-sol") elapsed_ms=11556
+2026-12-13T21:43:55.698184Z  INFO run{run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 attempt=1 worker=w-codex}: tp_worker::pipeline: recorded replay entry path=fixtures/model-replay/nyc-v1/propose_candidates-8b946c8987de1e70.json
+2026-12-13T21:43:55.721168Z  INFO run{run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 attempt=1 worker=w-codex}: tp_worker::pipeline: stage started run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 stage="validation"
+2026-12-13T21:43:55.728698Z  INFO run{run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 attempt=1 worker=w-codex}: tp_worker::pipeline: stage started run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 stage="publication"
+2026-12-13T21:43:55.755827Z  INFO run{run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 attempt=1 worker=w-codex}: tp_store::jobs: run completed run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 variants=4
+2026-12-13T21:43:55.755865Z  INFO run{run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 attempt=1 worker=w-codex}: tp_worker::pipeline: published run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 variants=4 model_outcome=ok
+2026-12-13T21:43:55.756195Z  INFO run{run_id=88061674-99ed-4f6d-9791-4afb9c7672c9 attempt=1 worker=w-codex}: tp_worker::runner: attempt finished end=Completed { variants: 4 }
+2026-12-13T21:43:55.756305Z  INFO tp_worker: single iteration done it=Ran { run_id: 88061674-99ed-4f6d-9791-4afb9c7672c9, attempt: 1, end: Completed { variants: 4 } }
+$ psql: events and result for run 88061674-99ed-4f6d-9791-4afb9c7672c9
+ seq |      kind      |     stage      | attempt |  outcome  | reason_code |         parent_span         |                                    counts                                    
+-----+----------------+----------------+---------+-----------+-------------+-----------------------------+------------------------------------------------------------------------------
+   1 | run_queued     |                |       0 |           |             |                             | 
+   2 | stage_started  | brief          |       1 |           |             |                             | 
+   3 | stage_finished | brief          |       1 | passed    |             |                             | {"constraints": 4}
+   4 | stage_started  | research       |       1 |           |             |                             | 
+   5 | tool_finished  | research       |       1 | passed    |             | research-a1/offers.search   | {"accepted": 9, "excluded": 0, "candidates": 9}
+   6 | tool_finished  | research       |       1 | passed    |             | research-a1/places.lookup   | {"records": 25}
+   7 | tool_finished  | research       |       1 | passed    |             | research-a1/routes.lookup   | {"records": 43}
+   8 | tool_finished  | research       |       1 | passed    |             | research-a1/policies.lookup | {"records": 3}
+   9 | stage_finished | research       |       1 | passed    |             |                             | {"accepted": 9, "excluded": 0, "candidates": 9}
+  10 | stage_started  | eligibility    |       1 |           |             |                             | 
+  11 | stage_finished | eligibility    |       1 | passed    |             |                             | {"accepted": 33, "excluded": 1, "candidates": 34, "exclusions": 1}
+  12 | stage_started  | scheduling     |       1 |           |             |                             | 
+  13 | stage_finished | scheduling     |       1 | passed    |             |                             | {"accepted": 8, "excluded": 0, "candidates": 8, "feasible_candidates": 8}
+  14 | stage_started  | model_proposal |       1 |           |             |                             | 
+  15 | stage_finished | model_proposal |       1 | passed    |             |                             | {"candidates": 8}
+  16 | stage_started  | validation     |       1 |           |             |                             | 
+  17 | stage_finished | validation     |       1 | passed    |             |                             | {"missing_labels": 0, "feasible_variants": 4, "holds_excluded_minor": 10000}
+  18 | stage_started  | publication    |       1 |           |             |                             | 
+  19 | stage_finished | publication    |       1 | passed    |             |                             | {"variants": 4, "missing_labels": 0}
+  20 | run_completed  |                |       1 | completed |             |                             | {"variants": 4, "missing_labels": 0}
+(20 rows)
+
+   state   | attempt |                                model                                 
+-----------+---------+----------------------------------------------------------------------
+ completed |       1 | {"outcome": "ok", "profile": "local-codex", "model_id": "gpt-6-sol"}
+(1 row)
+
+ rank |      label       | cash_total_minor | fallback 
+------+------------------+------------------+----------
+    1 | value            |            99500 | false
+    2 | balanced         |           102500 | false
+    3 | flexible_comfort |           105500 | false
+    4 | interest_led     |           111500 | false
+(4 rows)
+

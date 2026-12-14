@@ -1,0 +1,13 @@
+case_id: gold-qn-bags-cap
+split: gold-candidate
+requirements: [TP-03, TP-05]
+clock: "2026-12-13T15:00:00-05:00"
+dataset: nyc-offers/v1
+mode: plan
+borough: Queens
+source: fixtures/nyc/v1/scenarios/queens.json case gold-qn-bags-cap
+input_ref: scenario:queens/gold-qn-bags-cap
+expect:
+  feasible: false
+  blocking: {reason_code: over_cap, ref_ids: [off-qn-air-saver, off-qn-bagfee-out, off-qn-bagfee-ret]}
+  missing_labels: {value: over_cap}

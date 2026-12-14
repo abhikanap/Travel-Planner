@@ -1,0 +1,15 @@
+case_id: dev-family-exactly-at-cap
+split: dev
+requirements: [TP-05]
+clock: "2026-12-13T15:00:00-05:00"
+dataset: nyc-offers/v1
+mode: plan
+borough: Manhattan
+source: docs/evaluation.md TP-05 "exactly-at-cap"; cap is inclusive (cash_total <= cap)
+input_ref: family-weekend
+brief_patch: {budget: {minor: 99500}}
+expect:
+  feasible: true
+  labels: [value]
+  cash_totals_minor: {value: 99500}
+  missing_labels: {balanced: over_cap, flexible_comfort: over_cap, interest_led: over_cap}

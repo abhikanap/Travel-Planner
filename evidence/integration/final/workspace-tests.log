@@ -1,0 +1,297 @@
+
+running 24 tests
+test replay::tests::missing_dir_is_an_error ... ok
+test codex::tests::classify_maps_errors ... ok
+test codex::tests::model_candidates_dedupe ... ok
+test codex::tests::parse_output_cases ... ok
+test canonical::tests::keys_sorted_recursively_and_compact ... ok
+test canonical::tests::hash_is_sha256_of_canonical_envelope ... ok
+test canonical::tests::hash_ignores_key_order_but_not_array_order ... ok
+test replay::tests::unix_to_rfc3339 ... ok
+test schema::tests::accepts_valid ... ok
+test schema::tests::caps_sizes ... ok
+test schema::tests::strict_check ... ok
+test schema::tests::rejects_violations ... ok
+test tasks::tests::new_sorts_canonically ... ok
+test replay::tests::record_refuses_invalid_output ... ok
+test tasks::tests::new_treats_conditions_as_sets ... ok
+test tasks::tests::prompt_quotes_evidence_and_neutralizes_tag ... ok
+test tasks::tests::clause_output_checks ... ok
+test tasks::tests::unknown_task_is_unavailable ... ok
+test tasks::tests::embedded_schemas_are_strict ... ok
+test worked_case::tests::worked_case_totals_match_spec ... ok
+test tasks::tests::proposal_schema_validation ... ok
+test tasks::tests::rejects_unknown_and_duplicate_ids ... ok
+test replay::tests::record_then_replay_hit_and_miss ... ok
+test replay::tests::load_rejects_tampered_entries ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 1 test
+test env_selects_provider_and_strips_api_keys ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+
+running 13 tests
+test missing_binary_is_unavailable ... ok
+test rate_limit_is_throttled ... ok
+test oversized_output_and_prompt_are_capped ... ok
+test bad_json_is_invalid_output ... ok
+test schema_mismatch_is_invalid_output ... ok
+test refused_default_model_falls_back_once ... ok
+test every_model_refused_is_unavailable ... ok
+test nonzero_exit_is_unavailable ... ok
+test refusal_text_is_refused ... ok
+test missing_final_message_is_invalid_output ... ok
+test success_validates_and_records_model ... ok
+test unknown_candidate_from_model_is_rejected_by_helper ... ok
+test timeout_kills_process_group ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.44s
+
+
+running 1 test
+test live_codex_worked_case ... ignored, live local Codex inference; run with --ignored live_
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test checked_in_replays_hit_worked_case ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 3 tests
+test domain_port::tests::horizon_matches_domain ... ok
+test contracts::tests::pointer_to_dotted ... ok
+test contracts::tests::all_schemas_compile_and_examples_check ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 15 tests
+test create_get_trip_with_etag_and_location ... ok
+test run_admission_is_idempotent ... ok
+test export_is_501_and_health_endpoints ... ok
+test policy_answers_from_fixture_clauses ... ok
+test invalid_briefs_are_422_with_contract_codes ... ok
+test other_owner_sees_404_everywhere ... ok
+test patch_requires_if_match_and_rejects_stale ... ok
+test selection_of_expired_quote_is_409_offer_expired ... ok
+test delete_trip_twice_then_gone ... ok
+test events_page_with_cursor_and_limit ... ok
+test selection_put_get_stale_and_invalid ... ok
+test variants_pending_then_completed_result ... ok
+test sse_heartbeat_404_and_stream_cap ... ok
+test ten_concurrent_same_key_posts_create_one_run ... ok
+test sse_replays_then_tails_live_events_and_closes_on_terminal ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.33s
+
+
+running 4 tests
+test wire::tests::label_serde ... ok
+test money::tests::formats ... ok
+test wire::tests::maps_url_encodes ... ok
+test horizon::tests::quarter_edges ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+test flexible_window_enumerates_starts ... ok
+test currency_must_be_usd ... ok
+test flexible_latest_outside_horizon ... ok
+test origin_destination_party_budget ... ok
+test same_day_trip_has_zero_nights ... ok
+test rooms_must_not_exceed_adults ... ok
+test local_only_removes_origin_requirement_and_allows_zero_rooms ... ok
+test brief_json_roundtrip_matches_wire_example ... ok
+test date_errors ... ok
+test horizon_boundary_2027_06_30_ok_2027_07_01_rejected ... ok
+test worked_brief_normalizes ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test load_reports_missing_required_file ... ok
+test required_vegetarian_dinner_is_never_dropped ... ok
+test preferred_vegetarian_dinner_becomes_a_tradeoff_not_a_failure ... ok
+test load_roundtrip_with_extra_fields ... ok
+test real_fixtures_nyc_v1 ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 21 tests
+test admission_at_unverified_place_is_excluded_when_required ... ok
+test duplicate_only_and_no_qualifying_reasons ... ok
+test lodging_below_party_size_is_excluded ... ok
+test flexible_requires_refundable_with_clause ... ok
+test offers_for_other_dates_or_party_are_not_in_the_search ... ok
+test hold_is_separate_from_cash ... ok
+test cap_100000_only_value_and_three_over_cap ... ok
+test cost_lines_sorted_by_total_then_checked_then_id ... ok
+test local_only_trip_needs_no_transport ... ok
+test preferred_step_free_is_a_tradeoff_not_exclusion ... ok
+test vegetarian_lunch_required_but_absent_is_infeasible ... ok
+test variant_wire_json_field_names ... ok
+test exactly_at_cap_is_included ... ok
+test step_free_unknown_annex_excluded ... ok
+test model_ranking_reorders_only_eligible_candidates ... ok
+test worked_case_four_labels_at_cap_120000 ... ok
+test vegetarian_lunch_with_unknown_dietary_is_insufficient_evidence ... ok
+test stage_counts_cover_stages ... ok
+test variants_are_pairwise_distinct ... ok
+test variant_ids_deterministic_by_seed ... ok
+test resort_fee_revision_gives_107500_for_flexible ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 9 tests
+test missing_scenario_time_needs_input_with_cutoff ... ok
+test std_rate_without_clause_is_unknown_missing_terms ... ok
+test ambiguous_rate_needs_input ... ok
+test conflicting_clauses_are_conflict_displayed_unknown ... ok
+test flex_rate_1800_costs_32000 ... ok
+test unknown_offer ... ok
+test flex_rate_1759_is_free ... ok
+test revision_v2_carries_forward_v1_terms_when_no_v2_clause ... ok
+test scenario_zone_is_respected ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test invariants_hold ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 7 tests
+test dst_spring_forward_row_duration_from_instants ... ok
+test missed_timed_entry_makes_combo_infeasible ... ok
+test buffer_between_consecutive_stops_and_rest_row ... ok
+test flexible_variant_has_same_schedule_shape ... ok
+test day_matches_product_excerpt ... ok
+test day_one_starts_after_arrival_plus_transfer_and_last_day_respects_departure ... ok
+test rows_fit_opening_and_timed_entry_and_have_maps_urls ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test jobs::tests::tool_span_round_trips ... ok
+test jobs::tests::retry_delay_is_bounded_and_respects_hint ... ok
+test trips::tests::if_match_forms ... ok
+test seed::tests::wrong_hash_and_unsafe_names_are_rejected ... ok
+test seed::tests::computed_digest_matches_documented_rule_when_absent ... ok
+test seed::tests::manifest_hashes_verify_and_digest_is_taken_from_manifest ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 13 tests
+test commit_is_atomic_variants_and_terminal_event_together ... ok
+test canceled_run_rejects_commit_and_gets_zero_variants ... ok
+test heartbeat_extends_lease ... ok
+test non_retryable_error_fails_immediately ... ok
+test claim_sets_lease_and_deadline_and_emits_nothing ... ok
+test fenced_events_are_gapless_and_carry_attempt ... ok
+test heartbeat_fails_after_cancel_or_delete ... ok
+test sweeper_fails_runs_past_the_deadline ... ok
+test zero_variant_commit_completes_with_reasons ... ok
+test two_concurrent_claimers_never_get_the_same_run ... ok
+test stale_token_cannot_append_or_commit_after_reclaim ... ok
+test sweeper_requeues_expired_lease_then_fails_after_three_attempts ... ok
+test fail_or_requeue_retries_then_fails_at_limit ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.71s
+
+
+running 15 tests
+test create_run_queues_with_first_event ... ok
+test delete_trip_cascades_and_retry_is_safe ... ok
+test cancel_is_idempotent_and_terminal_runs_reject_events ... ok
+test changed_body_with_same_key_conflicts ... ok
+test second_owner_gets_not_found_everywhere ... ok
+test migrate_on_empty_db_creates_all_tables_and_local_owner ... ok
+test run_records_manifest_digest_after_seed ... ok
+test seed_rejects_tampered_file_and_writes_nothing ... ok
+test migrate_twice_is_a_noop ... ok
+test concurrent_duplicate_submits_create_one_run ... ok
+test seed_twice_yields_identical_counts ... ok
+test concurrent_appends_allocate_gapless_seq ... ok
+test selection_revisions_and_mismatched_trip ... ok
+test trip_create_get_patch_and_stale_revision ... ok
+test variants_pending_until_completed ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+
+
+running 2 tests
+test model::tests::party_matches_worked_case ... ok
+test model::tests::input_is_order_independent_and_skips_holds ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test deterministic_plan_passes_validation ... ok
+test propose_input_hash_is_stable_across_plans ... ok
+test invalid_brief_fails_without_retry ... ok
+test cap_100000_publishes_value_only_with_three_over_cap ... ok
+test zero_feasible_variants_still_completes_with_reasons ... ok
+test worked_case_publishes_four_variants_with_model_replay_hit ... ok
+test model_unavailable_falls_back_with_four_variants ... ok
+test cancel_mid_run_stops_worker_without_variants ... ok
+test forced_shutdown_releases_lease_for_another_worker ... ok
+test crash_recovery_second_worker_completes_after_lease_expiry ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.72s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,15 @@
+{
+  "status": "conflict",
+  "display": "Unknown",
+  "penalty_minor": null,
+  "currency": "USD",
+  "cutoff_local": null,
+  "cutoff_zone": null,
+  "section": null,
+  "quote": null,
+  "clause_ids": [
+    "cl-air-saver-nonrefundable",
+    "cl-air-saver-24h"
+  ],
+  "reason": "conflicting_terms"
+}

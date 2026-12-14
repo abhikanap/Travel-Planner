@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-planner.example/contracts/schemas/trip-patch.schema.json",
+  "title": "TripPatch",
+  "description": "PATCH /api/v1/trips/{trip_id} body (application/merge-patch+json, RFC 7396). Any subset of TripBrief top-level fields; nested objects replace wholesale. The merged brief is revalidated as a full TripBrief, including semantic checks. Existing runs keep their input snapshot.",
+  "type": "object",
+  "additionalProperties": false,
+  "minProperties": 1,
+  "properties": {
+    "destination": { "$ref": "trip-brief.schema.json#/properties/destination" },
+    "origin": { "$ref": "trip-brief.schema.json#/properties/origin" },
+    "local_only": { "$ref": "trip-brief.schema.json#/properties/local_only" },
+    "dates": { "$ref": "trip-brief.schema.json#/properties/dates" },
+    "party": { "$ref": "trip-brief.schema.json#/$defs/party" },
+    "budget": { "$ref": "trip-brief.schema.json#/$defs/budget" },
+    "required": { "$ref": "trip-brief.schema.json#/properties/required" },
+    "preferred": { "$ref": "trip-brief.schema.json#/properties/preferred" },
+    "interests": { "$ref": "trip-brief.schema.json#/properties/interests" }
+  }
+}

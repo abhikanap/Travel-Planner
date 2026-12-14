@@ -1,0 +1,11 @@
+# fresh public schema; DATABASE_URL=postgres://tp:***@127.0.0.1:55411/travel_planner
+$ tp-admin migrate   # 1st
+migrations applied: 1
+$ tp-admin migrate   # 2nd (no-op)
+migrations applied: 1
+$ psql: SELECT version, description, success, checksum FROM _sqlx_migrations
+ version | description | success |                                             checksum                                             
+---------+-------------+---------+--------------------------------------------------------------------------------------------------
+       1 | core        | t       | 1a5b9de7a29529da60a9e547a5cef744103989a6a143f629f72c3829904d258684e12728f7855ceb6b1cb145c486fd6a
+(1 row)
+

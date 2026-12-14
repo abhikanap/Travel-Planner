@@ -1,0 +1,10 @@
+warning: unused workspace dependency `tokio-stream`
+  --> Cargo.toml:25:1
+   |
+25 | tokio-stream = "0.1"
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `tokio-stream`
+warning: workspace (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.38s

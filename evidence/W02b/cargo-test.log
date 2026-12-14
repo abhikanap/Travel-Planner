@@ -1,0 +1,110 @@
+warning: unused workspace dependency `axum`
+  --> Cargo.toml:27:1
+   |
+27 | axum = "0.8"
+   | ^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `axum`
+warning: unused workspace dependency `chrono-tz`
+  --> Cargo.toml:20:1
+   |
+20 | chrono-tz = { version = "0.10", features = ["serde"] }
+   | ^^^^^^^^^
+   |
+help: consider removing the workspace dependency `chrono-tz`
+warning: unused workspace dependency `proptest`
+  --> Cargo.toml:33:1
+   |
+33 | proptest = "1"
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `proptest`
+warning: unused workspace dependency `tokio-stream`
+  --> Cargo.toml:25:1
+   |
+25 | tokio-stream = "0.1"
+   | ^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tokio-stream`
+warning: unused workspace dependency `tower-http`
+  --> Cargo.toml:28:1
+   |
+28 | tower-http = { version = "0.6", features = ["trace", "fs", "cors"] }
+   | ^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tower-http`
+warning: unused workspace dependency `tp-adapters`
+  --> Cargo.toml:14:1
+   |
+14 | tp-adapters = { path = "crates/adapters" }
+   | ^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tp-adapters`
+warning: unused workspace dependency `tp-domain`
+  --> Cargo.toml:12:1
+   |
+12 | tp-domain = { path = "crates/domain" }
+   | ^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tp-domain`
+warning: unused workspace dependency `tp-store`
+  --> Cargo.toml:13:1
+   |
+13 | tp-store = { path = "crates/store" }
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `tp-store`
+warning: unused workspace dependency `tracing-subscriber`
+  --> Cargo.toml:31:1
+   |
+31 | tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+   | ^^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tracing-subscriber`
+warning: workspace (manifest) generated 9 warnings
+   Compiling tp-store v0.1.0 (<repo>/../worktrees/agent-a327ff86ab921aede/crates/store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.00s
+     Running unittests src/lib.rs (target/debug/build/tp-store/0b9f14aea4be3648/out/tp_store-0b9f14aea4be3648)
+
+running 4 tests
+test trips::tests::if_match_forms ... ok
+test seed::tests::wrong_hash_and_unsafe_names_are_rejected ... ok
+test seed::tests::manifest_hashes_verify_and_digest_is_taken_from_manifest ... ok
+test seed::tests::computed_digest_matches_documented_rule_when_absent ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/tp-admin.rs (target/debug/build/tp-store/b81a1ce2bcda8c81/out/tp_admin-b81a1ce2bcda8c81)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/store.rs (target/debug/build/tp-store/939ea5d0b7409f24/out/store-939ea5d0b7409f24)
+
+running 15 tests
+test run_records_manifest_digest_after_seed ... ok
+test second_owner_gets_not_found_everywhere ... ok
+test create_run_queues_with_first_event ... ok
+test changed_body_with_same_key_conflicts ... ok
+test cancel_is_idempotent_and_terminal_runs_reject_events ... ok
+test migrate_on_empty_db_creates_all_tables_and_local_owner ... ok
+test migrate_twice_is_a_noop ... ok
+test delete_trip_cascades_and_retry_is_safe ... ok
+test seed_rejects_tampered_file_and_writes_nothing ... ok
+test concurrent_duplicate_submits_create_one_run ... ok
+test seed_twice_yields_identical_counts ... ok
+test concurrent_appends_allocate_gapless_seq ... ok
+test trip_create_get_patch_and_stale_revision ... ok
+test selection_revisions_and_mismatched_trip ... ok
+test variants_pending_until_completed ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.18s
+
+   Doc-tests tp_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

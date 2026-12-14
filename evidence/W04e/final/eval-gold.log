@@ -1,0 +1,37 @@
+warning: `VIRTUAL_ENV=<workspace>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+PASS  gold-bk-seasonal-closed            plan            3039.0 ms
+PASS  gold-bk-theme-park                 plan            3351.2 ms
+PASS  gold-bk-veg-dinner-preferred       plan            3364.0 ms
+PASS  gold-bk-veg-dinner                 plan            3395.7 ms
+PASS  gold-bk-veg-lunch                  plan            3371.7 ms
+PASS  gold-bx-cap-fee                    plan            3371.6 ms
+PASS  gold-bx-family                     plan            3395.3 ms
+PASS  gold-bx-step-free                  plan            3329.7 ms
+PASS  gold-bx-veg-lunch                  plan            3436.5 ms
+PASS  gold-bx-weekend                    plan            3387.8 ms
+PASS  gold-mn-dst-flex                   plan            3302.9 ms
+PASS  gold-mn-forecast-advisory          plan            3346.0 ms
+PASS  gold-mn-last-entry                 plan            3341.9 ms
+PASS  gold-mn-theater                    plan            3360.2 ms
+PASS  gold-qn-bags-cap                   plan            3355.0 ms
+PASS  gold-qn-bags                       plan            3467.4 ms
+PASS  gold-qn-expired-quote              plan            3349.6 ms
+PASS  gold-qn-party-mismatch             plan            3285.3 ms
+PASS  gold-qn-rooms-reject               reject             1.1 ms
+PASS  gold-qn-saver-conflict             policy          3382.3 ms
+PASS  gold-si-ferry-buffer               plan            3330.1 ms
+PASS  gold-si-flex-dates                 plan            3379.1 ms
+PASS  gold-si-horizon-edge               plan            3382.4 ms
+PASS  gold-si-museum                     plan            3429.0 ms
+PASS  gold-si-step-free                  plan            3366.9 ms
+
+gate hard_constraint_validity         PASS  0/22  0 violation(s) over 22 published variants and 24 event streams (incl. response-schema checks)
+gate feasible_classification_gold_candidate PASS (advisory)  23/23  23/23 gold-candidate cases classified as expected (non-xfail; errors count as wrong)
+gate policy_correctness               PASS  10/10  10/10 critical policy assertions correct; 0 unsupported answer(s) overall
+gate citation_linkage                 PASS  2/2  2/2 supported answers cite an existing clause of the offer (section, verbatim quote, cutoff)
+gate comparable_cheapest              PASS (advisory)  14/14  value variant total equals the oracle's enumerated minimum
+gate no_runner_errors                 PASS  0/25  no setup/timeout errors in non-xfail cases
+gate required_cases_present           PASS  25/25  all required cases present
+
+cases {'pass': 25}  report: evidence/W04e/final/eval-gold/report.json  summary: evidence/W04e/final/eval-gold/summary.md
+exit 0

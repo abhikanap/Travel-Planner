@@ -1,0 +1,189 @@
+[
+  {
+    "id": "src-flight-fixture",
+    "uri": "https://suppliers.example/skylark-air/fares/nyc-2027",
+    "publisher": "Skylark Air (fictional)",
+    "captured_at": "2026-12-13T19:40:00Z",
+    "effective_from": "2026-12-01",
+    "effective_to": "2027-06-30",
+    "rights": "project-authored",
+    "content_sha256": "dd2661e0dcf6c0259c4a53d79260f4f3b959b7ec02cfbef4795e6e39400ed2a9",
+    "locator": "whole record"
+  },
+  {
+    "id": "src-hotel-fixture",
+    "uri": "https://suppliers.example/harbor-lantern-hotel/rates/2027-01",
+    "publisher": "Harbor Lantern Hotel (fictional)",
+    "captured_at": "2026-12-13T19:40:00Z",
+    "effective_from": "2026-12-01",
+    "effective_to": "2027-06-30",
+    "rights": "project-authored",
+    "content_sha256": "fc480f38f349a7eb1beef6bf72a69c7072dc1906ac06fc395eae6917787f8a70",
+    "locator": "whole record"
+  },
+  {
+    "id": "src-terms-hotel-flex-v1",
+    "uri": "https://suppliers.example/harbor-lantern-hotel/terms/flex/v1",
+    "publisher": "Harbor Lantern Hotel (fictional)",
+    "captured_at": "2026-12-13T19:40:00Z",
+    "effective_from": "2026-12-01",
+    "effective_to": "2026-12-31",
+    "rights": "project-authored",
+    "content_sha256": "805f942858ba70ab30a7a322c79770b7cfcd010fdc319411b0c426c515cc39ac",
+    "locator": "section: Cancellation · refundable room"
+  },
+  {
+    "id": "src-terms-hotel-flex-v2",
+    "uri": "https://suppliers.example/harbor-lantern-hotel/terms/flex/v2",
+    "publisher": "Harbor Lantern Hotel (fictional)",
+    "captured_at": "2026-12-13T19:40:00Z",
+    "effective_from": "2027-01-01",
+    "effective_to": "2027-06-30",
+    "rights": "project-authored",
+    "content_sha256": "d399d4f2d90c39ab2f05838ed5b2ddbd9f82cb595368a2bd6d44206571ec77e5",
+    "locator": "section: Cancellation · refundable room; Resort fee"
+  },
+  {
+    "id": "src-terms-air-saver",
+    "uri": "https://suppliers.example/skylark-air/terms/saver-fare/v3",
+    "publisher": "Skylark Air (fictional)",
+    "captured_at": "2026-12-13T19:40:00Z",
+    "effective_from": "2026-12-01",
+    "effective_to": "2027-06-30",
+    "rights": "project-authored",
+    "content_sha256": "0a9ef80cd037d0fa0a96250265122d4739acd88515657c40330c52ff811ae5d6",
+    "locator": "sections 4.1 and 7.2"
+  },
+  {
+    "id": "src-venue-fixture",
+    "uri": "https://suppliers.example/venues/nyc-catalog/v1",
+    "publisher": "Synthetic NYC venue catalog (project-authored)",
+    "captured_at": "2026-12-13T19:40:00Z",
+    "effective_from": "2026-12-01",
+    "effective_to": "2027-06-30",
+    "rights": "project-authored",
+    "content_sha256": "8c47849a9fc3f91389768574b829def97ce73c5e7e34cbeb24a138f1d492f738",
+    "locator": "whole record"
+  },
+  {
+    "id": "src-dining-fixture",
+    "uri": "https://suppliers.example/dining/nyc-menus/v1",
+    "publisher": "Synthetic NYC dining listings (project-authored)",
+    "captured_at": "2026-12-13T19:40:00Z",
+    "effective_from": "2026-12-01",
+    "effective_to": "2027-06-30",
+    "rights": "project-authored",
+    "content_sha256": "5559fadcf0ac7d3a271c10dcda33a7ba5aedd49cd79e3622c1d5d91d07e63cc3",
+    "locator": "whole record"
+  },
+  {
+    "id": "src-reviews-fixture",
+    "uri": "https://suppliers.example/reviews/nyc/v1",
+    "publisher": "Synthetic review snippets (project-authored)",
+    "captured_at": "2026-12-13T19:40:00Z",
+    "effective_from": "2026-12-01",
+    "effective_to": "2027-06-30",
+    "rights": "project-authored",
+    "content_sha256": "477414ad5914ece3f3fad6ff7f27c7daff92864cf194cdd70f32128bea0dd58f",
+    "locator": "review snippet; opinion only"
+  },
+  {
+    "id": "src-transfer-fixture",
+    "uri": "https://suppliers.example/metro-shuttle/quotes/v1",
+    "publisher": "Metro Shuttle Co. (fictional)",
+    "captured_at": "2026-12-13T19:40:00Z",
+    "effective_from": "2026-12-01",
+    "effective_to": "2027-06-30",
+    "rights": "project-authored",
+    "content_sha256": "3298ee30ea2917af3e623334112b26792a733c979afc19487c935aaac1ef2c20",
+    "locator": "whole record"
+  },
+  {
+    "id": "src-meals-fixture",
+    "uri": "https://suppliers.example/planner/meal-estimates/v1",
+    "publisher": "Project meal estimate table (synthetic)",
+    "captured_at": "2026-12-13T19:40:00Z",
+    "effective_from": "2026-12-01",
+    "effective_to": "2027-06-30",
+    "rights": "project-authored",
+    "content_sha256": "e6ebbb65dddb601c172d72ec88ccb3af91ba6d77a5b23dba903debaeb721ed88",
+    "locator": "whole record"
+  },
+  {
+    "id": "src-routes-fixture",
+    "uri": "https://suppliers.example/transit/nyc-legs/v1",
+    "publisher": "Synthetic NYC transit legs (project-authored)",
+    "captured_at": "2026-12-13T19:40:00Z",
+    "effective_from": "2026-12-01",
+    "effective_to": "2027-06-30",
+    "rights": "project-authored",
+    "content_sha256": "470116c6b09e99de22b8253e42dbe0d23652565d0294a54ef5450f5b6191008d",
+    "locator": "whole record"
+  },
+  {
+    "id": "src-ferry-fixture",
+    "uri": "https://suppliers.example/harbor-ferry/schedules/2027-spring",
+    "publisher": "Harbor Ferry schedule (fictional)",
+    "captured_at": "2026-12-13T19:40:00Z",
+    "effective_from": "2027-03-01",
+    "effective_to": "2027-06-30",
+    "rights": "project-authored",
+    "content_sha256": "79a863b7e2e2349a7136c1d0b607c552bc72453e54c698bde05bb9eb507e90ff",
+    "locator": "whole record"
+  },
+  {
+    "id": "src-notices-fixture",
+    "uri": "https://suppliers.example/alerts/nyc/v1",
+    "publisher": "Synthetic NYC notice feed (project-authored)",
+    "captured_at": "2026-12-13T19:40:00Z",
+    "effective_from": "2026-12-01",
+    "effective_to": "2027-06-30",
+    "rights": "project-authored",
+    "content_sha256": "a9d493da7428ea492402af1d57fa0d0c3a387a2de6ce0954865664d6640049bb",
+    "locator": "whole record"
+  },
+  {
+    "id": "src-forecast-fixture",
+    "uri": "https://suppliers.example/weather/nyc/short-range/2026-12-13",
+    "publisher": "Synthetic short-range forecast (project-authored)",
+    "captured_at": "2026-12-13T19:40:00Z",
+    "effective_from": "2026-12-13",
+    "effective_to": "2026-12-20",
+    "rights": "project-authored",
+    "content_sha256": "251c1da883959f340a3b1890cd1ec67f7168e4e2f4b54aca9b20f0ab2a476681",
+    "locator": "whole record"
+  },
+  {
+    "id": "src-seasonal-fixture",
+    "uri": "https://suppliers.example/weather/nyc/seasonal-baseline/v1",
+    "publisher": "Synthetic seasonal baseline (project-authored)",
+    "captured_at": "2026-12-13T19:40:00Z",
+    "effective_from": "2026-12-01",
+    "effective_to": "2027-06-30",
+    "rights": "project-authored",
+    "content_sha256": "f7c36e1bed82ba10abaa31df330cf04e483320bd5c667ad3cd8df7f98aca15a2",
+    "locator": "monthly normals table; synthetic reference period"
+  },
+  {
+    "id": "src-terms-hotel-flex-spring",
+    "uri": "https://suppliers.example/harbor-lantern-hotel/terms/flex/spring-2027",
+    "publisher": "Harbor Lantern Hotel (fictional)",
+    "captured_at": "2026-12-13T19:40:00Z",
+    "effective_from": "2027-01-01",
+    "effective_to": "2027-06-30",
+    "rights": "project-authored",
+    "content_sha256": "7b28e4d7f592286a442c859371137fcb0c4447b4a4fb86441376add093349309",
+    "locator": "section: Cancellation · refundable room (two nights)"
+  },
+  {
+    "id": "src-contacts-fixture",
+    "uri": "https://suppliers.example/contacts/nyc/v1",
+    "publisher": "Synthetic NYC contact directory (project-authored)",
+    "captured_at": "2026-12-13T19:40:00Z",
+    "effective_from": "2026-12-01",
+    "effective_to": "2027-06-30",
+    "rights": "project-authored",
+    "content_sha256": "98934505c7f3ab8afbf123f6e5291a3c770115c498d8d92b49a0804378e7012c",
+    "locator": "directory row"
+  }
+]

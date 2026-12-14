@@ -1,0 +1,56 @@
+POST /trips 201 d1ee79cd-60b9-463e-b47b-07a0521288c1
+POST /runs 202 38390f84-abf7-423d-b10e-e08ff06acd04 queued
+POST /runs same key 202 same run: True
+  t+ 0.0s state=queued stage=None
+  t+ 0.2s state=running stage=brief
+  t+ 1.0s state=running stage=research
+  t+ 1.7s state=running stage=eligibility
+  t+ 2.3s state=running stage=scheduling
+  t+ 3.1s state=running stage=model_proposal
+  t+ 3.8s state=running stage=validation
+  t+ 4.6s state=running stage=publication
+  seq  1 run_queued      None                             None 
+  seq  2 stage_started   brief                            None 
+  seq  3 stage_finished  brief                            passed {'constraints': 4}
+  seq  4 stage_started   research                         None 
+  seq  5 tool_finished   research        offers.search    passed {'accepted': 9, 'candidates': 9, 'excluded': 0}
+  seq  6 tool_finished   research        places.lookup    passed {'records': 25}
+  seq  7 tool_finished   research        routes.lookup    passed {'records': 43}
+  seq  8 tool_finished   research        policies.lookup  passed {'records': 3}
+  seq  9 stage_finished  research                         passed {'accepted': 9, 'candidates': 9, 'excluded': 0}
+  seq 10 stage_started   eligibility                      None 
+  seq 11 stage_finished  eligibility                      passed {'accepted': 33, 'candidates': 34, 'excluded': 1, 'exclusions': 1}
+  seq 12 stage_started   scheduling                       None 
+  seq 13 stage_finished  scheduling                       passed {'accepted': 8, 'candidates': 8, 'excluded': 0, 'feasible_candidates': 8}
+  seq 14 stage_started   model_proposal                   None 
+  seq 15 stage_finished  model_proposal                   passed {'candidates': 8}
+  seq 16 stage_started   validation                       None 
+  seq 17 stage_finished  validation                       passed {'feasible_variants': 4, 'holds_excluded_minor': 10000, 'missing_labels': 0}
+  seq 18 stage_started   publication                      None 
+  seq 19 stage_finished  publication                      passed {'missing_labels': 0, 'variants': 4}
+  seq 20 run_completed   None                             completed {'missing_labels': 0, 'variants': 4}
+model: {'model_id': 'gpt-6-sol', 'outcome': 'ok', 'profile': 'fixture'}
+  value             cash  99500  holds     0  fallback False
+  balanced          cash 102500  holds     0  fallback False
+  flexible_comfort  cash 105500  holds 10000  fallback False
+  interest_led      cash 111500  holds     0  fallback False
+### cap 100000
+  seq 17 stage_finished  validation                       passed {'feasible_variants': 1, 'holds_excluded_minor': 0, 'missing_labels': 3}
+  seq 19 stage_finished  publication                      passed {'missing_labels': 3, 'variants': 1}
+  seq 20 run_completed   None                             completed {'missing_labels': 3, 'variants': 1}
+model: {'model_id': None, 'outcome': 'unavailable', 'profile': 'fixture'}
+  value             cash  99500  holds     0  fallback True
+  missing: {'label': 'balanced', 'reason': 'The cheapest Balanced plan costs USD 1,025.00, above the USD 1,000.00 cap.', 'reason_code': 'over_cap'}
+  missing: {'label': 'flexible_comfort', 'reason': 'The cheapest Flexible/Comfort plan costs USD 1,055.00, above the USD 1,000.00 cap.', 'reason_code': 'over_cap'}
+  missing: {'label': 'interest_led', 'reason': 'The cheapest Interest-led plan costs USD 1,025.00, above the USD 1,000.00 cap.', 'reason_code': 'over_cap'}
+### policy answers on run 38390f84-abf7-423d-b10e-e08ff06acd04
+2027-01-15T17:59 supported 0 Cancellation · refundable room | Cancel before January 15 at 18:00 New York time for a full refund. From 18:00, the one-night charge is retained.
+2027-01-15T18:00 supported 32000 Cancellation · refundable room | Cancel before January 15 at 18:00 New York time for a full refund. From 18:00, the one-night charge is retained.
+off-hotel-std unknown Unknown missing_terms
+### after domain fix: cap 100000
+  seq 17 stage_finished  validation                       passed {'feasible_variants': 1, 'holds_excluded_minor': 0, 'missing_labels': 3}
+  seq 19 stage_finished  publication                      passed {'missing_labels': 3, 'variants': 1}
+  seq 20 run_completed   None                             completed {'missing_labels': 3, 'variants': 1}
+  missing: {'label': 'balanced', 'reason': 'The best Balanced plan costs USD 1,025.00, above the USD 1,000.00 cap.', 'reason_code': 'over_cap'}
+  missing: {'label': 'flexible_comfort', 'reason': 'The best Flexible/Comfort plan costs USD 1,055.00, above the USD 1,000.00 cap.', 'reason_code': 'over_cap'}
+  missing: {'label': 'interest_led', 'reason': 'The best Interest-led plan costs USD 1,115.00, above the USD 1,000.00 cap.', 'reason_code': 'over_cap'}

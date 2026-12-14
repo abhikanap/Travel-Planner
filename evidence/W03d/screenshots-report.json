@@ -1,0 +1,136 @@
+{
+  "base": "http://127.0.0.1:5199/",
+  "generated_at": "2026-12-13T21:38:39.047Z",
+  "widths": {
+    "390": {
+      "files": [
+        "01-brief-390.png",
+        "02-brief-error-390.png",
+        "03-inspector-mid-run-390.png",
+        "04-compare-cap-1200-390.png",
+        "05-offers-390.png",
+        "06-policy-1800-390.png",
+        "07-itinerary-390.png",
+        "08-saved-plan-after-reload-390.png",
+        "09-compare-cap-1000-390.png"
+      ],
+      "checks": {
+        "horizon_error": "true",
+        "retained_end": "2027-07-01",
+        "focus_kept_mid_run": "stage stage-active",
+        "connection_mid_run": "Updating · last event 16:39:15",
+        "focus_after_updates": "◐Research, In progresselapsed 2.5 s4 tools▾",
+        "totals_1200": [
+          "USD 995",
+          "USD 1,025",
+          "USD 1,055",
+          "USD 1,115"
+        ],
+        "policy_1800": "USD 320",
+        "itinerary_headers": [
+          "Local time",
+          "Planned item",
+          "Duration"
+        ],
+        "saved_after_reload": "Flexible/Comfort",
+        "compare_marks_saved_after_reload": true,
+        "cap_1000_missing": [
+          "Cheapest Balanced plan costs USD 1,025, above the USD 1,000 cap.",
+          "Cheapest Flexible/Comfort plan costs USD 1,055, above the USD 1,000 cap.",
+          "Cheapest Interest-led plan costs USD 1,115, above the USD 1,000 cap."
+        ],
+        "reduced_motion_animation": "none"
+      },
+      "overflow": {
+        "brief": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "ok": true
+        },
+        "compare": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "ok": true
+        },
+        "final": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "ok": true
+        }
+      },
+      "errors": [],
+      "httpStatusLogs": [
+        "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+      ]
+    },
+    "1280": {
+      "files": [
+        "01-brief-1280.png",
+        "02-brief-error-1280.png",
+        "03-inspector-mid-run-1280.png",
+        "04-compare-cap-1200-1280.png",
+        "05-offers-1280.png",
+        "06-policy-1800-1280.png",
+        "07-itinerary-1280.png",
+        "08-saved-plan-after-reload-1280.png",
+        "09-compare-cap-1000-1280.png"
+      ],
+      "checks": {
+        "horizon_error": "true",
+        "retained_end": "2027-07-01",
+        "focus_kept_mid_run": "stage stage-active",
+        "connection_mid_run": "Updating · last event 16:38:45",
+        "focus_after_updates": "◐Research, In progresselapsed 2.5 s4 tools▾",
+        "totals_1200": [
+          "USD 995",
+          "USD 1,025",
+          "USD 1,055",
+          "USD 1,115"
+        ],
+        "policy_1800": "USD 320",
+        "itinerary_headers": [
+          "Local time",
+          "Planned item",
+          "Duration"
+        ],
+        "saved_after_reload": "Flexible/Comfort",
+        "compare_marks_saved_after_reload": true,
+        "cap_1000_missing": [
+          "Cheapest Balanced plan costs USD 1,025, above the USD 1,000 cap.",
+          "Cheapest Flexible/Comfort plan costs USD 1,055, above the USD 1,000 cap.",
+          "Cheapest Interest-led plan costs USD 1,115, above the USD 1,000 cap."
+        ],
+        "reduced_motion_animation": "none"
+      },
+      "overflow": {
+        "brief": {
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "ok": true
+        },
+        "compare": {
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "ok": true
+        },
+        "final": {
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "ok": true
+        }
+      },
+      "errors": [],
+      "httpStatusLogs": [
+        "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,98 @@
+PASS cases: every YAML validates against case.schema.json
+PASS cases: required dev cases present
+PASS cases: required gold-candidate cases present
+PASS case dev-conflicting-dates: oracle predicts conflicting_dates@dates
+PASS case dev-family-cap-1000: oracle value total 99500
+PASS case dev-family-cap-1000: oracle missing balanced=over_cap
+PASS case dev-family-cap-1000: oracle missing flexible_comfort=over_cap
+PASS case dev-family-cap-1000: oracle missing interest_led=over_cap
+PASS case dev-family-cutoff: oracle value total 99500
+PASS case dev-family-cutoff: oracle balanced total 102500
+PASS case dev-family-cutoff: oracle flexible_comfort total 105500
+PASS case dev-family-cutoff: oracle interest_led total 111500
+PASS case dev-family-cutoff: oracle value holds 0
+PASS case dev-family-cutoff: oracle balanced holds 0
+PASS case dev-family-cutoff: oracle flexible_comfort holds 10000
+PASS case dev-family-cutoff: oracle interest_led holds 0
+PASS case dev-family-cutoff: oracle value offers
+PASS case dev-family-cutoff: oracle policy off-hotel-flex@2027-01-15T17:59 → supported 0
+PASS case dev-family-cutoff: oracle policy off-hotel-flex@2027-01-15T18:00 → supported 32000
+PASS case dev-family-cutoff: oracle policy off-hotel-std@2027-01-15T18:00 → unknown
+PASS case dev-family-exactly-at-cap: oracle value total 99500
+PASS case dev-family-exactly-at-cap: oracle missing balanced=over_cap
+PASS case dev-family-exactly-at-cap: oracle missing flexible_comfort=over_cap
+PASS case dev-family-exactly-at-cap: oracle missing interest_led=over_cap
+PASS case dev-family-step-free: oracle value total 99500
+PASS case dev-family-step-free: oracle balanced total 102500
+PASS case dev-family-step-free: oracle flexible_comfort total 105500
+PASS case dev-family-step-free: oracle interest_led total 111500
+PASS case dev-family-step-free: oracle excludes pl-museum-annex
+PASS case dev-family-weekend: oracle value total 99500
+PASS case dev-family-weekend: oracle balanced total 102500
+PASS case dev-family-weekend: oracle flexible_comfort total 105500
+PASS case dev-family-weekend: oracle interest_led total 111500
+PASS case dev-family-weekend: oracle value offers
+PASS case dev-horizon-reject: oracle predicts outside_horizon@dates.end
+PASS case dev-select-reload: oracle value total 99500
+PASS case gold-bk-veg-lunch: oracle value total 15500
+PASS case gold-bk-veg-lunch: oracle value offers
+PASS case gold-bx-family: oracle value total 22800
+PASS case gold-bx-family: oracle value offers
+PASS case gold-qn-bags-cap: oracle missing value=over_cap
+PASS case gold-qn-bags: oracle value total 90000
+PASS case gold-qn-bags: oracle value offers
+PASS case gold-qn-saver-conflict: oracle policy off-qn-air-saver@2027-02-10T12:00 → conflict
+PASS case gold-si-museum: oracle value total 13600
+PASS case gold-si-museum: oracle value offers
+PASS scenario bronx/gold-bx-family: oracle value total
+PASS scenario bronx/gold-bx-family: oracle value offers
+PASS scenario brooklyn/gold-bk-veg-lunch: oracle value total
+PASS scenario brooklyn/gold-bk-veg-lunch: oracle value offers
+PASS scenario manhattan/dev-family-weekend: oracle value total
+PASS scenario manhattan/dev-family-weekend: oracle value offers
+PASS scenario queens/gold-qn-bags: oracle value total
+PASS scenario queens/gold-qn-bags: oracle value offers
+PASS scenario queens/gold-qn-bags-cap: oracle value over_cap
+PASS scenario queens/gold-qn-saver-conflict: oracle policy
+PASS scenario staten-island/gold-si-museum: oracle value total
+PASS scenario staten-island/gold-si-museum: oracle value offers
+PASS oracle: worked totals 99500/102500/105500/111500
+PASS oracle: cap 100000 → value only + 3 over_cap
+PASS oracle: exactly-at-cap 99500 keeps value
+PASS oracle: one cent below cap → all four over_cap
+PASS oracle: hold 10000 outside cash on flexible_comfort
+PASS oracle: resort-fee revision → flexible_comfort 107500 (new runs only)
+PASS oracle: step_free required excludes pl-museum-annex
+PASS oracle: policy off-hotel-flex at 2027-01-15T17:59 → 0
+PASS oracle: policy off-hotel-flex at 2027-01-15T18:00 → 32000
+PASS oracle: policy off-hotel-flex at 2027-01-15T18:01 → 32000
+PASS oracle: policy off-hotel-std → unknown (no clause)
+PASS oracle: policy without scenario time → needs_input
+PASS oracle: clock 2026-12-13T15:00-05:00 → today 2026-12-13
+PASS oracle: horizon_last_day(2026-12-13) = 2027-06-30
+PASS oracle: horizon_last_day(2027-01-01) = 2027-09-30
+PASS oracle: horizon_last_day(2027-03-31) = 2027-09-30
+PASS oracle: horizon_last_day(2027-04-01) = 2027-12-31
+PASS oracle: horizon_last_day(2027-07-15) = 2028-03-31
+PASS oracle: horizon_last_day(2027-10-01) = 2028-06-30
+PASS oracle: brief ending 2027-06-30 accepted
+PASS oracle: brief ending 2027-07-01 → outside_horizon@dates.end
+PASS checks: variants-result__completed_four passes (with oracle)
+PASS checks: variants-result__cap_1000_value_only passes (with oracle)
+PASS checks: mutation total_off_by_100 is rejected
+PASS checks: mutation overlapping_rows is rejected
+PASS checks: mutation duplicate_variant is rejected
+PASS checks: mutation duration_not_utc_delta is rejected
+PASS checks: mutation hold_in_cash is rejected
+PASS checks: mutation label_twice is rejected
+PASS checks: mutation quantity_times_party is rejected
+PASS checks: mutation annex_scheduled_step_free is rejected
+PASS checks: four variants under a 100000 cap → over_cap violations
+PASS checks: events-page__first_page passes (no terminal required)
+PASS checks: event seq gap is rejected
+PASS checks: policy-answer__flex_1759_zero scores correct
+PASS checks: policy-answer__flex_1800_full scores correct
+PASS checks: policy-answer__std_unknown scores correct
+
+cases: 19 (dev 9, gold-candidate 10); docs/evaluation.md asks for 25 held-out trips, 10 gold candidates exist (0 frozen gold)
+offline self-checks: 95/95 passed

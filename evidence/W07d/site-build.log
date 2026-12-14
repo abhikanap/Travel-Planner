@@ -1,0 +1,47 @@
+
+added 440 packages in 7s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+> travel-planner-docs@0.1.0 build
+> astro build
+
+20:01:11 [types] Generated 92ms
+20:01:11 [build] output: "static"
+20:01:11 [build] mode: "static"
+20:01:11 [build] directory: <repo>/docs-site/dist/
+20:01:11 [build] Collecting build info...
+20:01:11 [build] ✓ Completed in 100ms.
+20:01:11 [build] Building static entrypoints...
+20:01:12 [vite] ✓ built in 584ms
+20:01:12 [vite] ✓ built in 393ms
+20:01:12 [build] Rearranging server assets...
+
+ generating static routes 
+20:01:12   ├─ /ideation/index.html (+10ms) 
+20:01:12   ├─ /index.html (+2ms) 
+20:01:12   ├─ /architecture/index.html (+1ms) 
+20:01:12   ├─ /contracts/index.html (+1ms) 
+20:01:12   ├─ /delivery/index.html (+1ms) 
+20:01:12   ├─ /evaluation/index.html (+1ms) 
+20:01:12   ├─ /evidence/index.html (+1ms) 
+20:01:12   ├─ /lifecycle/index.html (+2ms) 
+20:01:12   ├─ /operations/index.html (+2ms) 
+20:01:12   ├─ /product/index.html (+1ms) 
+20:01:12   ├─ /progress/index.html (+1ms) 
+20:01:12 ✓ Completed in 76ms.
+
+ generating optimized images 
+20:01:12 [vite] ✓ built in 8ms
+20:01:13   ▶ /_astro/trip-flow.DC0WQ8lE_ynLYY.svg (before: 1kB, after: 1kB) (+536ms) (1/5)
+20:01:13   ▶ /_astro/1280-02-inspector-active-stage.XQvMV5UY_2pJHOx.webp (before: 46kB, after: 14kB) (+535ms) (2/5)
+20:01:13   ▶ /_astro/1280-09-policy-1800.yfGy49Kw_2fJuAf.webp (before: 83kB, after: 33kB) (+542ms) (3/5)
+20:01:13   ▶ /_astro/1280-04-inspector-completed.DK5dRabE_Z1YeeQk.webp (before: 70kB, after: 25kB) (+542ms) (4/5)
+20:01:13   ▶ /_astro/1280-05-compare-cap-1200.BVeu4tvA_ZwQDOR.webp (before: 107kB, after: 51kB) (+551ms) (5/5)
+20:01:13 ✓ Completed in 557ms.
+
+20:01:13 [build] ✓ Completed in 1.65s.
+20:01:13 [build] 11 page(s) built in 1.82s
+20:01:13 [build] Complete!

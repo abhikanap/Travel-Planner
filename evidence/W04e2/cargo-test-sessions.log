@@ -1,0 +1,13 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s
+     Running tests/sessions.rs (target/debug/build/tp-domain/ec6035df7bfc98cf/out/sessions-ec6035df7bfc98cf)
+
+running 6 tests
+test session_that_cannot_be_reached_is_unschedulable ... ok
+test dated_session_on_the_second_day_moves_the_visit_there ... ok
+test undated_admission_is_unchanged ... ok
+test session_outside_the_trip_is_unschedulable ... ok
+test gold_bx_weekend_places_the_dated_tickets_on_sunday ... ok
+test worked_weekend_is_unchanged ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

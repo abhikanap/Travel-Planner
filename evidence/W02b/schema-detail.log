@@ -1,0 +1,174 @@
+                                 Table "public.run"
+      Column      |           Type           | Collation | Nullable |    Default     
+------------------+--------------------------+-----------+----------+----------------
+ id               | uuid                     |           | not null | 
+ trip_id          | uuid                     |           | not null | 
+ owner_id         | uuid                     |           | not null | 
+ trip_revision    | bigint                   |           | not null | 
+ request_snapshot | jsonb                    |           | not null | 
+ manifest_digest  | text                     |           |          | 
+ state            | text                     |           | not null | 'queued'::text
+ stage            | text                     |           |          | 
+ attempt          | integer                  |           | not null | 0
+ max_attempts     | integer                  |           | not null | 3
+ lease_owner      | text                     |           |          | 
+ lease_token      | uuid                     |           |          | 
+ lease_expires_at | timestamp with time zone |           |          | 
+ heartbeat_at     | timestamp with time zone |           |          | 
+ next_eligible_at | timestamp with time zone |           | not null | now()
+ deadline_at      | timestamp with time zone |           |          | 
+ error_code       | text                     |           |          | 
+ last_event_seq   | bigint                   |           | not null | 0
+ result           | jsonb                    |           |          | 
+ created_at       | timestamp with time zone |           | not null | now()
+ updated_at       | timestamp with time zone |           | not null | now()
+ finished_at      | timestamp with time zone |           |          | 
+Indexes:
+    "run_pkey" PRIMARY KEY, btree (id)
+    "run_claimable_idx" btree (next_eligible_at) WHERE state = 'queued'::text
+    "run_id_trip_uq" UNIQUE CONSTRAINT, btree (id, trip_id)
+    "run_lease_expiry_idx" btree (lease_expires_at) WHERE state = 'running'::text
+    "run_owner_idx" btree (owner_id)
+    "run_trip_created_idx" btree (trip_id, created_at DESC)
+Check constraints:
+    "run_attempt_ck" CHECK (attempt >= 0 AND max_attempts >= 1)
+    "run_last_event_seq_ck" CHECK (last_event_seq >= 0)
+    "run_lease_ck" CHECK (lease_token IS NULL AND lease_owner IS NULL AND lease_expires_at IS NULL OR state = 'running'::text AND lease_token IS NOT NULL AND lease_owner IS NOT NULL AND lease_expires_at IS NOT NULL)
+    "run_result_ck" CHECK (result IS NULL OR state = 'completed'::text)
+    "run_stage_ck" CHECK (stage IS NULL OR (stage = ANY (ARRAY['brief'::text, 'research'::text, 'eligibility'::text, 'scheduling'::text, 'model_proposal'::text, 'validation'::text, 'publication'::text])))
+    "run_state_ck" CHECK (state = ANY (ARRAY['queued'::text, 'running'::text, 'completed'::text, 'failed'::text, 'canceled'::text]))
+    "run_trip_revision_ck" CHECK (trip_revision >= 1)
+Foreign-key constraints:
+    "run_manifest_digest_fkey" FOREIGN KEY (manifest_digest) REFERENCES registry_release(digest)
+    "run_trip_owner_fk" FOREIGN KEY (trip_id, owner_id) REFERENCES trip(id, owner_id) ON DELETE CASCADE
+Referenced by:
+    TABLE "run_event" CONSTRAINT "run_event_run_id_fkey" FOREIGN KEY (run_id) REFERENCES run(id) ON DELETE CASCADE
+    TABLE "run_evidence" CONSTRAINT "run_evidence_run_id_fkey" FOREIGN KEY (run_id) REFERENCES run(id) ON DELETE CASCADE
+    TABLE "selection" CONSTRAINT "selection_run_trip_fk" FOREIGN KEY (run_id, trip_id) REFERENCES run(id, trip_id) ON DELETE CASCADE
+    TABLE "variant" CONSTRAINT "variant_run_id_fkey" FOREIGN KEY (run_id) REFERENCES run(id) ON DELETE CASCADE
+
+                           Table "public.run_event"
+    Column    |           Type           | Collation | Nullable |   Default    
+--------------+--------------------------+-----------+----------+--------------
+ run_id       | uuid                     |           | not null | 
+ seq          | bigint                   |           | not null | 
+ version      | integer                  |           | not null | 1
+ kind         | text                     |           | not null | 
+ stage        | text                     |           |          | 
+ attempt      | integer                  |           | not null | 0
+ at           | timestamp with time zone |           | not null | now()
+ parent_span  | text                     |           |          | 
+ duration_ms  | bigint                   |           |          | 
+ outcome      | text                     |           |          | 
+ counts       | jsonb                    |           |          | 
+ reason_code  | text                     |           |          | 
+ evidence_ids | text[]                   |           | not null | '{}'::text[]
+Indexes:
+    "run_event_pkey" PRIMARY KEY, btree (run_id, seq)
+Check constraints:
+    "run_event_counts_ck" CHECK (counts IS NULL OR jsonb_typeof(counts) = 'object'::text)
+    "run_event_duration_ck" CHECK (duration_ms IS NULL OR duration_ms >= 0)
+    "run_event_kind_ck" CHECK (kind = ANY (ARRAY['run_queued'::text, 'stage_started'::text, 'stage_finished'::text, 'tool_finished'::text, 'run_completed'::text, 'run_failed'::text, 'run_canceled'::text]))
+    "run_event_seq_ck" CHECK (seq >= 1)
+    "run_event_stage_ck" CHECK (stage IS NULL OR (stage = ANY (ARRAY['brief'::text, 'research'::text, 'eligibility'::text, 'scheduling'::text, 'model_proposal'::text, 'validation'::text, 'publication'::text])))
+Foreign-key constraints:
+    "run_event_run_id_fkey" FOREIGN KEY (run_id) REFERENCES run(id) ON DELETE CASCADE
+
+                               Table "public.place"
+    Column    |       Type       | Collation | Nullable |         Default          
+--------------+------------------+-----------+----------+--------------------------
+ id           | text             |           | not null | 
+ name         | text             |           | not null | 
+ borough      | text             |           |          | 
+ kind         | text             |           | not null | 'poi'::text
+ category     | text             |           |          | 
+ setting      | text             |           |          | 
+ timezone     | text             |           | not null | 'America/New_York'::text
+ duration_min | integer          |           |          | 
+ reservation  | text             |           |          | 
+ step_free    | boolean          |           |          | 
+ lat          | double precision |           |          | 
+ lon          | double precision |           |          | 
+ source_id    | text             |           | not null | 
+ raw          | jsonb            |           | not null | 
+Indexes:
+    "place_pkey" PRIMARY KEY, btree (id)
+    "place_borough_idx" btree (borough)
+Check constraints:
+    "place_category_ck" CHECK (category IS NULL OR (category = ANY (ARRAY['museum'::text, 'restaurant'::text, 'show'::text, 'outdoor'::text, 'theme_park'::text, 'occasion'::text])))
+    "place_duration_ck" CHECK (duration_min IS NULL OR duration_min >= 0)
+    "place_kind_ck" CHECK (kind = ANY (ARRAY['poi'::text, 'airport'::text, 'lodging'::text, 'terminal'::text]))
+    "place_reservation_ck" CHECK (reservation IS NULL OR (reservation = ANY (ARRAY['required'::text, 'not_required'::text, 'unknown'::text])))
+    "place_setting_ck" CHECK (setting IS NULL OR (setting = ANY (ARRAY['indoor'::text, 'outdoor'::text, 'mixed'::text])))
+Foreign-key constraints:
+    "place_source_id_fkey" FOREIGN KEY (source_id) REFERENCES source_version(id)
+Referenced by:
+    TABLE "route_leg" CONSTRAINT "route_leg_from_place_fkey" FOREIGN KEY (from_place) REFERENCES place(id)
+    TABLE "route_leg" CONSTRAINT "route_leg_to_place_fkey" FOREIGN KEY (to_place) REFERENCES place(id)
+
+                        Table "public.selection"
+   Column   |           Type           | Collation | Nullable | Default 
+------------+--------------------------+-----------+----------+---------
+ trip_id    | uuid                     |           | not null | 
+ run_id     | uuid                     |           | not null | 
+ variant_id | uuid                     |           | not null | 
+ revision   | bigint                   |           | not null | 1
+ created_at | timestamp with time zone |           | not null | now()
+ updated_at | timestamp with time zone |           | not null | now()
+Indexes:
+    "selection_pkey" PRIMARY KEY, btree (trip_id)
+Check constraints:
+    "selection_revision_ck" CHECK (revision >= 1)
+Foreign-key constraints:
+    "selection_run_trip_fk" FOREIGN KEY (run_id, trip_id) REFERENCES run(id, trip_id) ON DELETE CASCADE
+    "selection_trip_id_fkey" FOREIGN KEY (trip_id) REFERENCES trip(id) ON DELETE CASCADE
+    "selection_variant_run_fk" FOREIGN KEY (variant_id, run_id) REFERENCES variant(id, run_id) ON DELETE CASCADE
+
+                            Table "public.variant"
+      Column       |           Type           | Collation | Nullable | Default 
+-------------------+--------------------------+-----------+----------+---------
+ id                | uuid                     |           | not null | 
+ run_id            | uuid                     |           | not null | 
+ label             | text                     |           | not null | 
+ rank              | integer                  |           | not null | 
+ cash_total_minor  | bigint                   |           | not null | 
+ holds_total_minor | bigint                   |           | not null | 0
+ currency          | text                     |           | not null | 
+ payload           | jsonb                    |           | not null | 
+ created_at        | timestamp with time zone |           | not null | now()
+Indexes:
+    "variant_pkey" PRIMARY KEY, btree (id)
+    "variant_id_run_uq" UNIQUE CONSTRAINT, btree (id, run_id)
+    "variant_run_label_uq" UNIQUE CONSTRAINT, btree (run_id, label)
+    "variant_run_rank_uq" UNIQUE CONSTRAINT, btree (run_id, rank)
+Check constraints:
+    "variant_currency_ck" CHECK (currency ~ '^[A-Z]{3}$'::text)
+    "variant_label_ck" CHECK (label = ANY (ARRAY['value'::text, 'balanced'::text, 'flexible_comfort'::text, 'interest_led'::text]))
+    "variant_rank_ck" CHECK (rank >= 1 AND rank <= 4)
+Foreign-key constraints:
+    "variant_run_id_fkey" FOREIGN KEY (run_id) REFERENCES run(id) ON DELETE CASCADE
+Referenced by:
+    TABLE "selection" CONSTRAINT "selection_variant_run_fk" FOREIGN KEY (variant_id, run_id) REFERENCES variant(id, run_id) ON DELETE CASCADE
+
+                               Table "public.idempotency_record"
+    Column    |           Type           | Collation | Nullable |           Default            
+--------------+--------------------------+-----------+----------+------------------------------
+ owner_id     | uuid                     |           | not null | 
+ operation    | text                     |           | not null | 
+ client_key   | text                     |           | not null | 
+ request_hash | text                     |           | not null | 
+ resource_id  | uuid                     |           | not null | 
+ trip_id      | uuid                     |           |          | 
+ response     | jsonb                    |           | not null | 
+ created_at   | timestamp with time zone |           | not null | now()
+ expires_at   | timestamp with time zone |           | not null | now() + '24:00:00'::interval
+Indexes:
+    "idempotency_record_pkey" PRIMARY KEY, btree (owner_id, operation, client_key)
+    "idempotency_expires_idx" btree (expires_at)
+Check constraints:
+    "idempotency_key_ck" CHECK (length(client_key) >= 1 AND length(client_key) <= 255)
+    "idempotency_operation_ck" CHECK (operation = ANY (ARRAY['create_run'::text, 'create_trip'::text]))
+Foreign-key constraints:
+    "idempotency_record_owner_id_fkey" FOREIGN KEY (owner_id) REFERENCES owner(id) ON DELETE CASCADE
+    "idempotency_record_trip_id_fkey" FOREIGN KEY (trip_id) REFERENCES trip(id) ON DELETE CASCADE
+

@@ -1,0 +1,11 @@
+case_id: dev-horizon-reject
+split: dev
+requirements: [TP-01]
+clock: "2026-12-13T15:00:00-05:00"
+dataset: nyc-offers/v1
+mode: reject
+source: "specs/001 §4.3 and §6 (D01 horizon, last eligible day 2027-06-30)"
+input_ref: family-weekend
+brief_patch: {dates: {start: "2027-06-30", end: "2027-07-01"}}
+expect:
+  error: {status: 422, code: outside_horizon, field: dates.end}

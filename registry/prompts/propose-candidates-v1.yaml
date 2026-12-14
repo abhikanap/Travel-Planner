@@ -1,0 +1,7 @@
+# Placeholder registered by W02a; task framing and schema are owned by W03c.
+id: propose-candidates
+version: 1
+owner_packet: W03c
+status: placeholder
+task: propose_candidates
+output_schema: '{"ranking": {"<label>": "cand-..."}, "abstain": false}'

@@ -1,0 +1,11 @@
+case_id: dev-conflicting-dates
+split: dev
+requirements: [TP-01]
+clock: "2026-12-13T15:00:00-05:00"
+dataset: nyc-offers/v1
+mode: reject
+source: specs/001 §5 (fixed and flexible keys both present → conflicting_dates on dates)
+input_ref: family-weekend
+brief_patch: {dates: {earliest: "2027-01-16", latest: "2027-01-20", days: 2}}
+expect:
+  error: {status: 422, code: conflicting_dates, field: dates}

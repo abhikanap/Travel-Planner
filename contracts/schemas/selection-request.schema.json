@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-planner.example/contracts/schemas/selection-request.schema.json",
+  "title": "SelectionRequest",
+  "description": "PUT /api/v1/trips/{trip_id}/selection body (TP-05). expected_revision is the current selection revision, 0 for the first write. A stale value returns 409 stale_revision; a run from another trip or an over-cap variant returns 422 invalid_request; a variant with an expired offer returns 409 offer_expired.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "variant_id", "expected_revision"],
+  "properties": {
+    "run_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "variant_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "expected_revision": { "type": "integer", "minimum": 0 }
+  }
+}

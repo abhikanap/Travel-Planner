@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "idempotency_conflict",
+    "field": "Idempotency-Key",
+    "retryable": false
+  }
+}

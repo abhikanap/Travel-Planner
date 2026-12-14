@@ -1,0 +1,2585 @@
+[
+  {
+    "id": "off-air-bos-jfk",
+    "version": 1,
+    "provider": "flight-fixture",
+    "kind": "transport",
+    "title": "Skylark Air BOS-JFK round trip, 3 travelers",
+    "party_total_minor": 45000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-air-bos-jfk",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-01-16",
+      "end": "2027-01-17"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "origin": "BOS",
+      "airport": "JFK",
+      "depart_local": "2027-01-16T06:00",
+      "arrive_local": "2027-01-16T07:30",
+      "return_depart_local": "2027-01-17T18:00",
+      "return_arrive_local": "2027-01-17T19:20",
+      "bags_included": 3,
+      "refundable": null
+    },
+    "source_id": "src-flight-fixture"
+  },
+  {
+    "id": "off-hotel-std",
+    "version": 1,
+    "provider": "hotel-fixture",
+    "kind": "lodging",
+    "title": "Harbor Lantern Hotel, standard rate, 1 night incl. fees",
+    "party_total_minor": 26000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-hotel-std",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-01-16",
+      "end": "2027-01-17"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "refundable": null,
+      "comfort": 3,
+      "place_id": "pl-hotel-midtown",
+      "max_occupancy": 3,
+      "rate_class": "standard",
+      "nights": 1
+    },
+    "source_id": "src-hotel-fixture"
+  },
+  {
+    "id": "off-hotel-flex",
+    "version": 1,
+    "provider": "hotel-fixture",
+    "kind": "lodging",
+    "title": "Harbor Lantern Hotel, flexible rate, 1 night incl. fees",
+    "party_total_minor": 32000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-hotel-flex",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": "src-terms-hotel-flex-v1",
+    "dates": {
+      "start": "2027-01-16",
+      "end": "2027-01-17"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "refundable": true,
+      "comfort": 4,
+      "place_id": "pl-hotel-midtown",
+      "max_occupancy": 3,
+      "rate_class": "flexible",
+      "nights": 1
+    },
+    "source_id": "src-hotel-fixture"
+  },
+  {
+    "id": "off-hold-flex",
+    "version": 1,
+    "provider": "hotel-fixture",
+    "kind": "hold",
+    "title": "Refundable hold for the flexible rate",
+    "party_total_minor": 10000,
+    "currency": "USD",
+    "price_label": "refundable_hold",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-hold-flex",
+    "included_in_cash": false,
+    "parent_offer_id": "off-hotel-flex",
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-01-16",
+      "end": "2027-01-17"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "refundable": true
+    },
+    "source_id": "src-hotel-fixture"
+  },
+  {
+    "id": "off-meals-family",
+    "version": 1,
+    "provider": "meals-estimate",
+    "kind": "meals",
+    "title": "Family meals estimate, 2 days",
+    "party_total_minor": 15000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-meals-family",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-01-16",
+      "end": "2027-01-17"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "basis": "2 adults x 2 days x 30.00 + 1 child x 2 days x 15.00"
+    },
+    "source_id": "src-meals-fixture"
+  },
+  {
+    "id": "off-transfer-subway",
+    "version": 1,
+    "provider": "transfer-fixture",
+    "kind": "transfers",
+    "title": "Airport transfers by subway and AirTrain, round trip",
+    "party_total_minor": 6000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-transfer-subway",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-01-16",
+      "end": "2027-01-17"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "transfer_minutes": 90,
+      "mode": "subway",
+      "route_ids": [
+        "rt-jfk-hotel-subway",
+        "rt-hotel-jfk-subway"
+      ]
+    },
+    "source_id": "src-transfer-fixture"
+  },
+  {
+    "id": "off-transfer-car",
+    "version": 1,
+    "provider": "transfer-fixture",
+    "kind": "transfers",
+    "title": "Metro Shuttle private car, round trip",
+    "party_total_minor": 9000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-transfer-car",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-01-16",
+      "end": "2027-01-17"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "transfer_minutes": 40,
+      "mode": "car",
+      "route_ids": [
+        "rt-jfk-hotel-car",
+        "rt-hotel-jfk-car"
+      ]
+    },
+    "source_id": "src-transfer-fixture"
+  },
+  {
+    "id": "off-adm-museum",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "admissions",
+    "title": "Meridian Museum timed entry 09:30, 3 tickets",
+    "party_total_minor": 7500,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-adm-museum",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-01-16",
+      "end": "2027-01-17"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "place_id": "pl-museum-main",
+      "interest_tags": [
+        "museum"
+      ],
+      "interest_score": 1,
+      "session_local": "2027-01-16T09:30"
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-adm-museum-program",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "admissions",
+    "title": "Meridian Museum family discovery program 09:30, 3 places",
+    "party_total_minor": 19500,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-adm-museum-program",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-01-16",
+      "end": "2027-01-17"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "place_id": "pl-museum-main",
+      "interest_tags": [
+        "museum",
+        "family_program"
+      ],
+      "interest_score": 2,
+      "session_local": "2027-01-16T09:30"
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-mn-air-late",
+    "version": 1,
+    "provider": "flight-fixture",
+    "kind": "transport",
+    "title": "Skylark Air BOS-LGA afternoon round trip, 3 travelers",
+    "party_total_minor": 47000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mn-air-late",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-02-20",
+      "end": "2027-02-21"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "origin": "BOS",
+      "airport": "LGA",
+      "depart_local": "2027-02-20T13:30",
+      "arrive_local": "2027-02-20T14:45",
+      "return_depart_local": "2027-02-21T17:00",
+      "return_arrive_local": "2027-02-21T18:15",
+      "bags_included": 3
+    },
+    "source_id": "src-flight-fixture"
+  },
+  {
+    "id": "off-mn-hotel",
+    "version": 1,
+    "provider": "hotel-fixture",
+    "kind": "lodging",
+    "title": "Harbor Lantern Hotel, standard rate, 1 night incl. fees",
+    "party_total_minor": 28000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mn-hotel",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-02-20",
+      "end": "2027-02-21"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "refundable": null,
+      "comfort": 3,
+      "place_id": "pl-hotel-midtown",
+      "max_occupancy": 3,
+      "rate_class": "standard",
+      "nights": 1
+    },
+    "source_id": "src-hotel-fixture"
+  },
+  {
+    "id": "off-mn-meals",
+    "version": 1,
+    "provider": "meals-estimate",
+    "kind": "meals",
+    "title": "Family meals estimate, 2 days",
+    "party_total_minor": 15000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mn-meals",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-02-20",
+      "end": "2027-02-21"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {},
+    "source_id": "src-meals-fixture"
+  },
+  {
+    "id": "off-mn-transfer-car",
+    "version": 1,
+    "provider": "transfer-fixture",
+    "kind": "transfers",
+    "title": "Metro Shuttle private car LGA, round trip",
+    "party_total_minor": 9000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mn-transfer-car",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-02-20",
+      "end": "2027-02-21"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "transfer_minutes": 50,
+      "mode": "car",
+      "route_ids": [
+        "rt-lga-gallery-car",
+        "rt-hotel-lga-car"
+      ]
+    },
+    "source_id": "src-transfer-fixture"
+  },
+  {
+    "id": "off-mn-adm-gallery",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "admissions",
+    "title": "Lumen Gallery winter exhibition, 3 tickets",
+    "party_total_minor": 6000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mn-adm-gallery",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-02-20",
+      "end": "2027-02-21"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "place_id": "pl-mn-gallery-late",
+      "interest_tags": [
+        "museum",
+        "art"
+      ],
+      "interest_score": 1
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-qn-air-saver",
+    "version": 1,
+    "provider": "flight-fixture",
+    "kind": "transport",
+    "title": "Skylark Air Saver BOS-LGA round trip, 3 travelers, bags extra",
+    "party_total_minor": 38000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-qn-air-saver",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": "src-terms-air-saver",
+    "dates": {
+      "start": "2027-02-13",
+      "end": "2027-02-14"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "origin": "BOS",
+      "airport": "LGA",
+      "depart_local": "2027-02-13T07:00",
+      "arrive_local": "2027-02-13T08:15",
+      "return_depart_local": "2027-02-14T17:30",
+      "return_arrive_local": "2027-02-14T18:45",
+      "bags_included": 0,
+      "fare_class": "saver"
+    },
+    "source_id": "src-flight-fixture"
+  },
+  {
+    "id": "off-qn-bagfee-out",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "mandatory_fee",
+    "title": "Saver fare checked bags outbound, 3 x 17.50",
+    "party_total_minor": 5250,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-qn-bagfee-out",
+    "included_in_cash": true,
+    "parent_offer_id": "off-qn-air-saver",
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-02-13",
+      "end": "2027-02-14"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "basis": "3 travelers x 1 bag x 17.50",
+      "leg": "outbound"
+    },
+    "source_id": "src-flight-fixture"
+  },
+  {
+    "id": "off-qn-bagfee-ret",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "mandatory_fee",
+    "title": "Saver fare checked bags return, 3 x 17.50",
+    "party_total_minor": 5250,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-qn-bagfee-ret",
+    "included_in_cash": true,
+    "parent_offer_id": "off-qn-air-saver",
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-02-13",
+      "end": "2027-02-14"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "basis": "3 travelers x 1 bag x 17.50",
+      "leg": "return"
+    },
+    "source_id": "src-flight-fixture"
+  },
+  {
+    "id": "off-qn-air-std",
+    "version": 1,
+    "provider": "flight-fixture",
+    "kind": "transport",
+    "title": "Skylark Air Main BOS-JFK round trip, 3 travelers, bags included",
+    "party_total_minor": 45000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-qn-air-std",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-02-13",
+      "end": "2027-02-14"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "origin": "BOS",
+      "airport": "JFK",
+      "depart_local": "2027-02-13T07:30",
+      "arrive_local": "2027-02-13T09:00",
+      "return_depart_local": "2027-02-14T17:00",
+      "return_arrive_local": "2027-02-14T18:20",
+      "bags_included": 3,
+      "fare_class": "main"
+    },
+    "source_id": "src-flight-fixture"
+  },
+  {
+    "id": "off-qn-hotel-small",
+    "version": 1,
+    "provider": "hotel-fixture",
+    "kind": "lodging",
+    "title": "Flushing Garden Inn, double room (max 2 guests)",
+    "party_total_minor": 18000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-qn-hotel-small",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-02-13",
+      "end": "2027-02-14"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "refundable": null,
+      "comfort": 2,
+      "place_id": "pl-qn-inn",
+      "max_occupancy": 2,
+      "nights": 1
+    },
+    "source_id": "src-hotel-fixture"
+  },
+  {
+    "id": "off-qn-hotel",
+    "version": 1,
+    "provider": "hotel-fixture",
+    "kind": "lodging",
+    "title": "Flushing Garden Inn, family room (max 4 guests)",
+    "party_total_minor": 21000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-qn-hotel",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-02-13",
+      "end": "2027-02-14"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "refundable": null,
+      "comfort": 3,
+      "place_id": "pl-qn-inn",
+      "max_occupancy": 4,
+      "nights": 1
+    },
+    "source_id": "src-hotel-fixture"
+  },
+  {
+    "id": "off-qn-meals",
+    "version": 1,
+    "provider": "meals-estimate",
+    "kind": "meals",
+    "title": "Family meals estimate, 2 days",
+    "party_total_minor": 13000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-qn-meals",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-02-13",
+      "end": "2027-02-14"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {},
+    "source_id": "src-meals-fixture"
+  },
+  {
+    "id": "off-qn-transfer-subway",
+    "version": 1,
+    "provider": "transfer-fixture",
+    "kind": "transfers",
+    "title": "Airport transfers by subway and bus, round trip",
+    "party_total_minor": 5000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-qn-transfer-subway",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-02-13",
+      "end": "2027-02-14"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "transfer_minutes": 80,
+      "mode": "subway"
+    },
+    "source_id": "src-transfer-fixture"
+  },
+  {
+    "id": "off-qn-adm-science",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "admissions",
+    "title": "Queens Hall of Wonders, 3 tickets",
+    "party_total_minor": 6000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-qn-adm-science",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-02-13",
+      "end": "2027-02-14"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "place_id": "pl-qn-science",
+      "interest_tags": [
+        "museum",
+        "science"
+      ],
+      "interest_score": 1
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-bk-meals",
+    "version": 1,
+    "provider": "meals-estimate",
+    "kind": "meals",
+    "title": "Family meals estimate, 1 day",
+    "party_total_minor": 9000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bk-meals",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-13",
+      "end": "2027-03-13"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {},
+    "source_id": "src-meals-fixture"
+  },
+  {
+    "id": "off-bk-transfer-subway",
+    "version": 1,
+    "provider": "transfer-fixture",
+    "kind": "transfers",
+    "title": "Subway fares Manhattan-Brooklyn, round trip",
+    "party_total_minor": 2000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bk-transfer-subway",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-13",
+      "end": "2027-03-13"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {
+      "transfer_minutes": 70,
+      "mode": "subway"
+    },
+    "source_id": "src-transfer-fixture"
+  },
+  {
+    "id": "off-bk-adm-lantern",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "admissions",
+    "title": "Riverside Lantern Walk evening entry, 3 tickets",
+    "party_total_minor": 4500,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bk-adm-lantern",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-13",
+      "end": "2027-03-13"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {
+      "place_id": "pl-bk-lantern",
+      "interest_tags": [
+        "occasion",
+        "outdoor"
+      ],
+      "interest_score": 1
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-bx-meals",
+    "version": 1,
+    "provider": "meals-estimate",
+    "kind": "meals",
+    "title": "Family meals estimate, 1 day",
+    "party_total_minor": 9000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bx-meals",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-04-10",
+      "end": "2027-04-10"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {},
+    "source_id": "src-meals-fixture"
+  },
+  {
+    "id": "off-bx-transfer-subway",
+    "version": 1,
+    "provider": "transfer-fixture",
+    "kind": "transfers",
+    "title": "Subway fares Manhattan-Bronx, round trip",
+    "party_total_minor": 1800,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bx-transfer-subway",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-04-10",
+      "end": "2027-04-10"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {
+      "transfer_minutes": 90,
+      "mode": "subway"
+    },
+    "source_id": "src-transfer-fixture"
+  },
+  {
+    "id": "off-bx-adm-wildlife",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "admissions",
+    "title": "Northwood Wildlife Park timed entry 10:00, 3 tickets",
+    "party_total_minor": 11400,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bx-adm-wildlife",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-04-10",
+      "end": "2027-04-10"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {
+      "place_id": "pl-bx-wildlife",
+      "interest_tags": [
+        "outdoor",
+        "animals"
+      ],
+      "interest_score": 1,
+      "session_local": "2027-04-10T10:00"
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-bx-fee-reservation",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "mandatory_fee",
+    "title": "Northwood Wildlife Park reservation fee",
+    "party_total_minor": 600,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bx-fee-reservation",
+    "included_in_cash": true,
+    "parent_offer_id": "off-bx-adm-wildlife",
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-04-10",
+      "end": "2027-04-10"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {
+      "basis": "per booking"
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-si-meals-a",
+    "version": 1,
+    "provider": "meals-estimate",
+    "kind": "meals",
+    "title": "Family meals estimate, 1 day",
+    "party_total_minor": 9000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-si-meals-a",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-05-15",
+      "end": "2027-05-15"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {},
+    "source_id": "src-meals-fixture"
+  },
+  {
+    "id": "off-si-transfer-a",
+    "version": 1,
+    "provider": "transfer-fixture",
+    "kind": "transfers",
+    "title": "Subway, ferry and bus, round trip",
+    "party_total_minor": 1500,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-si-transfer-a",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-05-15",
+      "end": "2027-05-15"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {
+      "transfer_minutes": 120,
+      "mode": "ferry"
+    },
+    "source_id": "src-transfer-fixture"
+  },
+  {
+    "id": "off-si-adm-greenbelt",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "admissions",
+    "title": "Greenbelt guided ranger walk 14:00-16:20, 3 places",
+    "party_total_minor": 3000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-si-adm-greenbelt",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-05-15",
+      "end": "2027-05-15"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {
+      "place_id": "pl-si-greenbelt",
+      "interest_tags": [
+        "outdoor"
+      ],
+      "interest_score": 1,
+      "session_local": "2027-05-15T14:00"
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-si-meals-b",
+    "version": 1,
+    "provider": "meals-estimate",
+    "kind": "meals",
+    "title": "Family meals estimate, 1 day",
+    "party_total_minor": 9000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-si-meals-b",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-05-16",
+      "end": "2027-05-16"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {},
+    "source_id": "src-meals-fixture"
+  },
+  {
+    "id": "off-si-transfer-b",
+    "version": 1,
+    "provider": "transfer-fixture",
+    "kind": "transfers",
+    "title": "Subway and ferry, round trip",
+    "party_total_minor": 1000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-si-transfer-b",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-05-16",
+      "end": "2027-05-16"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {
+      "transfer_minutes": 90,
+      "mode": "ferry"
+    },
+    "source_id": "src-transfer-fixture"
+  },
+  {
+    "id": "off-si-adm-museum",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "admissions",
+    "title": "Snug Cove Maritime Museum, 3 tickets",
+    "party_total_minor": 3600,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-si-adm-museum",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-05-16",
+      "end": "2027-05-16"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {
+      "place_id": "pl-si-museum",
+      "interest_tags": [
+        "museum"
+      ],
+      "interest_score": 1
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-mnth-air",
+    "version": 1,
+    "provider": "flight-fixture",
+    "kind": "transport",
+    "title": "Skylark Air BOS-LGA round trip, 3 travelers",
+    "party_total_minor": 46000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mnth-air",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-04-17",
+      "end": "2027-04-18"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "origin": "BOS",
+      "airport": "LGA",
+      "depart_local": "2027-04-17T08:00",
+      "arrive_local": "2027-04-17T09:15",
+      "return_depart_local": "2027-04-18T16:00",
+      "return_arrive_local": "2027-04-18T17:15",
+      "bags_included": 3
+    },
+    "source_id": "src-flight-fixture"
+  },
+  {
+    "id": "off-mnth-hotel",
+    "version": 1,
+    "provider": "hotel-fixture",
+    "kind": "lodging",
+    "title": "Harbor Lantern Hotel, standard rate, 1 night incl. fees",
+    "party_total_minor": 27000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mnth-hotel",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-04-17",
+      "end": "2027-04-18"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "refundable": null,
+      "comfort": 3,
+      "place_id": "pl-hotel-midtown",
+      "max_occupancy": 3,
+      "rate_class": "standard",
+      "nights": 1
+    },
+    "source_id": "src-hotel-fixture"
+  },
+  {
+    "id": "off-mnth-meals",
+    "version": 1,
+    "provider": "meals-estimate",
+    "kind": "meals",
+    "title": "Family meals estimate, 2 days",
+    "party_total_minor": 15000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mnth-meals",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-04-17",
+      "end": "2027-04-18"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "basis": "2 adults x 2 days x 30.00 + 1 child x 2 days x 15.00"
+    },
+    "source_id": "src-meals-fixture"
+  },
+  {
+    "id": "off-mnth-transfer-subway",
+    "version": 1,
+    "provider": "transfer-fixture",
+    "kind": "transfers",
+    "title": "LaGuardia bus and subway, round trip",
+    "party_total_minor": 5000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mnth-transfer-subway",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-04-17",
+      "end": "2027-04-18"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "transfer_minutes": 100,
+      "mode": "subway"
+    },
+    "source_id": "src-transfer-fixture"
+  },
+  {
+    "id": "off-mnth-transfer-car",
+    "version": 1,
+    "provider": "transfer-fixture",
+    "kind": "transfers",
+    "title": "Metro Shuttle private car LGA, round trip",
+    "party_total_minor": 9000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mnth-transfer-car",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-04-17",
+      "end": "2027-04-18"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "transfer_minutes": 50,
+      "mode": "car",
+      "route_ids": [
+        "rt-lga-hotel-car",
+        "rt-hotel-lga-car"
+      ]
+    },
+    "source_id": "src-transfer-fixture"
+  },
+  {
+    "id": "off-mnth-adm-show",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "admissions",
+    "title": "Starlight Theatre 'The Lighthouse Keeper' 19:00, 3 seats",
+    "party_total_minor": 26700,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mnth-adm-show",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-04-17",
+      "end": "2027-04-18"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "place_id": "pl-mn-show",
+      "interest_tags": [
+        "show"
+      ],
+      "interest_score": 1,
+      "session_local": "2027-04-17T19:00"
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-mndst-air",
+    "version": 1,
+    "provider": "flight-fixture",
+    "kind": "transport",
+    "title": "Skylark Air BOS-JFK round trip, 3 travelers",
+    "party_total_minor": 52000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mndst-air",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-13",
+      "end": "2027-03-15"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "origin": "BOS",
+      "airport": "JFK",
+      "depart_local": "2027-03-13T07:00",
+      "arrive_local": "2027-03-13T08:30",
+      "return_depart_local": "2027-03-15T17:00",
+      "return_arrive_local": "2027-03-15T18:20",
+      "bags_included": 3
+    },
+    "source_id": "src-flight-fixture"
+  },
+  {
+    "id": "off-mndst-hotel-std",
+    "version": 1,
+    "provider": "hotel-fixture",
+    "kind": "lodging",
+    "title": "Harbor Lantern Hotel, standard rate, 2 nights incl. fees",
+    "party_total_minor": 50000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mndst-hotel-std",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-13",
+      "end": "2027-03-15"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "refundable": null,
+      "comfort": 3,
+      "place_id": "pl-hotel-midtown",
+      "max_occupancy": 3,
+      "rate_class": "standard",
+      "nights": 2
+    },
+    "source_id": "src-hotel-fixture"
+  },
+  {
+    "id": "off-mndst-hotel-flex",
+    "version": 1,
+    "provider": "hotel-fixture",
+    "kind": "lodging",
+    "title": "Harbor Lantern Hotel, flexible rate, 2 nights incl. fees",
+    "party_total_minor": 58000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mndst-hotel-flex",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": "src-terms-hotel-flex-spring",
+    "dates": {
+      "start": "2027-03-13",
+      "end": "2027-03-15"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "refundable": true,
+      "comfort": 4,
+      "place_id": "pl-hotel-midtown",
+      "max_occupancy": 3,
+      "rate_class": "flexible",
+      "nights": 2
+    },
+    "source_id": "src-hotel-fixture"
+  },
+  {
+    "id": "off-mndst-hold-flex",
+    "version": 1,
+    "provider": "hotel-fixture",
+    "kind": "hold",
+    "title": "Refundable hold for the flexible rate, 2 nights",
+    "party_total_minor": 10000,
+    "currency": "USD",
+    "price_label": "refundable_hold",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mndst-hold-flex",
+    "included_in_cash": false,
+    "parent_offer_id": "off-mndst-hotel-flex",
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-13",
+      "end": "2027-03-15"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "refundable": true
+    },
+    "source_id": "src-hotel-fixture"
+  },
+  {
+    "id": "off-mndst-meals",
+    "version": 1,
+    "provider": "meals-estimate",
+    "kind": "meals",
+    "title": "Family meals estimate, 3 days",
+    "party_total_minor": 22500,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mndst-meals",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-13",
+      "end": "2027-03-15"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "basis": "2 adults x 3 days x 30.00 + 1 child x 3 days x 15.00"
+    },
+    "source_id": "src-meals-fixture"
+  },
+  {
+    "id": "off-mndst-transfer-subway",
+    "version": 1,
+    "provider": "transfer-fixture",
+    "kind": "transfers",
+    "title": "Airport transfers by subway and AirTrain, round trip",
+    "party_total_minor": 6000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mndst-transfer-subway",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-13",
+      "end": "2027-03-15"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "transfer_minutes": 90,
+      "mode": "subway",
+      "route_ids": [
+        "rt-jfk-hotel-subway",
+        "rt-hotel-jfk-subway"
+      ]
+    },
+    "source_id": "src-transfer-fixture"
+  },
+  {
+    "id": "off-mndst-transfer-car",
+    "version": 1,
+    "provider": "transfer-fixture",
+    "kind": "transfers",
+    "title": "Metro Shuttle private car, round trip",
+    "party_total_minor": 9000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mndst-transfer-car",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-13",
+      "end": "2027-03-15"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "transfer_minutes": 40,
+      "mode": "car",
+      "route_ids": [
+        "rt-jfk-hotel-car",
+        "rt-hotel-jfk-car"
+      ]
+    },
+    "source_id": "src-transfer-fixture"
+  },
+  {
+    "id": "off-mndst-adm-museum",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "admissions",
+    "title": "Meridian Museum timed entry 09:30 (Saturday), 3 tickets",
+    "party_total_minor": 7500,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mndst-adm-museum",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-13",
+      "end": "2027-03-15"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "place_id": "pl-museum-main",
+      "interest_tags": [
+        "museum"
+      ],
+      "interest_score": 1,
+      "session_local": "2027-03-13T09:30"
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-mndst-adm-program",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "admissions",
+    "title": "Meridian Museum family discovery program 09:30 (Saturday), 3 places",
+    "party_total_minor": 19500,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mndst-adm-program",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-13",
+      "end": "2027-03-15"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "place_id": "pl-museum-main",
+      "interest_tags": [
+        "museum",
+        "family_program"
+      ],
+      "interest_score": 2,
+      "session_local": "2027-03-13T09:30"
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-mnfc-meals",
+    "version": 1,
+    "provider": "meals-estimate",
+    "kind": "meals",
+    "title": "Family meals estimate, 1 day",
+    "party_total_minor": 9000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mnfc-meals",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2026-12-14",
+      "end": "2026-12-14"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {},
+    "source_id": "src-meals-fixture"
+  },
+  {
+    "id": "off-mnfc-transfer-subway",
+    "version": 1,
+    "provider": "transfer-fixture",
+    "kind": "transfers",
+    "title": "Subway fares within Manhattan, round trip",
+    "party_total_minor": 1200,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mnfc-transfer-subway",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2026-12-14",
+      "end": "2026-12-14"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {
+      "transfer_minutes": 30,
+      "mode": "subway"
+    },
+    "source_id": "src-transfer-fixture"
+  },
+  {
+    "id": "off-mnfc-adm-museum",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "admissions",
+    "title": "Meridian Museum timed entry 09:30, 3 tickets",
+    "party_total_minor": 7500,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-mnfc-adm-museum",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2026-12-14",
+      "end": "2026-12-14"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {
+      "place_id": "pl-museum-main",
+      "interest_tags": [
+        "museum"
+      ],
+      "interest_score": 1,
+      "session_local": "2026-12-14T09:30"
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-bktp-meals",
+    "version": 1,
+    "provider": "meals-estimate",
+    "kind": "meals",
+    "title": "Family meals estimate, 1 day",
+    "party_total_minor": 9000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bktp-meals",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-05-22",
+      "end": "2027-05-22"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {},
+    "source_id": "src-meals-fixture"
+  },
+  {
+    "id": "off-bktp-transfer-subway",
+    "version": 1,
+    "provider": "transfer-fixture",
+    "kind": "transfers",
+    "title": "Subway fares Manhattan-Coney shore, round trip",
+    "party_total_minor": 2400,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bktp-transfer-subway",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-05-22",
+      "end": "2027-05-22"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {
+      "transfer_minutes": 110,
+      "mode": "subway"
+    },
+    "source_id": "src-transfer-fixture"
+  },
+  {
+    "id": "off-bktp-adm-wonder",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "admissions",
+    "title": "Boardwalk Wonder Park ride pass, 3 riders",
+    "party_total_minor": 12000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bktp-adm-wonder",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-05-22",
+      "end": "2027-05-22"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {
+      "place_id": "pl-bk-wonder-park",
+      "interest_tags": [
+        "theme_park",
+        "outdoor"
+      ],
+      "interest_score": 1
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-bksc-meals",
+    "version": 1,
+    "provider": "meals-estimate",
+    "kind": "meals",
+    "title": "Family meals estimate, 1 day",
+    "party_total_minor": 9000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bksc-meals",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-20",
+      "end": "2027-03-20"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {},
+    "source_id": "src-meals-fixture"
+  },
+  {
+    "id": "off-bksc-transfer-subway",
+    "version": 1,
+    "provider": "transfer-fixture",
+    "kind": "transfers",
+    "title": "Subway fares Manhattan-Coney shore, round trip",
+    "party_total_minor": 2400,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bksc-transfer-subway",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-20",
+      "end": "2027-03-20"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {
+      "transfer_minutes": 110,
+      "mode": "subway"
+    },
+    "source_id": "src-transfer-fixture"
+  },
+  {
+    "id": "off-bksc-adm-wonder",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "admissions",
+    "title": "Boardwalk Wonder Park ride pass, 3 riders (reseller listing)",
+    "party_total_minor": 12000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bksc-adm-wonder",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-20",
+      "end": "2027-03-20"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 0
+    },
+    "attributes": {
+      "place_id": "pl-bk-wonder-park",
+      "interest_tags": [
+        "theme_park",
+        "outdoor"
+      ],
+      "interest_score": 1
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-qnex-air",
+    "version": 1,
+    "provider": "flight-fixture",
+    "kind": "transport",
+    "title": "Skylark Air Main BOS-JFK round trip, 3 travelers, bags included",
+    "party_total_minor": 45000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-qnex-air",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-26",
+      "end": "2027-03-28"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "origin": "BOS",
+      "airport": "JFK",
+      "depart_local": "2027-03-26T07:30",
+      "arrive_local": "2027-03-26T09:00",
+      "return_depart_local": "2027-03-28T17:00",
+      "return_arrive_local": "2027-03-28T18:20",
+      "bags_included": 3,
+      "fare_class": "main"
+    },
+    "source_id": "src-flight-fixture"
+  },
+  {
+    "id": "off-qnex-hotel-promo",
+    "version": 1,
+    "provider": "hotel-fixture",
+    "kind": "lodging",
+    "title": "Flushing Garden Inn, family room promo, 2 nights",
+    "party_total_minor": 36000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-10T15:00:00Z",
+    "expires_at": "2026-12-12T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-qnex-hotel-promo",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-26",
+      "end": "2027-03-28"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "refundable": null,
+      "comfort": 3,
+      "place_id": "pl-qn-inn",
+      "max_occupancy": 4,
+      "nights": 2,
+      "expired_fixture": true
+    },
+    "source_id": "src-hotel-fixture"
+  },
+  {
+    "id": "off-qnex-hotel",
+    "version": 1,
+    "provider": "hotel-fixture",
+    "kind": "lodging",
+    "title": "Flushing Garden Inn, family room, 2 nights",
+    "party_total_minor": 42000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-qnex-hotel",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-26",
+      "end": "2027-03-28"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "refundable": null,
+      "comfort": 3,
+      "place_id": "pl-qn-inn",
+      "max_occupancy": 4,
+      "nights": 2
+    },
+    "source_id": "src-hotel-fixture"
+  },
+  {
+    "id": "off-qnex-meals",
+    "version": 1,
+    "provider": "meals-estimate",
+    "kind": "meals",
+    "title": "Family meals estimate, 3 days",
+    "party_total_minor": 19500,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-qnex-meals",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-26",
+      "end": "2027-03-28"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "basis": "2 adults x 3 days x 25.00 + 1 child x 3 days x 15.00"
+    },
+    "source_id": "src-meals-fixture"
+  },
+  {
+    "id": "off-qnex-transfer-subway",
+    "version": 1,
+    "provider": "transfer-fixture",
+    "kind": "transfers",
+    "title": "Airport transfers by subway and bus, round trip",
+    "party_total_minor": 5000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-qnex-transfer-subway",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-26",
+      "end": "2027-03-28"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "transfer_minutes": 80,
+      "mode": "subway",
+      "route_ids": [
+        "rt-jfk-inn-subway",
+        "rt-inn-jfk-subway"
+      ]
+    },
+    "source_id": "src-transfer-fixture"
+  },
+  {
+    "id": "off-qnex-adm-science",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "admissions",
+    "title": "Queens Hall of Wonders, 3 tickets",
+    "party_total_minor": 6000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-qnex-adm-science",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-03-26",
+      "end": "2027-03-28"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "place_id": "pl-qn-science",
+      "interest_tags": [
+        "museum",
+        "science"
+      ],
+      "interest_score": 1
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-bxmd-air",
+    "version": 1,
+    "provider": "flight-fixture",
+    "kind": "transport",
+    "title": "Skylark Air BOS-LGA round trip, 3 travelers",
+    "party_total_minor": 47000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bxmd-air",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-04-24",
+      "end": "2027-04-25"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "origin": "BOS",
+      "airport": "LGA",
+      "depart_local": "2027-04-24T07:00",
+      "arrive_local": "2027-04-24T08:15",
+      "return_depart_local": "2027-04-25T17:00",
+      "return_arrive_local": "2027-04-25T18:15",
+      "bags_included": 3
+    },
+    "source_id": "src-flight-fixture"
+  },
+  {
+    "id": "off-bxmd-hotel",
+    "version": 1,
+    "provider": "hotel-fixture",
+    "kind": "lodging",
+    "title": "Harbor Lantern Hotel, standard rate, 1 night incl. fees",
+    "party_total_minor": 27000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bxmd-hotel",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-04-24",
+      "end": "2027-04-25"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "refundable": null,
+      "comfort": 3,
+      "place_id": "pl-hotel-midtown",
+      "max_occupancy": 3,
+      "rate_class": "standard",
+      "nights": 1
+    },
+    "source_id": "src-hotel-fixture"
+  },
+  {
+    "id": "off-bxmd-meals",
+    "version": 1,
+    "provider": "meals-estimate",
+    "kind": "meals",
+    "title": "Family meals estimate, 2 days",
+    "party_total_minor": 15000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bxmd-meals",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-04-24",
+      "end": "2027-04-25"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {},
+    "source_id": "src-meals-fixture"
+  },
+  {
+    "id": "off-bxmd-transfer-car",
+    "version": 1,
+    "provider": "transfer-fixture",
+    "kind": "transfers",
+    "title": "Metro Shuttle private car LGA, round trip",
+    "party_total_minor": 9000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bxmd-transfer-car",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-04-24",
+      "end": "2027-04-25"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "transfer_minutes": 50,
+      "mode": "car",
+      "route_ids": [
+        "rt-lga-hotel-car",
+        "rt-hotel-lga-car"
+      ]
+    },
+    "source_id": "src-transfer-fixture"
+  },
+  {
+    "id": "off-bxmd-adm-wildlife",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "admissions",
+    "title": "Northwood Wildlife Park timed entry 10:00 (Sunday), 3 tickets",
+    "party_total_minor": 11400,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bxmd-adm-wildlife",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-04-24",
+      "end": "2027-04-25"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "place_id": "pl-bx-wildlife",
+      "interest_tags": [
+        "outdoor",
+        "animals",
+        "family"
+      ],
+      "interest_score": 2,
+      "session_local": "2027-04-25T10:00"
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-bxmd-fee-wildlife",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "mandatory_fee",
+    "title": "Northwood Wildlife Park reservation fee",
+    "party_total_minor": 600,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bxmd-fee-wildlife",
+    "included_in_cash": true,
+    "parent_offer_id": "off-bxmd-adm-wildlife",
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-04-24",
+      "end": "2027-04-25"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "basis": "per booking"
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-bxmd-adm-orchid",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "admissions",
+    "title": "Botanic Hall Orchid Show, Sunday 11:00 entry, 3 tickets",
+    "party_total_minor": 7500,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-bxmd-adm-orchid",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-04-24",
+      "end": "2027-04-25"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "place_id": "pl-bx-orchid-show",
+      "interest_tags": [
+        "occasion",
+        "garden"
+      ],
+      "interest_score": 1,
+      "session_local": "2027-04-25T11:00"
+    },
+    "source_id": "src-venue-fixture"
+  },
+  {
+    "id": "off-sihz-air",
+    "version": 1,
+    "provider": "flight-fixture",
+    "kind": "transport",
+    "title": "Skylark Air BOS-JFK round trip, 3 travelers",
+    "party_total_minor": 45000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-sihz-air",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-06-29",
+      "end": "2027-06-30"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "origin": "BOS",
+      "airport": "JFK",
+      "depart_local": "2027-06-29T07:00",
+      "arrive_local": "2027-06-29T08:30",
+      "return_depart_local": "2027-06-30T18:00",
+      "return_arrive_local": "2027-06-30T19:20",
+      "bags_included": 3
+    },
+    "source_id": "src-flight-fixture"
+  },
+  {
+    "id": "off-sihz-hotel",
+    "version": 1,
+    "provider": "hotel-fixture",
+    "kind": "lodging",
+    "title": "Harbor Lantern Hotel, standard rate, 1 night incl. fees",
+    "party_total_minor": 29000,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-sihz-hotel",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-06-29",
+      "end": "2027-06-30"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "refundable": null,
+      "comfort": 3,
+      "place_id": "pl-hotel-midtown",
+      "max_occupancy": 3,
+      "rate_class": "standard",
+      "nights": 1
+    },
+    "source_id": "src-hotel-fixture"
+  },
+  {
+    "id": "off-sihz-meals",
+    "version": 1,
+    "provider": "meals-estimate",
+    "kind": "meals",
+    "title": "Family meals estimate, 2 days",
+    "party_total_minor": 15000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-sihz-meals",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-06-29",
+      "end": "2027-06-30"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {},
+    "source_id": "src-meals-fixture"
+  },
+  {
+    "id": "off-sihz-transfer-subway",
+    "version": 1,
+    "provider": "transfer-fixture",
+    "kind": "transfers",
+    "title": "Airport transfers by subway and AirTrain, round trip",
+    "party_total_minor": 6000,
+    "currency": "USD",
+    "price_label": "estimate",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-16T22:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-sihz-transfer-subway",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-06-29",
+      "end": "2027-06-30"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "transfer_minutes": 90,
+      "mode": "subway",
+      "route_ids": [
+        "rt-jfk-hotel-subway",
+        "rt-hotel-jfk-subway"
+      ]
+    },
+    "source_id": "src-transfer-fixture"
+  },
+  {
+    "id": "off-sihz-adm-museum",
+    "version": 1,
+    "provider": "venue-fixture",
+    "kind": "admissions",
+    "title": "Snug Cove Maritime Museum, 3 tickets",
+    "party_total_minor": 3600,
+    "currency": "USD",
+    "price_label": "quote",
+    "checked_at": "2026-12-13T19:45:00Z",
+    "expires_at": "2026-12-20T04:59:00Z",
+    "local_zone": "America/New_York",
+    "supplier_url": "https://suppliers.example/offers/off-sihz-adm-museum",
+    "included_in_cash": true,
+    "parent_offer_id": null,
+    "terms_version_id": null,
+    "dates": {
+      "start": "2027-06-29",
+      "end": "2027-06-30"
+    },
+    "party": {
+      "adults": 2,
+      "children": 1,
+      "rooms": 1
+    },
+    "attributes": {
+      "place_id": "pl-si-museum",
+      "interest_tags": [
+        "museum"
+      ],
+      "interest_score": 1
+    },
+    "source_id": "src-venue-fixture"
+  }
+]

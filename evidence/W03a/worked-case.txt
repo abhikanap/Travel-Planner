@@ -1,0 +1,65 @@
+## cargo run -p tp-domain --example worked_case -- fixtures/nyc/v1
+Catalog: fixtures/nyc/v1
+Cap: USD 1,200.00  (clock 2026-12-13T15:00:00-05:00, today 2026-12-13)
+label                  cash_minor  holds_minor  offers
+value                       99500            0  off-air-bos-jfk, off-hotel-std, off-meals-family, off-transfer-subway, off-adm-museum
+balanced                   102500            0  off-air-bos-jfk, off-hotel-std, off-meals-family, off-transfer-car, off-adm-museum
+flexible_comfort           105500        10000  off-air-bos-jfk, off-hotel-flex, off-meals-family, off-transfer-subway, off-adm-museum, off-hold-flex
+interest_led               111500            0  off-air-bos-jfk, off-hotel-std, off-meals-family, off-transfer-subway, off-adm-museum-program
+
+Day rows for value (variant 0eaac55a-5010-870f-97c9-0b6a521dbbdc):
+  2027-01-16 · Manhattan
+    06:00–07:30    90 min  travel  Travel leg · Skylark Air BOS-JFK round trip, 3 travelers
+    07:30–08:15    45 min  travel  Travel leg · Airport transfers by subway and AirTrain, round trip from JFK
+    09:30–10:30    60 min  visit   Meridian Museum of Natural Wonders (fictional) visit within its reserved window
+    10:30–10:45    15 min  buffer  Buffer · walk to station and allow for delay
+    10:45–11:05    20 min  travel  Travel leg · train to Green Lantern Kitchen (fictional)
+    11:05–11:50    45 min  meal    Vegetarian lunch · Green Lantern Kitchen (fictional)
+    11:50–12:20    30 min  rest    Unscheduled rest · Quiet Court Garden Plaza (fictional)
+  2027-01-17 · Manhattan
+    10:00–10:45    45 min  visit   Meridian Museum Annex (fictional) visit
+    15:15–16:00    45 min  travel  Travel leg · Airport transfers by subway and AirTrain, round trip to JFK
+    16:00–18:00   120 min  buffer  Buffer · airport check-in and security
+
+Catalog: fixtures/nyc/v1
+Cap: USD 1,000.00  (clock 2026-12-13T15:00:00-05:00, today 2026-12-13)
+label                  cash_minor  holds_minor  offers
+value                       99500            0  off-air-bos-jfk, off-hotel-std, off-meals-family, off-transfer-subway, off-adm-museum
+balanced                 over_cap            -  The cheapest Balanced plan costs USD 1,025.00, above the USD 1,000.00 cap.
+flexible_comfort         over_cap            -  The cheapest Flexible/Comfort plan costs USD 1,055.00, above the USD 1,000.00 cap.
+interest_led             over_cap            -  The cheapest Interest-led plan costs USD 1,025.00, above the USD 1,000.00 cap.
+
+## cargo run -p tp-domain --example worked_case   (in-code testkit catalog)
+Catalog: in-code testkit::worked_catalog()
+Cap: USD 1,200.00  (clock 2026-12-13T15:00:00-05:00, today 2026-12-13)
+label                  cash_minor  holds_minor  offers
+value                       99500            0  off-air-bos-jfk, off-hotel-std, off-meals-family, off-transfer-subway, off-adm-museum
+balanced                   102500            0  off-air-bos-jfk, off-hotel-std, off-meals-family, off-transfer-car, off-adm-museum
+flexible_comfort           105500        10000  off-air-bos-jfk, off-hotel-flex, off-meals-family, off-transfer-subway, off-adm-museum, off-hold-flex
+interest_led               111500            0  off-air-bos-jfk, off-hotel-std, off-meals-family, off-transfer-subway, off-adm-museum-program
+
+Day rows for value (variant 0eaac55a-5010-870f-97c9-0b6a521dbbdc):
+  2027-01-16 · Manhattan
+    06:00–07:30    90 min  travel  Travel leg · Round-trip flight BOS–JFK
+    07:30–08:15    45 min  travel  Travel leg · Subway and AirTrain transfers from JFK
+    09:30–10:30    60 min  visit   Main Museum visit within its reserved window
+    10:30–10:45    15 min  buffer  Buffer · walk to station and allow for delay
+    10:45–11:05    20 min  travel  Travel leg · train to Green Table
+    11:05–11:50    45 min  meal    Vegetarian lunch · Green Table
+    11:50–12:20    30 min  rest    Unscheduled rest · Quiet Court Plaza
+    12:20–12:35    15 min  buffer  Buffer · walk to next stop and allow for delay
+    12:35–12:45    10 min  travel  Travel leg · walk to Riverside Walk
+    12:45–13:45    60 min  visit   Riverside Walk visit
+  2027-01-17 · Manhattan
+    10:00–10:45    45 min  visit   Museum Annex visit
+    15:15–16:00    45 min  travel  Travel leg · Subway and AirTrain transfers to JFK
+    16:00–18:00   120 min  buffer  Buffer · airport check-in and security
+
+Catalog: in-code testkit::worked_catalog()
+Cap: USD 1,000.00  (clock 2026-12-13T15:00:00-05:00, today 2026-12-13)
+label                  cash_minor  holds_minor  offers
+value                       99500            0  off-air-bos-jfk, off-hotel-std, off-meals-family, off-transfer-subway, off-adm-museum
+balanced                 over_cap            -  The cheapest Balanced plan costs USD 1,025.00, above the USD 1,000.00 cap.
+flexible_comfort         over_cap            -  The cheapest Flexible/Comfort plan costs USD 1,055.00, above the USD 1,000.00 cap.
+interest_led             over_cap            -  The cheapest Interest-led plan costs USD 1,025.00, above the USD 1,000.00 cap.
+

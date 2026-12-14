@@ -1,0 +1,12 @@
+case_id: gold-bk-veg-dinner
+split: gold-candidate
+requirements: [TP-02]
+clock: "2026-12-13T15:00:00-05:00"
+dataset: nyc-offers/v1
+mode: plan
+borough: Brooklyn
+source: fixtures/nyc/v1/scenarios/brooklyn.json case gold-bk-veg-dinner
+input_ref: scenario:brooklyn/gold-bk-veg-dinner
+expect:
+  feasible: false
+  blocking: {reason_code: required_evidence_missing, ref_ids: [pl-bk-hearth]}

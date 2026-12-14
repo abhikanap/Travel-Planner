@@ -1,0 +1,31 @@
+{
+  "destination": "nyc",
+  "origin": "BOS",
+  "local_only": false,
+  "dates": {
+    "earliest": "2027-02-01",
+    "latest": "2027-02-28",
+    "days": 2
+  },
+  "party": {
+    "adults": 2,
+    "child_age_bands": [
+      "6-12"
+    ],
+    "rooms": 1
+  },
+  "budget": {
+    "currency": "USD",
+    "minor": 120000
+  },
+  "required": [
+    "vegetarian_lunch"
+  ],
+  "preferred": [
+    "museum",
+    "slow_pace"
+  ],
+  "interests": [
+    "museum"
+  ]
+}

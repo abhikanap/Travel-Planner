@@ -1,0 +1,39 @@
+Using CPython 3.13.18
+Creating virtual environment at: .venv
+Installed 18 packages in 86ms
+PASS  gold-bk-seasonal-closed            plan            3209.2 ms
+PASS  gold-bk-theme-park                 plan            3333.6 ms
+PASS  gold-bk-veg-dinner-preferred       plan            3296.4 ms
+PASS  gold-bk-veg-dinner                 plan            3398.0 ms
+PASS  gold-bk-veg-lunch                  plan            3277.7 ms
+PASS  gold-bx-cap-fee                    plan            3369.5 ms
+PASS  gold-bx-family                     plan            3367.9 ms
+PASS  gold-bx-step-free                  plan            3352.2 ms
+PASS  gold-bx-veg-lunch                  plan            3368.8 ms
+PASS  gold-bx-weekend                    plan            3275.5 ms
+PASS  gold-mn-dst-flex                   plan            3382.3 ms
+PASS  gold-mn-forecast-advisory          plan            3277.3 ms
+PASS  gold-mn-last-entry                 plan            3401.6 ms
+XFAIL gold-mn-theater                    plan            3299.1 ms  feasible, cash_total.value, cash_total.balanced, labels, missing_label.flexible_comfort, missing_label.interest_led, value_offer_ids
+PASS  gold-qn-bags-cap                   plan            3402.6 ms
+PASS  gold-qn-bags                       plan            3394.4 ms
+PASS  gold-qn-expired-quote              plan            3312.7 ms
+PASS  gold-qn-party-mismatch             plan            3312.1 ms
+PASS  gold-qn-rooms-reject               reject             2.0 ms
+PASS  gold-qn-saver-conflict             policy          3400.5 ms
+PASS  gold-si-ferry-buffer               plan            3340.2 ms
+PASS  gold-si-flex-dates                 plan            3398.3 ms
+PASS  gold-si-horizon-edge               plan            3306.7 ms
+PASS  gold-si-museum                     plan            3423.4 ms
+XFAIL gold-si-step-free                  plan            3287.5 ms  missing_label.value
+
+gate hard_constraint_validity         PASS  0/20  0 violation(s) over 20 published variants and 24 event streams (incl. response-schema checks)
+gate feasible_classification_gold_candidate PASS (advisory)  21/21  21/21 gold-candidate cases classified as expected (non-xfail; errors count as wrong)
+gate policy_correctness               PASS  10/10  10/10 critical policy assertions correct; 0 unsupported answer(s) overall
+gate citation_linkage                 PASS  2/2  2/2 supported answers cite an existing clause of the offer (section, verbatim quote, cutoff)
+gate comparable_cheapest              PASS (advisory)  13/13  value variant total equals the oracle's enumerated minimum
+gate no_runner_errors                 PASS  0/25  no setup/timeout errors in non-xfail cases
+gate required_cases_present           PASS  25/25  all required cases present
+
+cases {'pass': 23, 'xfail': 2}  report: evidence/W04e2/eval-gold/report.json  summary: evidence/W04e2/eval-gold/summary.md
+exit 0

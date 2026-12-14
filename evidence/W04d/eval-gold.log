@@ -1,0 +1,36 @@
+PASS  gold-bk-seasonal-closed            plan            3107.3 ms
+PASS  gold-bk-theme-park                 plan            3442.1 ms
+PASS  gold-bk-veg-dinner-preferred       plan            3298.4 ms
+PASS  gold-bk-veg-dinner                 plan            3412.2 ms
+XFAIL gold-bk-veg-lunch                  plan            3361.4 ms  feasible, cash_total.value, value_offer_ids
+PASS  gold-bx-cap-fee                    plan            3315.1 ms
+PASS  gold-bx-family                     plan            3408.1 ms
+XFAIL gold-bx-step-free                  plan            3346.8 ms  feasible
+PASS  gold-bx-veg-lunch                  plan            3319.6 ms
+XFAIL gold-bx-weekend                    plan            3427.7 ms  day_excerpt
+PASS  gold-mn-dst-flex                   plan            3344.0 ms
+PASS  gold-mn-forecast-advisory          plan            3358.8 ms
+PASS  gold-mn-last-entry                 plan            3322.6 ms
+XFAIL gold-mn-theater                    plan            3438.3 ms  feasible, cash_total.value, cash_total.balanced, labels, missing_label.flexible_comfort, missing_label.interest_led, value_offer_ids
+PASS  gold-qn-bags-cap                   plan            3288.5 ms
+PASS  gold-qn-bags                       plan            3362.7 ms
+PASS  gold-qn-expired-quote              plan            3438.4 ms
+PASS  gold-qn-party-mismatch             plan            3318.1 ms
+PASS  gold-qn-rooms-reject               reject             0.9 ms
+PASS  gold-qn-saver-conflict             policy          3451.1 ms
+XFAIL gold-si-ferry-buffer               plan            3345.2 ms  feasible
+XFAIL gold-si-flex-dates                 plan            3332.8 ms  cash_total.value, value_offer_ids
+PASS  gold-si-horizon-edge               plan            3456.3 ms
+PASS  gold-si-museum                     plan            3358.9 ms
+XFAIL gold-si-step-free                  plan            3329.0 ms  missing_label.value
+
+gate hard_constraint_validity         PASS  0/22  0 violation(s) over 22 published variants and 24 event streams (incl. response-schema checks)
+gate feasible_classification_gold_candidate PASS (advisory)  16/16  16/16 gold-candidate cases classified as expected (non-xfail; errors count as wrong)
+gate policy_correctness               PASS  10/10  10/10 critical policy assertions correct; 0 unsupported answer(s) overall
+gate citation_linkage                 PASS  2/2  2/2 supported answers cite an existing clause of the offer (section, verbatim quote, cutoff)
+gate comparable_cheapest              PASS (advisory)  14/14  value variant total equals the oracle's enumerated minimum
+gate no_runner_errors                 PASS  0/25  no setup/timeout errors in non-xfail cases
+gate required_cases_present           PASS  25/25  all required cases present
+
+cases {'pass': 18, 'xfail': 7}  report: evidence/W04d/eval-gold/report.json  summary: evidence/W04d/eval-gold/summary.md
+exit 0

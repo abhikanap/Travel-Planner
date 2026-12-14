@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-planner.example/contracts/schemas/trip-brief.schema.json",
+  "title": "TripBrief",
+  "description": "Request body of POST /api/v1/trips (TP-01, TP-02). Dates are either fixed {start,end} or flexible {earliest,latest,days}; a body carrying both shapes matches neither branch and is rejected (semantic code conflicting_dates). Horizon (D01), range order, origin and destination support are semantic checks done by the server (see contracts/validate.py check_brief).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["destination", "dates", "party", "budget"],
+  "properties": {
+    "destination": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Destination pack ID. Phase 1A supports only \"nyc\"; others return unsupported_destination."
+    },
+    "origin": {
+      "type": ["string", "null"],
+      "pattern": "^[A-Z]{3}$",
+      "description": "IATA airport or city code. Required unless local_only is true (missing_origin)."
+    },
+    "local_only": {
+      "type": "boolean",
+      "default": false,
+      "description": "Explicit Local-only trip: removes the origin requirement and transport legs."
+    },
+    "dates": {
+      "oneOf": [
+        { "$ref": "#/$defs/fixed_dates" },
+        { "$ref": "#/$defs/flexible_dates" }
+      ]
+    },
+    "party": { "$ref": "#/$defs/party" },
+    "budget": { "$ref": "#/$defs/budget" },
+    "required": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/condition" },
+      "description": "Conditions with priority Required. An unknown required fact excludes the item."
+    },
+    "preferred": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/condition" },
+      "description": "Conditions with priority Preferred. A miss appears as a trade-off."
+    },
+    "interests": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/condition" },
+      "description": "Ranked interests, most important first."
+    }
+  },
+  "$defs": {
+    "fixed_dates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "$ref": "common.schema.json#/$defs/local_date" },
+        "end": { "$ref": "common.schema.json#/$defs/local_date" }
+      },
+      "description": "Inclusive trip days in the destination's local calendar; arrival and departure days both count."
+    },
+    "flexible_dates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["earliest", "latest", "days"],
+      "properties": {
+        "earliest": { "$ref": "common.schema.json#/$defs/local_date" },
+        "latest": { "$ref": "common.schema.json#/$defs/local_date" },
+        "days": { "type": "integer", "minimum": 1, "maximum": 30 }
+      },
+      "description": "Window [earliest, latest] (inclusive) and trip length in days."
+    },
+    "party": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adults", "rooms"],
+      "properties": {
+        "adults": { "type": "integer", "minimum": 1, "maximum": 9 },
+        "child_age_bands": {
+          "type": "array",
+          "maxItems": 8,
+          "items": { "type": "string", "enum": ["0-1", "2-5", "6-12", "13-17"] },
+          "description": "One entry per child; order is irrelevant, count is preserved."
+        },
+        "rooms": { "type": "integer", "minimum": 0, "maximum": 9, "description": "0 only with local_only=true (semantic check)" }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "minor"],
+      "properties": {
+        "currency": { "$ref": "common.schema.json#/$defs/currency" },
+        "minor": { "type": "integer", "minimum": 1, "description": "Party-wide cash cap in minor units." }
+      }
+    },
+    "condition": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "maxLength": 64,
+      "examples": ["vegetarian_lunch", "step_free", "museum", "slow_pace", "pet_friendly"]
+    }
+  }
+}

@@ -1,0 +1,73 @@
+[22:43:23] project=tp-final base=http://127.0.0.1:8090/api/v1 stage_delay=4000ms lease=6000ms heartbeat=2000ms
+ Container tp-final-worker-1 Recreate 
+ Container tp-final-worker-1 Recreated 
+ Container tp-final-worker-1 Starting 
+ Container tp-final-worker-1 Started 
+ Container tp-final-worker-1 Waiting 
+ Container tp-final-worker-1 Healthy 
+[22:43:24] worker env: TP_HEARTBEAT_MS=2000 TP_LEASE_MS=6000 TP_STAGE_DELAY_MS=4000 
+[22:43:24] trip=6dc8ab5b-de51-4132-ba82-056706ba17c5 run=25a4780c-d3ab-42ff-914f-fcad2db24564 state=queued
+[22:43:33] before kill: state=running stage=eligibility attempt=1 last_event_seq=10
+[22:43:33] docker compose kill worker
+ Container tp-final-worker-1 Killing 
+ Container tp-final-worker-1 Killed 
+[22:43:34] worker container: exited exit=137 restarting=false
+[22:43:34] after kill: state=running stage=eligibility attempt=1 last_event_seq=10
+[22:43:34] docker compose start worker
+ Container tp-final-db-1 Waiting 
+ Container tp-final-db-1 Healthy 
+ Container tp-final-migrate-1 Starting 
+ Container tp-final-migrate-1 Started 
+ Container tp-final-migrate-1 Waiting 
+ Container tp-final-migrate-1 Exited 
+ Container tp-final-worker-1 Starting 
+ Container tp-final-worker-1 Started 
+[22:44:07] final: state=completed stage=publication attempt=2 last_event_seq=30 error_code=None
+  seq kind            stage           attempt outcome
+    1 run_queued      None                  0 None
+    2 stage_started   brief                 1 None
+    3 stage_finished  brief                 1 passed
+    4 stage_started   research              1 None
+    5 tool_finished   research              1 passed
+    6 tool_finished   research              1 passed
+    7 tool_finished   research              1 passed
+    8 tool_finished   research              1 passed
+    9 stage_finished  research              1 passed
+   10 stage_started   eligibility           1 None
+   11 stage_finished  eligibility           1 retrying
+   12 stage_started   brief                 2 None
+   13 stage_finished  brief                 2 passed
+   14 stage_started   research              2 None
+   15 tool_finished   research              2 passed
+   16 tool_finished   research              2 passed
+   17 tool_finished   research              2 passed
+   18 tool_finished   research              2 passed
+   19 stage_finished  research              2 passed
+   20 stage_started   eligibility           2 None
+   21 stage_finished  eligibility           2 passed
+   22 stage_started   scheduling            2 None
+   23 stage_finished  scheduling            2 passed
+   24 stage_started   model_proposal        2 None
+   25 stage_finished  model_proposal        2 passed
+   26 stage_started   validation            2 None
+   27 stage_finished  validation            2 passed
+   28 stage_started   publication           2 None
+   29 stage_finished  publication           2 passed
+   30 run_completed   None                  2 completed
+PASS gapless seqs from 1
+PASS exactly one run_completed
+PASS run_completed on attempt 2
+PASS attempt-2 events present
+PASS no terminal before the end
+[22:44:08] totals after recovery: 99500 / 102500 / 105500 / 111500  model=ok
+[22:44:08] worker log (recovery window):
+  2026-12-13T22:43:23.837035Z  INFO tp_worker::runner: worker started worker=compose-worker profile="fixture"
+  2026-12-13T22:43:24.856982Z  INFO tp_store::jobs: lease acquired run_id=25a4780c-d3ab-42ff-914f-fcad2db24564 attempt=1 worker_id="compose-worker"
+  2026-12-13T22:43:35.716425Z  INFO tp_worker::runner: worker started worker=compose-worker profile="fixture"
+  2026-12-13T22:43:39.308351Z  WARN tp_store::jobs: sweeper requeued expired lease run_id=25a4780c-d3ab-42ff-914f-fcad2db24564 attempt=1
+  2026-12-13T22:43:39.309310Z  INFO tp_worker::runner: sweeper requeued=1 failed=0
+  2026-12-13T22:43:39.311286Z  INFO tp_store::jobs: lease acquired run_id=25a4780c-d3ab-42ff-914f-fcad2db24564 attempt=2 worker_id="compose-worker"
+  2026-12-13T22:44:07.412825Z  INFO run{run_id=25a4780c-d3ab-42ff-914f-fcad2db24564 attempt=2 worker=compose-worker}: tp_worker::pipeline: published run_id=25a4780c-d3ab-42ff-914f-fcad2db24564 variants=4 model_outcome=ok
+  2026-12-13T22:44:07.412993Z  INFO run{run_id=25a4780c-d3ab-42ff-914f-fcad2db24564 attempt=2 worker=compose-worker}: tp_worker::runner: attempt finished end=Completed { variants: 4 }
+[22:44:08] PASS: run 25a4780c-d3ab-42ff-914f-fcad2db24564 recovered after SIGKILL; completed on attempt 2 with exactly one run_completed
+[22:44:08] restoring the worker with stack defaults

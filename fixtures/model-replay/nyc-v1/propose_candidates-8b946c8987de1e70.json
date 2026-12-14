@@ -1,0 +1,205 @@
+{
+  "task": "propose_candidates",
+  "schema_version": "v1",
+  "input_hash": "8b946c8987de1e708fee6a698ed238aa98a4da79edba72f5fe52bb266844ed7d",
+  "output": {
+    "abstain": false,
+    "ranking": {
+      "balanced": "cand-2ff92f33df95",
+      "flexible_comfort": "cand-7b40a00fa6f9",
+      "interest_led": "cand-b12117f6d6b0",
+      "value": "cand-3b557aeb5080"
+    },
+    "rationale": {
+      "balanced": "Its 102500 cents and 40 transfer minutes give the lowest available score of 1065.",
+      "flexible_comfort": "It is refundable and has the lowest available eligible cash total of 105500 cents.",
+      "interest_led": "It has the highest interest score of 2 and the lowest available cash total among those candidates, 111500 cents.",
+      "value": "At 99500 cents, it has the lowest eligible cash total."
+    }
+  },
+  "model_id": "gpt-6-sol",
+  "input": {
+    "candidates": [
+      {
+        "candidate_id": "cand-133648e15711",
+        "cash_total_minor": 120500,
+        "interest_score": 2,
+        "label_pool": [],
+        "offer_ids": [
+          "off-adm-museum-program",
+          "off-air-bos-jfk",
+          "off-hotel-flex",
+          "off-meals-family",
+          "off-transfer-car"
+        ],
+        "refundable": true,
+        "transfer_minutes": 40
+      },
+      {
+        "candidate_id": "cand-2ff92f33df95",
+        "cash_total_minor": 102500,
+        "interest_score": 1,
+        "label_pool": [
+          "value",
+          "balanced",
+          "interest_led"
+        ],
+        "offer_ids": [
+          "off-adm-museum",
+          "off-air-bos-jfk",
+          "off-hotel-std",
+          "off-meals-family",
+          "off-transfer-car"
+        ],
+        "refundable": null,
+        "transfer_minutes": 40
+      },
+      {
+        "candidate_id": "cand-393614fbca23",
+        "cash_total_minor": 117500,
+        "interest_score": 2,
+        "label_pool": [
+          "value",
+          "balanced",
+          "flexible_comfort",
+          "interest_led"
+        ],
+        "offer_ids": [
+          "off-adm-museum-program",
+          "off-air-bos-jfk",
+          "off-hotel-flex",
+          "off-meals-family",
+          "off-transfer-subway"
+        ],
+        "refundable": true,
+        "transfer_minutes": 90
+      },
+      {
+        "candidate_id": "cand-3b557aeb5080",
+        "cash_total_minor": 99500,
+        "interest_score": 1,
+        "label_pool": [
+          "value",
+          "balanced",
+          "interest_led"
+        ],
+        "offer_ids": [
+          "off-adm-museum",
+          "off-air-bos-jfk",
+          "off-hotel-std",
+          "off-meals-family",
+          "off-transfer-subway"
+        ],
+        "refundable": null,
+        "transfer_minutes": 90
+      },
+      {
+        "candidate_id": "cand-3b61b542984b",
+        "cash_total_minor": 114500,
+        "interest_score": 2,
+        "label_pool": [
+          "value",
+          "balanced",
+          "interest_led"
+        ],
+        "offer_ids": [
+          "off-adm-museum-program",
+          "off-air-bos-jfk",
+          "off-hotel-std",
+          "off-meals-family",
+          "off-transfer-car"
+        ],
+        "refundable": null,
+        "transfer_minutes": 40
+      },
+      {
+        "candidate_id": "cand-7b40a00fa6f9",
+        "cash_total_minor": 105500,
+        "interest_score": 1,
+        "label_pool": [
+          "value",
+          "balanced",
+          "flexible_comfort",
+          "interest_led"
+        ],
+        "offer_ids": [
+          "off-adm-museum",
+          "off-air-bos-jfk",
+          "off-hotel-flex",
+          "off-meals-family",
+          "off-transfer-subway"
+        ],
+        "refundable": true,
+        "transfer_minutes": 90
+      },
+      {
+        "candidate_id": "cand-b12117f6d6b0",
+        "cash_total_minor": 111500,
+        "interest_score": 2,
+        "label_pool": [
+          "value",
+          "balanced",
+          "interest_led"
+        ],
+        "offer_ids": [
+          "off-adm-museum-program",
+          "off-air-bos-jfk",
+          "off-hotel-std",
+          "off-meals-family",
+          "off-transfer-subway"
+        ],
+        "refundable": null,
+        "transfer_minutes": 90
+      },
+      {
+        "candidate_id": "cand-ce0c9eff4d02",
+        "cash_total_minor": 108500,
+        "interest_score": 1,
+        "label_pool": [
+          "value",
+          "balanced",
+          "flexible_comfort",
+          "interest_led"
+        ],
+        "offer_ids": [
+          "off-adm-museum",
+          "off-air-bos-jfk",
+          "off-hotel-flex",
+          "off-meals-family",
+          "off-transfer-car"
+        ],
+        "refundable": true,
+        "transfer_minutes": 40
+      }
+    ],
+    "party": {
+      "budget_minor": 120000,
+      "currency": "USD",
+      "dates": {
+        "end": "2027-01-17",
+        "start": "2027-01-16"
+      },
+      "destination": "nyc",
+      "interests": [
+        "museum"
+      ],
+      "party": {
+        "adults": 2,
+        "child_age_bands": [
+          "6-12"
+        ],
+        "rooms": 1
+      },
+      "preferred": [
+        "museum",
+        "slow_pace"
+      ],
+      "required": [
+        "vegetarian_lunch"
+      ]
+    }
+  },
+  "provider": "local-codex",
+  "latency_ms": 11556,
+  "recorded_at": "2026-12-13T21:43:55Z"
+}

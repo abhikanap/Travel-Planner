@@ -1,0 +1,22 @@
+XFAIL gold-bk-veg-dinner                 plan             560.3 ms  feasible  [1 hard]
+        hard required_condition_violated variants[0].days: vegetarian_dinner required but no dinner row is scheduled
+XFAIL gold-bk-veg-lunch                  plan             660.3 ms  feasible, cash_total.value, value_offer_ids
+PASS  gold-bx-family                     plan             563.6 ms
+XFAIL gold-bx-step-free                  plan             556.0 ms  feasible
+PASS  gold-mn-last-entry                 plan             555.6 ms
+PASS  gold-qn-bags-cap                   plan             674.5 ms
+PASS  gold-qn-bags                       plan             460.2 ms
+PASS  gold-qn-saver-conflict             policy           692.5 ms
+XFAIL gold-si-ferry-buffer               plan             447.9 ms  feasible
+PASS  gold-si-museum                     plan             558.0 ms
+
+gate hard_constraint_validity         FAIL  1/9  1 violation(s) over 9 published variants and 10 event streams (incl. response-schema checks)
+gate feasible_classification_gold_candidate PASS (advisory)  5/5  5/5 gold-candidate cases classified as expected (non-xfail; errors count as wrong)
+gate policy_correctness               PASS  2/2  2/2 critical policy assertions correct; 0 unsupported answer(s) overall
+gate citation_linkage                 PASS  0/0  0/0 supported answers cite an existing clause of the offer (section, verbatim quote, cutoff)
+gate comparable_cheapest              PASS (advisory)  7/7  value variant total equals the oracle's enumerated minimum
+gate no_runner_errors                 PASS  0/10  no setup/timeout errors in non-xfail cases
+gate required_cases_present           PASS  10/10  all required cases present
+
+cases {'xfail': 4, 'pass': 6}  report: evidence/W06a/run-fixture-gold-candidate/report.json  summary: evidence/W06a/run-fixture-gold-candidate/summary.md
+exit 1 (mandatory failed: ['hard_constraint_validity'])

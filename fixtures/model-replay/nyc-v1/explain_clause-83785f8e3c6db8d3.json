@@ -1,0 +1,27 @@
+{
+  "task": "explain_clause",
+  "schema_version": "v1",
+  "input_hash": "83785f8e3c6db8d3343cb9c75865d668f9391800ed79959a0dfe2b2ba15276ef",
+  "output": {
+    "clause_ids": [
+      "cl-hotel-flex-cancel"
+    ],
+    "explanation": "Yes. The clause says, “Cancel before January 15 at 18:00 New York time for a full refund,” and 17:59 is before that cutoff.",
+    "status": "supported"
+  },
+  "model_id": "gpt-6-sol",
+  "input": {
+    "clause": {
+      "id": "cl-hotel-flex-cancel",
+      "section": "Cancellation · refundable room",
+      "text": "Cancel before January 15 at 18:00 New York time for a full refund. From 18:00, the one-night charge is retained."
+    },
+    "question": "If we cancel the refundable room now, do we get a full refund?",
+    "scenario_time_local": "2027-01-15T17:59"
+  },
+  "provider": "local-codex",
+  "codex_version": "codex-cli 0.160.0",
+  "prompt_digest": "e4412cb427f2c85f57d593d1409af6b37b097ff94669465caaf54ddd557bd8ff",
+  "latency_ms": 4786,
+  "recorded_at": "2026-12-13T21:28:10Z"
+}

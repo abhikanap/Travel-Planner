@@ -1,0 +1,23 @@
+warning: `VIRTUAL_ENV=<workspace>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+PASS  dev-conflicting-dates              reject             1.7 ms
+PASS  dev-family-cap-1000                plan            3477.8 ms
+PASS  dev-family-cutoff                  plan            3428.6 ms
+PASS  dev-family-exactly-at-cap          plan            3275.7 ms
+PASS  dev-family-step-free               plan            3365.2 ms
+PASS  dev-family-weekend                 plan            3448.3 ms
+PASS  dev-horizon-reject                 reject             1.6 ms
+PASS  dev-idempotency                    idempotency     3336.5 ms
+PASS  dev-select-reload                  select_reload   3444.4 ms
+latency dev-family-cutoff: n=20 median=3397.1 ms p95=3423.6 ms errors=0
+
+gate hard_constraint_validity         PASS  0/18  0 violation(s) over 18 published variants and 7 event streams (incl. response-schema checks)
+gate feasible_classification          PASS  6/6  6/6 dev cases classified as expected (non-xfail; errors count as wrong)
+gate policy_correctness               PASS  6/6  6/6 critical policy assertions correct; 0 unsupported answer(s) overall
+gate citation_linkage                 PASS  2/2  2/2 supported answers cite an existing clause of the offer (section, verbatim quote, cutoff)
+gate comparable_cheapest              PASS (advisory)  6/6  value variant total equals the oracle's enumerated minimum
+gate no_runner_errors                 PASS  0/9  no setup/timeout errors in non-xfail cases
+gate required_cases_present           PASS  9/9  all required cases present
+gate latency_p95                      PASS (advisory)  3423/20  p95 3423.6 ms over 20 warm runs (median 3397.1 ms)
+
+cases {'pass': 9}  report: evidence/integration/final/eval-dev/report.json  summary: evidence/integration/final/eval-dev/summary.md
+exit 0

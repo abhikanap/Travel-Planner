@@ -1,0 +1,14 @@
+case_id: dev-select-reload
+split: dev
+requirements: [TP-05]
+clock: "2026-12-13T15:00:00-05:00"
+dataset: nyc-offers/v1
+mode: select_reload
+select_label: value
+source: specs/001 §3 selection rows; docs/evaluation.md TP-05 "Save each eligible label and reload"
+input_ref: family-weekend
+expect:
+  feasible: true
+  cash_totals_minor: {value: 99500}
+  selection_persists: true
+  stale_selection_rejected: true

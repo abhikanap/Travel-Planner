@@ -1,0 +1,12 @@
+case_id: gold-bx-step-free
+split: gold-candidate
+requirements: [TP-02, TP-04]
+clock: "2026-12-13T15:00:00-05:00"
+dataset: nyc-offers/v1
+mode: plan
+borough: Bronx
+source: fixtures/nyc/v1/scenarios/bronx.json case gold-bx-step-free
+input_ref: scenario:bronx/gold-bx-step-free
+expect:
+  feasible: false
+  blocking: {reason_code: accessible_leg_unavailable, ref_ids: [rt-hotel-bx-wildlife-accessible, pl-bx-wildlife]}

@@ -1,0 +1,169 @@
+docker compose -p tp-w04e1 up -d --build --wait && docker compose -p tp-w04e1 ps
+ Image travel-planner:tp-w04e1 Pulling 
+ Image travel-planner:tp-w04e1 Pulling 
+ Image travel-planner:tp-w04e1 Error pull access denied for travel-planner, repository does not exist or may require 'docker login': denied: requested access to the resource is denied
+ Image travel-planner:tp-w04e1 Error pull access denied for travel-planner, repository does not exist or may require 'docker login': denied: requested access to the resource is denied
+ Image travel-planner:tp-w04e1 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 693B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.75kB 0.0s done
+#2 DONE 0.1s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#3 DONE 0.4s
+
+#4 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#5 ...
+
+#6 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#6 DONE 0.3s
+
+#5 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#5 DONE 0.3s
+
+#7 [internal] load metadata for docker.io/library/rust:1-bookworm
+#7 DONE 0.3s
+
+#8 [internal] load .dockerignore
+#8 transferring context: 33B 0.1s
+#8 transferring context: 292B 0.3s done
+#8 DONE 0.4s
+
+#9 [rust-build 1/7] FROM docker.io/library/rust:1-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85
+#9 DONE 0.0s
+
+#10 [runtime 1/8] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#10 DONE 0.0s
+
+#11 [web-build 1/7] FROM docker.io/library/node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+#11 DONE 0.0s
+
+#12 [internal] load build context
+#12 transferring context: 1.17MB 4.5s
+#12 transferring context: 1.46MB 4.9s done
+#12 DONE 4.9s
+
+#13 [rust-build 2/7] WORKDIR /src
+#13 CACHED
+
+#14 [rust-build 3/7] COPY Cargo.toml Cargo.lock ./
+#14 CACHED
+
+#15 [rust-build 3/7] COPY Cargo.toml Cargo.lock ./
+#15 CACHED
+
+#16 [rust-build 4/7] COPY crates ./crates
+#16 DONE 0.3s
+
+#17 [rust-build 5/7] COPY migrations ./migrations
+#17 DONE 0.2s
+
+#18 [rust-build 6/7] COPY contracts/schemas ./contracts/schemas
+#18 DONE 0.2s
+
+#19 [rust-build 7/7] RUN --mount=type=cache,id=tp-cargo-registry,target=/usr/local/cargo/registry     --mount=type=cache,id=tp-cargo-git,target=/usr/local/cargo/git     --mount=type=cache,id=tp-target,target=/src/target     find crates migrations contracts -type f -exec touch {} +  && cargo build --release --locked --bin tp-api --bin tp-worker --bin tp-admin  && mkdir -p /out  && cp target/release/tp-api target/release/tp-worker target/release/tp-admin /out/
+#19 1.848     Blocking waiting for file lock on build directory
+#19 5.583    Compiling tp-store v0.1.0 (/src/crates/store)
+#19 5.585    Compiling tp-adapters v0.1.0 (/src/crates/adapters)
+#19 5.586    Compiling tp-domain v0.1.0 (/src/crates/domain)
+#19 ...
+
+#20 [runtime 2/8] RUN apt-get update  && apt-get install -y --no-install-recommends ca-certificates curl tini  && rm -rf /var/lib/apt/lists/*  && groupadd --system --gid 10001 tp  && useradd --system --uid 10001 --gid tp --home-dir /app --shell /usr/sbin/nologin tp
+#20 CACHED
+
+#21 [runtime 3/8] WORKDIR /app
+#21 CACHED
+
+#22 [web-build 7/7] RUN npm run build
+#22 CACHED
+
+#19 [rust-build 7/7] RUN --mount=type=cache,id=tp-cargo-registry,target=/usr/local/cargo/registry     --mount=type=cache,id=tp-cargo-git,target=/usr/local/cargo/git     --mount=type=cache,id=tp-target,target=/src/target     find crates migrations contracts -type f -exec touch {} +  && cargo build --release --locked --bin tp-api --bin tp-worker --bin tp-admin  && mkdir -p /out  && cp target/release/tp-api target/release/tp-worker target/release/tp-admin /out/
+#19 7.811    Compiling tp-worker v0.1.0 (/src/crates/worker)
+#19 7.811    Compiling tp-api v0.1.0 (/src/crates/api)
+#19 18.99     Finished `release` profile [optimized] target(s) in 17.46s
+#19 DONE 19.8s
+
+#23 [runtime 4/8] COPY --from=rust-build /out/ /usr/local/bin/
+#23 DONE 0.2s
+
+#24 [web-build 3/7] COPY apps/web/package.json apps/web/package-lock.json ./
+#24 CACHED
+
+#25 [web-build 4/7] RUN --mount=type=cache,id=tp-npm,target=/root/.npm npm ci --no-audit --no-fund
+#25 CACHED
+
+#26 [web-build 2/7] WORKDIR /src/apps/web
+#26 CACHED
+
+#27 [web-build 5/7] COPY contracts/examples /src/contracts/examples
+#27 CACHED
+
+#28 [web-build 7/7] RUN npm run build
+#28 CACHED
+
+#29 [web-build 6/7] COPY apps/web ./
+#29 CACHED
+
+#30 [runtime 5/8] COPY --from=web-build /src/apps/web/dist ./apps/web/dist
+#30 DONE 0.0s
+
+#31 [runtime 6/8] COPY fixtures ./fixtures
+#31 DONE 0.0s
+
+#32 [runtime 7/8] COPY registry ./registry
+#32 DONE 0.0s
+
+#33 [runtime 8/8] COPY migrations ./migrations
+#33 DONE 0.0s
+
+#34 exporting to image
+#34 exporting layers 0.1s done
+#34 writing image sha256:1212833ad260d54d2f51391744e54fdef5e0a0e6e12b3bdd0c1dfde9b69e86a2 done
+#34 naming to docker.io/library/travel-planner:tp-w04e1 done
+#34 DONE 0.1s
+
+#35 resolving provenance for metadata file
+#35 DONE 0.0s
+ Image travel-planner:tp-w04e1 Built 
+ Network tp-w04e1_default Creating 
+ Volume tp-w04e1_tp-db Creating 
+ Volume tp-w04e1_tp-db Created 
+ Network tp-w04e1_default Created 
+ Container tp-w04e1-db-1 Creating 
+ Container tp-w04e1-db-1 Created 
+ Container tp-w04e1-migrate-1 Creating 
+ Container tp-w04e1-migrate-1 Created 
+ Container tp-w04e1-worker-1 Creating 
+ Container tp-w04e1-api-1 Creating 
+ Container tp-w04e1-worker-1 Created 
+ Container tp-w04e1-api-1 Created 
+ Container tp-w04e1-db-1 Starting 
+ Container tp-w04e1-db-1 Started 
+ Container tp-w04e1-db-1 Waiting 
+ Container tp-w04e1-db-1 Healthy 
+ Container tp-w04e1-migrate-1 Starting 
+ Container tp-w04e1-migrate-1 Started 
+ Container tp-w04e1-migrate-1 Waiting 
+ Container tp-w04e1-migrate-1 Exited 
+ Container tp-w04e1-worker-1 Starting 
+ Container tp-w04e1-api-1 Starting 
+ Container tp-w04e1-worker-1 Started 
+ Container tp-w04e1-api-1 Started 
+ Container tp-w04e1-api-1 Waiting 
+ Container tp-w04e1-worker-1 Waiting 
+ Container tp-w04e1-db-1 Waiting 
+ Container tp-w04e1-migrate-1 Waiting 
+ Container tp-w04e1-migrate-1 Exited 
+ Container tp-w04e1-worker-1 Healthy 
+ Container tp-w04e1-db-1 Healthy 
+ Container tp-w04e1-api-1 Healthy 
+NAME                IMAGE                     COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+tp-w04e1-api-1      travel-planner:tp-w04e1   "/usr/bin/tini -- tp…"   api       5 seconds ago   Up 2 seconds (healthy)   127.0.0.1:8121->8080/tcp
+tp-w04e1-db-1       postgres:17-alpine        "docker-entrypoint.s…"   db        5 seconds ago   Up 5 seconds (healthy)   127.0.0.1:55481->5432/tcp
+tp-w04e1-worker-1   travel-planner:tp-w04e1   "/usr/bin/tini -- tp…"   worker    5 seconds ago   Up 2 seconds             8080/tcp

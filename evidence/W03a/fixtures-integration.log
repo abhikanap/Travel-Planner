@@ -1,0 +1,115 @@
+warning: unused workspace dependency `axum`
+  --> Cargo.toml:27:1
+   |
+27 | axum = "0.8"
+   | ^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `axum`
+warning: unused workspace dependency `futures`
+  --> Cargo.toml:26:1
+   |
+26 | futures = "0.3"
+   | ^^^^^^^
+   |
+help: consider removing the workspace dependency `futures`
+warning: unused workspace dependency `sqlx`
+  --> Cargo.toml:29:1
+   |
+29 | sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "uuid", "chrono", "json",...
+   | ^^^^
+   |
+help: consider removing the workspace dependency `sqlx`
+warning: unused workspace dependency `tokio`
+  --> Cargo.toml:24:1
+   |
+24 | tokio = { version = "1", features = ["full"] }
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `tokio`
+warning: unused workspace dependency `tokio-stream`
+  --> Cargo.toml:25:1
+   |
+25 | tokio-stream = "0.1"
+   | ^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tokio-stream`
+warning: unused workspace dependency `tower-http`
+  --> Cargo.toml:28:1
+   |
+28 | tower-http = { version = "0.6", features = ["trace", "fs", "cors"] }
+   | ^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tower-http`
+warning: unused workspace dependency `tp-adapters`
+  --> Cargo.toml:14:1
+   |
+14 | tp-adapters = { path = "crates/adapters" }
+   | ^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tp-adapters`
+warning: unused workspace dependency `tp-domain`
+  --> Cargo.toml:12:1
+   |
+12 | tp-domain = { path = "crates/domain" }
+   | ^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tp-domain`
+warning: unused workspace dependency `tp-store`
+  --> Cargo.toml:13:1
+   |
+13 | tp-store = { path = "crates/store" }
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `tp-store`
+warning: unused workspace dependency `tracing`
+  --> Cargo.toml:30:1
+   |
+30 | tracing = "0.1"
+   | ^^^^^^^
+   |
+help: consider removing the workspace dependency `tracing`
+warning: unused workspace dependency `tracing-subscriber`
+  --> Cargo.toml:31:1
+   |
+31 | tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+   | ^^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tracing-subscriber`
+warning: unused workspace dependency `uuid`
+  --> Cargo.toml:21:1
+   |
+21 | uuid = { version = "1", features = ["v4", "serde"] }
+   | ^^^^
+   |
+help: consider removing the workspace dependency `uuid`
+warning: workspace (manifest) generated 12 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running tests/fixtures.rs (target/debug/build/tp-domain/694466f45067184e/out/fixtures-694466f45067184e)
+
+running 3 tests
+test load_reports_missing_required_file ... ok
+loaded nyc-offers/v1: 36 offers, 25 places, 43 routes, 3 clauses, 16 sources, 1 revisions, 5 scenarios
+cap 120000 (base catalog): [(Value, 99500), (Balanced, 102500), (FlexibleComfort, 105500), (InterestLed, 111500)]
+cap 100000: variants [(Value, 99500)]; missing [(Balanced, OverCap), (FlexibleComfort, OverCap), (InterestLed, OverCap)]
+cap 120000 (with revisions, latest versions): [(Value, 99500), (Balanced, 102500), (FlexibleComfort, 107500), (InterestLed, 111500)]
+cap 120000 (with revisions, frozen clock): [(Value, 99500), (Balanced, 102500), (FlexibleComfort, 105500), (InterestLed, 111500)]
+step_free required: exclusions [Exclusion { item_id: "pl-bk-hearth", reason: "Vegetarian options unverified", reason_code: Some("required_evidence_missing") }, Exclusion { item_id: "pl-museum-annex", reason: "Step-free entry unverified", reason_code: Some("required_evidence_missing") }, Exclusion { item_id: "pl-qn-rink", reason: "No step-free entry", reason_code: Some("required_condition_unmet") }]
+policy flex 17:59: Supported Some(0) ["cl-hotel-flex-cancel"]
+policy flex 18:00: Supported Some(32000)
+policy std: Unknown Some("missing_terms")
+policy air saver (conflict group): Conflict Some("conflicting_terms") ["cl-air-saver-nonrefundable", "cl-air-saver-24h"]
+policy flex v2 18:00: Supported Some(32000) ["cl-hotel-flex-cancel-v2"]
+value day 1:
+  06:00-07:30 Travel Travel leg · Skylark Air BOS-JFK round trip, 3 travelers
+  07:30-08:15 Travel Travel leg · Airport transfers by subway and AirTrain, round trip from JFK
+  09:30-10:30 Visit Meridian Museum of Natural Wonders (fictional) visit within its reserved window
+  10:30-10:45 Buffer Buffer · walk to station and allow for delay
+  10:45-11:05 Travel Travel leg · train to Green Lantern Kitchen (fictional)
+  11:05-11:50 Meal Vegetarian lunch · Green Lantern Kitchen (fictional)
+  11:50-12:20 Rest Unscheduled rest · Quiet Court Garden Plaza (fictional)
+test real_fixtures_nyc_v1 ... ok
+test load_roundtrip_with_extra_fields ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

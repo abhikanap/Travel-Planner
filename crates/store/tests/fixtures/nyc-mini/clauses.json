@@ -1,0 +1,17 @@
+[
+ {
+  "id": "cl-hotel-flex-cancel",
+  "offer_id": "off-hotel-flex",
+  "offer_version": 1,
+  "source_version_id": "src-hotel-flex-terms",
+  "section": "Cancellation · refundable room",
+  "text": "Cancel before January 15 at 18:00 New York time for a full refund. From 18:00, the one-night charge is retained.",
+  "kind": "cancellation",
+  "cutoff_local": "2027-01-15T18:00",
+  "cutoff_zone": "America/New_York",
+  "penalty_before_minor": 0,
+  "penalty_after_minor": 32000,
+  "currency": "USD",
+  "conflict_group": null
+ }
+]

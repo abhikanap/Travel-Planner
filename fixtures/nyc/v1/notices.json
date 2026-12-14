@@ -1,0 +1,53 @@
+[
+  {
+    "id": "feed-nyc-alerts",
+    "type": "feed",
+    "name": "NYC area alerts (synthetic)",
+    "area": "New York City",
+    "issuer": "Synthetic NYC notice feed",
+    "status": "ok",
+    "last_attempt_at": "2026-12-13T19:50:00Z",
+    "last_success_at": "2026-12-13T19:50:00Z",
+    "source_id": "src-notices-fixture"
+  },
+  {
+    "id": "feed-harbor-ferry",
+    "type": "feed",
+    "name": "Harbor Ferry service notices (fictional)",
+    "area": "Upper New York Bay crossings",
+    "issuer": "Harbor Ferry (fictional)",
+    "status": "never_succeeded",
+    "last_attempt_at": "2026-12-13T19:50:00Z",
+    "last_success_at": null,
+    "display": "No successful check yet",
+    "source_id": "src-notices-fixture"
+  },
+  {
+    "id": "ntc-winter-weather-advisory",
+    "type": "notice",
+    "feed_id": "feed-nyc-alerts",
+    "area": "Manhattan; Brooklyn; Queens",
+    "issuer": "Synthetic NYC notice feed",
+    "headline": "Winter weather advisory: light snow and slick sidewalks (synthetic)",
+    "severity": "moderate",
+    "active_from": "2026-12-13T17:00:00Z",
+    "active_to": "2026-12-15T05:00:00Z",
+    "url": "https://suppliers.example/alerts/nyc/ntc-winter-weather-advisory",
+    "status": "active",
+    "source_id": "src-notices-fixture"
+  },
+  {
+    "id": "ntc-subway-weekend-work",
+    "type": "notice",
+    "feed_id": "feed-nyc-alerts",
+    "area": "Bronx",
+    "issuer": "Synthetic NYC notice feed",
+    "headline": "Weekend line work ended (synthetic)",
+    "severity": "minor",
+    "active_from": "2026-12-05T05:00:00Z",
+    "active_to": "2026-12-07T10:00:00Z",
+    "url": "https://suppliers.example/alerts/nyc/ntc-subway-weekend-work",
+    "status": "expired",
+    "source_id": "src-notices-fixture"
+  }
+]

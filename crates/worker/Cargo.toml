@@ -1,0 +1,30 @@
+[package]
+name = "tp-worker"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "tp_worker"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tp-worker"
+path = "src/main.rs"
+
+[dependencies]
+tp-store.workspace = true
+tp-adapters.workspace = true
+tp-domain.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+sqlx.workspace = true

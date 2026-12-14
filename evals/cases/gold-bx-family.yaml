@@ -1,0 +1,13 @@
+case_id: gold-bx-family
+split: gold-candidate
+requirements: [TP-03, TP-04]
+clock: "2026-12-13T15:00:00-05:00"
+dataset: nyc-offers/v1
+mode: plan
+borough: Bronx
+source: fixtures/nyc/v1/scenarios/bronx.json case gold-bx-family
+input_ref: scenario:bronx/gold-bx-family
+expect:
+  feasible: true
+  cash_totals_minor: {value: 22800}
+  value_offer_ids: [off-bx-meals, off-bx-transfer-subway, off-bx-adm-wildlife]

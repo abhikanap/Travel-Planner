@@ -1,0 +1,7 @@
+
+> travel-planner-docs@0.1.0 check-links
+> node scripts/check-links.mjs
+
+checked 116 source links in 11 files and 205 links in 11 built pages
+  - README.md: missing target LICENSE
+1 problem(s)

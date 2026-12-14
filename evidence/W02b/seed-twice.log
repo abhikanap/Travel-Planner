@@ -1,0 +1,63 @@
+# DATABASE_URL=postgres://tp:***@127.0.0.1:55411/travel_planner (public schema, freshly migrated)
+$ tp-admin seed crates/store/tests/fixtures/nyc-mini   # run 1
+{
+  "manifest_id": "nyc-offers/v1-test-mini",
+  "digest": "sha256:fd0b3d44d773f220adad2fe7f59f842a1c4a09ce0053b05f1dd388f4b08ab99e",
+  "records": {
+    "clauses.json": 1,
+    "offers.json": 9,
+    "places.json": 3,
+    "routes.json": 2,
+    "sources.json": 2
+  },
+  "counts": {
+    "clause": 1,
+    "offer": 9,
+    "place": 3,
+    "registry_release": 1,
+    "route_leg": 2,
+    "source_version": 2
+  }
+}
+$ psql row counts after run 1
+        t         | count 
+------------------+-------
+ source_version   |     2
+ place            |     3
+ route_leg        |     2
+ offer            |     9
+ clause           |     1
+ registry_release |     1
+(6 rows)
+
+$ tp-admin seed crates/store/tests/fixtures/nyc-mini   # run 2
+{
+  "manifest_id": "nyc-offers/v1-test-mini",
+  "digest": "sha256:fd0b3d44d773f220adad2fe7f59f842a1c4a09ce0053b05f1dd388f4b08ab99e",
+  "records": {
+    "clauses.json": 1,
+    "offers.json": 9,
+    "places.json": 3,
+    "routes.json": 2,
+    "sources.json": 2
+  },
+  "counts": {
+    "clause": 1,
+    "offer": 9,
+    "place": 3,
+    "registry_release": 1,
+    "route_leg": 2,
+    "source_version": 2
+  }
+}
+$ psql row counts after run 2
+        t         | count 
+------------------+-------
+ source_version   |     2
+ place            |     3
+ route_leg        |     2
+ offer            |     9
+ clause           |     1
+ registry_release |     1
+(6 rows)
+

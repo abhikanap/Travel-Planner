@@ -1,0 +1,14 @@
+{
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "seq": 14,
+  "version": 1,
+  "kind": "stage_finished",
+  "stage": "validation",
+  "attempt": 1,
+  "at": "2026-12-13T20:00:03Z",
+  "duration_ms": 118,
+  "outcome": "passed",
+  "counts": {
+    "feasible_variants": 4
+  }
+}

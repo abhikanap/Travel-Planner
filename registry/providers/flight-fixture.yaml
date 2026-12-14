@@ -1,0 +1,15 @@
+id: flight-fixture
+version: 1
+owner_packet: W02a
+capabilities: [search_fares, get_terms]
+mode: synthetic
+dataset: nyc-offers/v1
+currency: USD
+freshness: frozen_fixture_clock
+rights: project-authored
+allowed_domains: [suppliers.example]
+max_results: 8
+request_budget_per_run: 4
+timeout_ms: 2000
+offer_kinds: [transport, mandatory_fee]
+failure_codes: [unavailable, expired_quote, unknown_fee, unknown_baggage]

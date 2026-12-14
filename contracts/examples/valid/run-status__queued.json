@@ -1,0 +1,14 @@
+{
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "trip_id": "00000000-0000-4000-8000-000000000010",
+  "trip_revision": 1,
+  "state": "queued",
+  "stage": null,
+  "attempt": 0,
+  "last_event_seq": 1,
+  "error_code": null,
+  "result_url": null,
+  "retry_after_ms": 1000,
+  "created_at": "2026-12-13T20:00:00Z",
+  "finished_at": null
+}

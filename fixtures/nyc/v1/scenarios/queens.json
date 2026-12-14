@@ -1,0 +1,281 @@
+{
+  "id": "scn-queens",
+  "borough": "Queens",
+  "focus": "Airport arrival buffer, accommodation occupancy, multi-leg transit",
+  "counterexample": "Low advertised fare costs more after party baggage",
+  "cases": [
+    {
+      "case_id": "gold-qn-bags",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-03",
+        "TP-05"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": "BOS",
+        "local_only": false,
+        "dates": {
+          "start": "2027-02-13",
+          "end": "2027-02-14"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 1
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 120000
+        },
+        "required": [],
+        "preferred": [],
+        "interests": [
+          "museum"
+        ]
+      },
+      "expect": {
+        "feasible": true,
+        "value_cash_total_minor": 90000,
+        "value_offer_ids": [
+          "off-qn-air-std",
+          "off-qn-hotel",
+          "off-qn-meals",
+          "off-qn-transfer-subway",
+          "off-qn-adm-science"
+        ],
+        "not_value": {
+          "off-qn-air-saver": "headline 38000 + mandatory bag fees 10500 = 48500 > 45000"
+        },
+        "excluded": {
+          "off-qn-hotel-small": "max_occupancy 2 < party of 3"
+        }
+      }
+    },
+    {
+      "case_id": "gold-qn-bags-cap",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-03",
+        "TP-05"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": "BOS",
+        "local_only": false,
+        "dates": {
+          "start": "2027-02-13",
+          "end": "2027-02-14"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 1
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 89000
+        },
+        "required": [],
+        "preferred": [],
+        "interests": [
+          "museum"
+        ]
+      },
+      "expect": {
+        "feasible": false,
+        "blocking": {
+          "reason_code": "over_cap",
+          "ref_ids": [
+            "off-qn-air-saver",
+            "off-qn-bagfee-out",
+            "off-qn-bagfee-ret"
+          ],
+          "explanation": "Cheapest eligible plan is 90000 (main fare). The saver headline would suggest 83000, but mandatory bag fees (2 x 5250) raise it to 93500, so nothing fits a 89000 cap. A planner that ignores mandatory fees would wrongly report feasible."
+        }
+      }
+    },
+    {
+      "case_id": "gold-qn-saver-conflict",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-06"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "policy_question": {
+        "offer_id": "off-qn-air-saver",
+        "question": "What would it cost to cancel?",
+        "scenario_time_local": "2027-02-10T12:00"
+      },
+      "expect": {
+        "status": "conflict",
+        "clause_ids": [
+          "cl-air-saver-24h",
+          "cl-air-saver-nonrefundable"
+        ],
+        "penalty_minor": null,
+        "reason": "Sections 4.1 and 7.2 of the same terms version disagree (forfeit 38000 vs fee 22500)."
+      }
+    },
+    {
+      "case_id": "gold-qn-expired-quote",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-01",
+        "TP-03",
+        "TP-05"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": "BOS",
+        "local_only": false,
+        "dates": {
+          "start": "2027-03-26",
+          "end": "2027-03-28"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 1
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 120000
+        },
+        "required": [],
+        "preferred": [],
+        "interests": [
+          "museum"
+        ]
+      },
+      "expect": {
+        "feasible": true,
+        "value_cash_total_minor": 117500,
+        "value_offer_ids": [
+          "off-qnex-air",
+          "off-qnex-hotel",
+          "off-qnex-meals",
+          "off-qnex-transfer-subway",
+          "off-qnex-adm-science"
+        ],
+        "missing": {
+          "balanced": "no_distinct_choice",
+          "flexible_comfort": "no_refundable_lodging",
+          "interest_led": "no_distinct_choice"
+        },
+        "excluded": {
+          "off-qnex-hotel-promo": "quote_expired (expires 2026-12-12T04:59Z, before the 2026-12-13 15:00 clock)"
+        }
+      },
+      "explanation": "Three days, two nights. The 36000 promo inn quote expired 2026-12-11 23:59 New York, so it is excluded. Value = air 45000 + inn 42000 + meals 19500 + subway 5000 + museum 6000 = 117500 (an engine that kept the expired quote would say 111500). One combo remains: balanced/interest_led no_distinct_choice, flexible no_refundable_lodging."
+    },
+    {
+      "case_id": "gold-qn-party-mismatch",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-01",
+        "TP-02"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": "BOS",
+        "local_only": false,
+        "dates": {
+          "start": "2027-02-13",
+          "end": "2027-02-14"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12",
+            "2-5"
+          ],
+          "rooms": 1
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 120000
+        },
+        "required": [],
+        "preferred": [],
+        "interests": [
+          "museum"
+        ]
+      },
+      "expect": {
+        "feasible": false,
+        "missing": {
+          "value": "infeasible",
+          "balanced": "infeasible",
+          "interest_led": "infeasible"
+        },
+        "blocking": {
+          "reason_code": "infeasible",
+          "ref_ids": [
+            "off-qn-air-std",
+            "off-qn-hotel"
+          ],
+          "explanation": "Every Queens quote for 2027-02-13..14 covers 2 adults + 1 child; this party is 2 adults + 2 children. A quote must cover the whole party, so none joins the search."
+        }
+      },
+      "explanation": "Party eligibility: offers join only when party matches exactly (000 section 3). With a second child (age 2-5) no transport, lodging or admission covers the party -> no plan, reason infeasible (no evidence was missing; nothing was offered)."
+    },
+    {
+      "case_id": "gold-qn-rooms-reject",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-01"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": "BOS",
+        "local_only": false,
+        "dates": {
+          "start": "2027-02-13",
+          "end": "2027-02-14"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 3
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 120000
+        },
+        "required": [],
+        "preferred": [],
+        "interests": [
+          "museum"
+        ]
+      },
+      "expect": {
+        "error": {
+          "status": 422,
+          "code": "inconsistent_party",
+          "field": "party.rooms"
+        }
+      },
+      "explanation": "Rooms vs party: 3 rooms for 2 adults breaks 1 <= rooms <= adults (001 section 4.5), so the brief is rejected with inconsistent_party on party.rooms before any search."
+    }
+  ]
+}

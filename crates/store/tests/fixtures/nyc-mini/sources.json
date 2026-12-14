@@ -1,0 +1,4 @@
+[
+  {"id": "src-offers-v1", "uri": "fixture://nyc/v1/offers", "publisher": "Travel Planner fixtures", "captured_at": "2026-12-10T14:00:00Z", "effective_from": "2026-12-10T00:00:00Z", "effective_to": "2027-06-30T23:59:59Z", "rights": "project-authored", "content_sha256": "0000000000000000000000000000000000000000000000000000000000000001", "locator": "offers.json"},
+  {"id": "src-hotel-flex-terms", "uri": "fixture://nyc/v1/terms/hotel-flex", "publisher": "Fixture Hotel", "captured_at": "2026-12-10T14:00:00Z", "effective_from": "2026-12-10T00:00:00Z", "effective_to": null, "rights": "project-authored", "content_sha256": "0000000000000000000000000000000000000000000000000000000000000002", "locator": "section:cancellation"}
+]

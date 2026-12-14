@@ -1,0 +1,15 @@
+{
+  "status": "needs_input",
+  "display": "When would you cancel?",
+  "penalty_minor": null,
+  "currency": null,
+  "cutoff_local": null,
+  "cutoff_zone": null,
+  "section": null,
+  "quote": null,
+  "clause_ids": [],
+  "reason": "scenario_time_required",
+  "missing_inputs": [
+    "scenario_time_local"
+  ]
+}

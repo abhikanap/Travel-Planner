@@ -1,0 +1,12 @@
+case_id: gold-si-ferry-buffer
+split: gold-candidate
+requirements: [TP-04]
+clock: "2026-12-13T15:00:00-05:00"
+dataset: nyc-offers/v1
+mode: plan
+borough: Staten Island
+source: fixtures/nyc/v1/scenarios/staten-island.json case gold-si-ferry-buffer
+input_ref: scenario:staten-island/gold-si-ferry-buffer
+expect:
+  feasible: false
+  blocking: {reason_code: departure_buffer_missed, ref_ids: [rt-si-ferry-return, rt-si-greenbelt-terminal-bus, pl-si-greenbelt]}

@@ -1,0 +1,254 @@
+{
+  "id": "scn-staten-island",
+  "borough": "Staten Island",
+  "focus": "Ferry transfer, outdoor schedule and weather alternative",
+  "counterexample": "Return crossing misses a fixed departure buffer",
+  "start_place": "pl-hotel-midtown",
+  "cases": [
+    {
+      "case_id": "gold-si-museum",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-04",
+        "TP-08"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": null,
+        "local_only": true,
+        "dates": {
+          "start": "2027-05-16",
+          "end": "2027-05-16"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 0
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 30000
+        },
+        "required": [],
+        "preferred": [],
+        "interests": [
+          "museum"
+        ]
+      },
+      "expect": {
+        "feasible": true,
+        "value_cash_total_minor": 13600,
+        "value_offer_ids": [
+          "off-si-meals-b",
+          "off-si-transfer-b",
+          "off-si-adm-museum"
+        ],
+        "weather_label": "Seasonal"
+      }
+    },
+    {
+      "case_id": "gold-si-ferry-buffer",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-04"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": null,
+        "local_only": true,
+        "dates": {
+          "start": "2027-05-15",
+          "end": "2027-05-15"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 0
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 30000
+        },
+        "required": [],
+        "preferred": [],
+        "interests": [
+          "outdoor"
+        ]
+      },
+      "expect": {
+        "feasible": false,
+        "blocking": {
+          "reason_code": "departure_buffer_missed",
+          "ref_ids": [
+            "rt-si-ferry-return",
+            "rt-si-greenbelt-terminal-bus",
+            "pl-si-greenbelt"
+          ],
+          "explanation": "Ranger walk ends 16:20; bus to St. George takes 35 min (16:55); the last return crossing departs 17:00 and needs a 10-min boarding buffer (by 16:50). Missed by 5 minutes; no later crossing."
+        }
+      }
+    },
+    {
+      "case_id": "gold-si-flex-dates",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-01",
+        "TP-04",
+        "TP-05"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": null,
+        "local_only": true,
+        "dates": {
+          "earliest": "2027-05-15",
+          "latest": "2027-05-16",
+          "days": 1
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 0
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 30000
+        },
+        "required": [],
+        "preferred": [],
+        "interests": [
+          "outdoor"
+        ]
+      },
+      "expect": {
+        "feasible": true,
+        "best_start": "2027-05-16",
+        "value_total_on_best_start_minor": 13600,
+        "value_ids_on_best_start": [
+          "off-si-meals-b",
+          "off-si-transfer-b",
+          "off-si-adm-museum"
+        ],
+        "rejected_start": {
+          "2027-05-15": "departure_buffer_missed (13500 would be cheaper)"
+        }
+      },
+      "explanation": "Flexible one-day window 05-15..05-16. 05-15 is cheaper (9000+1500+3000 = 13500) but infeasible: walk ends 16:20, bus 35 min -> 16:55, last ferry 17:00 needs boarding by 16:50. 05-16 works: 9000 + 1000 + 3600 = 13600, so value is 13600 on 2027-05-16."
+    },
+    {
+      "case_id": "gold-si-step-free",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-02",
+        "TP-07"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": null,
+        "local_only": true,
+        "dates": {
+          "start": "2027-05-15",
+          "end": "2027-05-15"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 0
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 30000
+        },
+        "required": [
+          "step_free"
+        ],
+        "preferred": [],
+        "interests": [
+          "outdoor"
+        ]
+      },
+      "expect": {
+        "feasible": false,
+        "missing": {
+          "value": "infeasible"
+        },
+        "blocking": {
+          "reason_code": "required_condition_unmet",
+          "ref_ids": [
+            "pl-si-greenbelt"
+          ],
+          "explanation": "The only admission (Greenbelt ranger walk) has step_free: false, a known failure of a required condition; nothing else is offered on 2027-05-15."
+        }
+      },
+      "explanation": "Required step-free access with a known 'no' (not unknown): the walk is excluded with required_condition_unmet and no admissions remain, so no plan (infeasible, not insufficient_evidence)."
+    },
+    {
+      "case_id": "gold-si-horizon-edge",
+      "split": "gold-candidate",
+      "requirements": [
+        "TP-01",
+        "TP-04",
+        "TP-08"
+      ],
+      "clock": "2026-12-13T15:00:00-05:00",
+      "dataset": "nyc-offers/v1",
+      "brief": {
+        "destination": "nyc",
+        "origin": "BOS",
+        "local_only": false,
+        "dates": {
+          "start": "2027-06-29",
+          "end": "2027-06-30"
+        },
+        "party": {
+          "adults": 2,
+          "child_age_bands": [
+            "6-12"
+          ],
+          "rooms": 1
+        },
+        "budget": {
+          "currency": "USD",
+          "minor": 120000
+        },
+        "required": [],
+        "preferred": [],
+        "interests": [
+          "museum"
+        ]
+      },
+      "expect": {
+        "feasible": true,
+        "value_cash_total_minor": 98600,
+        "value_offer_ids": [
+          "off-sihz-air",
+          "off-sihz-hotel",
+          "off-sihz-meals",
+          "off-sihz-transfer-subway",
+          "off-sihz-adm-museum"
+        ],
+        "weather_label": "Seasonal",
+        "feed_status": {
+          "feed-harbor-ferry": "No successful check yet"
+        }
+      },
+      "explanation": "Ends 2027-06-30, the last eligible day for a 2026-12-13 clock (D01), so it is accepted and planned. Value = 45000 + 29000 + 15000 + 6000 + 3600 = 98600. Ferry: JFK 08:30 + 45 -> hotel 09:15, +20 -> Whitehall 09:35, board by 09:50 for 10:00, St. George 10:25, museum 10:35-11:50, back for the 13:00 crossing. Beyond the forecast range -> 'Seasonal' (June packing); the ferry notice feed has never succeeded."
+    }
+  ]
+}

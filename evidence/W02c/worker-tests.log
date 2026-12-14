@@ -1,0 +1,40 @@
+$ TP_REQUIRE_DB=1 cargo test -p tp-worker
+warning: workspace (manifest) generated 3 warnings
+   Compiling tp-worker v0.1.0 (<repo>/../worktrees/agent-a6cd558bc9b8e4b04/crates/worker)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.88s
+     Running unittests src/lib.rs (target/debug/build/tp-worker/5a4d959b9511bdc9/out/tp_worker-5a4d959b9511bdc9)
+
+running 2 tests
+test model::tests::party_matches_worked_case ... ok
+test model::tests::input_is_order_independent_and_skips_holds ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/tp-worker/3a21fc67fad587ac/out/tp_worker-3a21fc67fad587ac)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/pipeline.rs (target/debug/build/tp-worker/7ca1e77d3a7dc844/out/pipeline-7ca1e77d3a7dc844)
+
+running 10 tests
+test propose_input_hash_is_stable_across_plans ... ok
+test deterministic_plan_passes_validation ... ok
+test worked_case_publishes_four_variants_with_model_replay_hit ... ok
+test model_unavailable_falls_back_with_four_variants ... ok
+test invalid_brief_fails_without_retry ... ok
+test zero_feasible_variants_still_completes_with_reasons ... ok
+test cap_100000_publishes_value_only_with_three_over_cap ... ok
+test cancel_mid_run_stops_worker_without_variants ... ok
+test forced_shutdown_releases_lease_for_another_worker ... ok
+test crash_recovery_second_worker_completes_after_lease_expiry ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.84s
+
+   Doc-tests tp_worker
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

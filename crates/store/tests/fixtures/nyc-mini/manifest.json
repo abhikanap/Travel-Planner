@@ -1,0 +1,14 @@
+{
+ "id": "nyc-offers/v1-test-mini",
+ "clock": "2026-12-13T15:00:00-05:00",
+ "timezone": "America/New_York",
+ "currency": "USD",
+ "files": {
+  "sources.json": "9799b771db6854a005fe142cfeb73639d50e3eec4754303c7335f709b3e4128b",
+  "places.json": "a7e29b0c1a38eead31e8593b261717328fc52b9a454ae528b1cda0f72fc83ef7",
+  "routes.json": "4e26c8f48a743664879c074e9c39a982875d97667c29a5c181bd24bc2634437d",
+  "offers.json": "5304a519208cd7f3f71c4fd28950637c2b732c6c6e88b0f55f0bad6b8812ea4b",
+  "clauses.json": "4c5f8b53acd6e794c642ac55d0d62dcc03992bd8e448252b4f51a49cbd75349b"
+ },
+ "digest": "sha256:fd0b3d44d773f220adad2fe7f59f842a1c4a09ce0053b05f1dd388f4b08ab99e"
+}

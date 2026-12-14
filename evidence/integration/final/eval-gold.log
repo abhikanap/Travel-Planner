@@ -1,0 +1,22 @@
+warning: `VIRTUAL_ENV=<workspace>/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+PASS  gold-bk-veg-dinner                 plan            3360.8 ms
+XFAIL gold-bk-veg-lunch                  plan            3422.4 ms  feasible, cash_total.value, value_offer_ids
+PASS  gold-bx-family                     plan            3359.0 ms
+XFAIL gold-bx-step-free                  plan            3328.0 ms  feasible
+PASS  gold-mn-last-entry                 plan            3460.8 ms
+PASS  gold-qn-bags-cap                   plan            3357.3 ms
+PASS  gold-qn-bags                       plan            3467.3 ms
+PASS  gold-qn-saver-conflict             policy          3388.2 ms
+XFAIL gold-si-ferry-buffer               plan            3316.7 ms  feasible
+PASS  gold-si-museum                     plan            3445.0 ms
+
+gate hard_constraint_validity         PASS  0/8  0 violation(s) over 8 published variants and 10 event streams (incl. response-schema checks)
+gate feasible_classification_gold_candidate PASS (advisory)  6/6  6/6 gold-candidate cases classified as expected (non-xfail; errors count as wrong)
+gate policy_correctness               PASS  2/2  2/2 critical policy assertions correct; 0 unsupported answer(s) overall
+gate citation_linkage                 PASS  0/0  0/0 supported answers cite an existing clause of the offer (section, verbatim quote, cutoff)
+gate comparable_cheapest              PASS (advisory)  6/6  value variant total equals the oracle's enumerated minimum
+gate no_runner_errors                 PASS  0/10  no setup/timeout errors in non-xfail cases
+gate required_cases_present           PASS  10/10  all required cases present
+
+cases {'pass': 7, 'xfail': 3}  report: evidence/integration/final/eval-gold/report.json  summary: evidence/integration/final/eval-gold/summary.md
+exit 0

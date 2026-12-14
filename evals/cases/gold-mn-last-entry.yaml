@@ -1,0 +1,12 @@
+case_id: gold-mn-last-entry
+split: gold-candidate
+requirements: [TP-04, TP-05]
+clock: "2026-12-13T15:00:00-05:00"
+dataset: nyc-offers/v1
+mode: plan
+borough: Manhattan
+source: fixtures/nyc/v1/scenarios/manhattan.json case gold-mn-last-entry
+input_ref: scenario:manhattan/gold-mn-last-entry
+expect:
+  feasible: false
+  blocking: {reason_code: last_entry_conflict, ref_ids: [pl-mn-gallery-late, off-mn-air-late, rt-lga-gallery-car]}

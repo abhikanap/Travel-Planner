@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-planner.example/contracts/schemas/policy-answer.schema.json",
+  "title": "PolicyAnswer",
+  "description": "200 body of POST /api/v1/runs/{run_id}/policy-answers (TP-06). supported: quote, section and local cutoff are present and penalty_minor is set. unknown (missing terms) and conflict (contradictory terms) both display \"Unknown\" but keep distinct status and reason for evaluation. needs_input: a required input (rate class or scenario time) is missing and listed in missing_inputs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status", "display", "penalty_minor", "currency", "cutoff_local", "cutoff_zone",
+    "section", "quote", "clause_ids", "reason"
+  ],
+  "properties": {
+    "status": { "type": "string", "enum": ["supported", "unknown", "conflict", "needs_input"] },
+    "display": { "type": "string", "minLength": 1, "description": "Traveler-facing headline, e.g. \"USD 0.00 penalty\" or \"Unknown\"." },
+    "penalty_minor": { "type": ["integer", "null"], "minimum": 0 },
+    "currency": { "oneOf": [{ "$ref": "common.schema.json#/$defs/currency" }, { "type": "null" }] },
+    "cutoff_local": { "oneOf": [{ "$ref": "common.schema.json#/$defs/civil_time" }, { "type": "null" }] },
+    "cutoff_zone": { "oneOf": [{ "$ref": "common.schema.json#/$defs/iana_zone" }, { "type": "null" }] },
+    "section": { "type": ["string", "null"] },
+    "quote": { "type": ["string", "null"], "description": "Verbatim cited passage." },
+    "clause_ids": { "type": "array", "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/id" } },
+    "reason": { "oneOf": [{ "$ref": "common.schema.json#/$defs/code" }, { "type": "null" }] },
+    "missing_inputs": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["scenario_time_local", "rate_class", "offer_version"] }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "supported" } } },
+      "then": {
+        "properties": {
+          "penalty_minor": { "type": "integer" },
+          "currency": { "type": "string" },
+          "section": { "type": "string" },
+          "quote": { "type": "string" },
+          "clause_ids": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "enum": ["unknown", "conflict"] } } },
+      "then": {
+        "properties": {
+          "display": { "const": "Unknown" },
+          "penalty_minor": { "type": "null" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "needs_input" } } },
+      "then": { "required": ["missing_inputs"], "properties": { "missing_inputs": { "minItems": 1 } } }
+    }
+  ]
+}

@@ -1,0 +1,436 @@
+openapi: 3.1.0
+info:
+  title: Travel Planner API
+  version: 1.0.0
+  summary: Phase 1A trip, run, lifecycle, variants, selection and policy contract (W01).
+  description: |
+    Base path `/api/v1`. Wire shapes are snake_case JSON. Money is signed integer minor units
+    (`*_minor`) plus `currency`. Instants are RFC 3339 UTC; civil times are `YYYY-MM-DDTHH:MM`
+    plus an IANA zone. Every query is scoped to the session owner; a resource the caller cannot
+    access returns 404 `not_found`. Errors always use the envelope in `schemas/error.schema.json`;
+    clients branch on `error.code`, never on `message`.
+
+    Feature spec: `specs/001-nyc-family-weekend.md`. Shared seam: `specs/000-interfaces.md`.
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+servers:
+  - url: http://127.0.0.1:8080
+    description: Local fixture mode (loopback demo session, owner 00000000-0000-4000-8000-0000000000aa)
+security:
+  - session: []
+tags:
+  - name: trips
+  - name: runs
+  - name: results
+paths:
+  /api/v1/trips:
+    post:
+      operationId: createTrip
+      tags: [trips]
+      summary: Create a validated trip brief (TP-01, TP-02)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "./schemas/trip-brief.schema.json" }
+            examples:
+              january_family: { externalValue: "./examples/valid/trip-brief__january_family.json" }
+              flexible_dates: { externalValue: "./examples/valid/trip-brief__flexible_dates.json" }
+              local_only: { externalValue: "./examples/valid/trip-brief__local_only.json" }
+      responses:
+        "201":
+          description: Trip created at revision 1.
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+            Location: { $ref: "#/components/headers/Location" }
+          content:
+            application/json:
+              schema: { $ref: "./schemas/trip.schema.json" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "422":
+          description: |
+            Brief rejected: outside_horizon (D01), invalid_range, conflicting_dates,
+            unsupported_destination, missing_origin, inconsistent_party, invalid_budget or
+            invalid_request (other schema failure). One field → `error`, several → `errors`.
+          content:
+            application/json:
+              schema: { $ref: "./schemas/error.schema.json" }
+              examples:
+                outside_horizon: { externalValue: "./examples/valid/error__outside_horizon.json" }
+                several_fields: { externalValue: "./examples/valid/error__several_fields.json" }
+  /api/v1/trips/{trip_id}:
+    parameters:
+      - $ref: "#/components/parameters/TripId"
+    get:
+      operationId: getTrip
+      tags: [trips]
+      summary: Read a trip brief
+      responses:
+        "200":
+          description: Current trip revision.
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+          content:
+            application/json:
+              schema: { $ref: "./schemas/trip.schema.json" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    patch:
+      operationId: patchTrip
+      tags: [trips]
+      summary: Patch a trip brief under optimistic concurrency
+      description: The merged brief is revalidated in full. Existing runs keep their input snapshot.
+      parameters:
+        - $ref: "#/components/parameters/IfMatch"
+      requestBody:
+        required: true
+        content:
+          application/merge-patch+json:
+            schema: { $ref: "./schemas/trip-patch.schema.json" }
+      responses:
+        "200":
+          description: Updated trip; revision incremented.
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+          content:
+            application/json:
+              schema: { $ref: "./schemas/trip.schema.json" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "412":
+          description: If-Match does not equal the current ETag (`stale_revision`).
+          content:
+            application/json:
+              schema: { $ref: "./schemas/error.schema.json" }
+        "422": { $ref: "#/components/responses/Unprocessable" }
+        "428":
+          description: If-Match header missing (`invalid_request`, field `If-Match`).
+          content:
+            application/json:
+              schema: { $ref: "./schemas/error.schema.json" }
+    delete:
+      operationId: deleteTrip
+      tags: [trips]
+      summary: Purge private trip records and cancel pending runs
+      description: Idempotent. A repeated delete of an owned trip also returns 204.
+      responses:
+        "204": { description: Trip purged (or already purged). }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /api/v1/trips/{trip_id}/runs:
+    parameters:
+      - $ref: "#/components/parameters/TripId"
+    post:
+      operationId: createRun
+      tags: [runs]
+      summary: Admit a planning run for the expected trip revision
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "./schemas/run-request.schema.json" }
+      responses:
+        "202":
+          description: |
+            Run queued (or the existing run for the same key and body). The run_queued event
+            (seq 1) is committed with the run.
+          headers:
+            Location: { $ref: "#/components/headers/Location" }
+          content:
+            application/json:
+              schema: { $ref: "./schemas/run-status.schema.json" }
+              examples:
+                queued: { externalValue: "./examples/valid/run-status__queued.json" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: Same Idempotency-Key with a different body (`idempotency_conflict`) or trip_revision is not current (`stale_revision`).
+          content:
+            application/json:
+              schema: { $ref: "./schemas/error.schema.json" }
+              examples:
+                idempotency_conflict: { externalValue: "./examples/valid/error__idempotency_conflict.json" }
+        "422": { $ref: "#/components/responses/Unprocessable" }
+  /api/v1/runs/{run_id}:
+    parameters:
+      - $ref: "#/components/parameters/RunId"
+    get:
+      operationId: getRun
+      tags: [runs]
+      summary: Run status rebuilt from durable state
+      responses:
+        "200":
+          description: Current status. Poll no faster than retry_after_ms; back off to 5 s.
+          headers:
+            Retry-After: { $ref: "#/components/headers/RetryAfter" }
+          content:
+            application/json:
+              schema: { $ref: "./schemas/run-status.schema.json" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /api/v1/runs/{run_id}/events:
+    parameters:
+      - $ref: "#/components/parameters/RunId"
+    get:
+      operationId: listRunEvents
+      tags: [runs]
+      summary: Ordered event page after an exclusive cursor (TP-13)
+      parameters:
+        - $ref: "#/components/parameters/After"
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, minimum: 1, maximum: 100, default: 100 }
+      responses:
+        "200":
+          description: Events with seq > after, ascending. Same event envelope as the stream.
+          content:
+            application/json:
+              schema: { $ref: "./schemas/events-page.schema.json" }
+              examples:
+                first_page: { externalValue: "./examples/valid/events-page__first_page.json" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "410":
+          description: Detailed history expired (`history_expired`); summary_url points at the retained run summary.
+          content:
+            application/json:
+              schema: { $ref: "./schemas/error.schema.json" }
+  /api/v1/runs/{run_id}/stream:
+    parameters:
+      - $ref: "#/components/parameters/RunId"
+    get:
+      operationId: streamRunEvents
+      tags: [runs]
+      summary: Same-origin server-sent events for one run (TP-13)
+      description: |
+        Each message is `id: <seq>`, `event: run_event`, `data: <RunEvent JSON>` (schema
+        `./schemas/run-event.schema.json`). The server first replays committed events with
+        seq greater than the cursor, then tails live events from the same cursor. The cursor is
+        `Last-Event-ID` when present, otherwise the `after` query parameter, otherwise 0.
+        Heartbeat comment lines (`: hb`) carry no id. The stream closes after the terminal
+        event, on session expiry, or for a slow consumer (client reconnects with Last-Event-ID).
+      parameters:
+        - $ref: "#/components/parameters/LastEventId"
+        - $ref: "#/components/parameters/After"
+      responses:
+        "200":
+          description: text/event-stream of RunEvent messages.
+          content:
+            text/event-stream:
+              schema:
+                type: string
+                description: SSE frames; each data payload validates against run-event.schema.json.
+              x-event-schema: { $ref: "./schemas/run-event.schema.json" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "410":
+          description: Detailed history expired (`history_expired`).
+          content:
+            application/json:
+              schema: { $ref: "./schemas/error.schema.json" }
+  /api/v1/runs/{run_id}/cancel:
+    parameters:
+      - $ref: "#/components/parameters/RunId"
+    post:
+      operationId: cancelRun
+      tags: [runs]
+      summary: Cancel a run (idempotent)
+      description: Serialized with publication on the run row. A completed or failed run is returned unchanged.
+      responses:
+        "200":
+          description: Current state (canceled, or the terminal state it already reached).
+          content:
+            application/json:
+              schema: { $ref: "./schemas/run-status.schema.json" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /api/v1/runs/{run_id}/variants:
+    parameters:
+      - $ref: "#/components/parameters/RunId"
+    get:
+      operationId: getRunVariants
+      tags: [results]
+      summary: Labeled variants of a completed run (TP-03, TP-04, TP-05)
+      responses:
+        "200":
+          description: 0-4 variants; present plus missing labels cover all four labels.
+          content:
+            application/json:
+              schema: { $ref: "./schemas/variants-result.schema.json" }
+              examples:
+                completed_four: { externalValue: "./examples/valid/variants-result__completed_four.json" }
+                cap_1000: { externalValue: "./examples/valid/variants-result__cap_1000_value_only.json" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: Run not completed yet (`pending`, retryable) or failed/canceled without a result. Never a partial write.
+          content:
+            application/json:
+              schema: { $ref: "./schemas/error.schema.json" }
+  /api/v1/runs/{run_id}/policy-answers:
+    parameters:
+      - $ref: "#/components/parameters/RunId"
+    post:
+      operationId: answerPolicyQuestion
+      tags: [results]
+      summary: Answer a cancellation or terms question about one offer (TP-06)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "./schemas/policy-question.schema.json" }
+            examples:
+              cancel_friday_1759: { externalValue: "./examples/valid/policy-question__cancel_friday_1759.json" }
+      responses:
+        "200":
+          description: Answer. A missing or contradictory clause is still 200 with status unknown or conflict.
+          content:
+            application/json:
+              schema: { $ref: "./schemas/policy-answer.schema.json" }
+              examples:
+                flex_1759_zero: { externalValue: "./examples/valid/policy-answer__flex_1759_zero.json" }
+                flex_1800_full: { externalValue: "./examples/valid/policy-answer__flex_1800_full.json" }
+                std_unknown: { externalValue: "./examples/valid/policy-answer__std_unknown.json" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/Unprocessable" }
+        "503":
+          description: Model unavailable and no deterministic rule suffices (`model_unavailable`, retryable).
+          headers:
+            Retry-After: { $ref: "#/components/headers/RetryAfter" }
+          content:
+            application/json:
+              schema: { $ref: "./schemas/error.schema.json" }
+  /api/v1/trips/{trip_id}/selection:
+    parameters:
+      - $ref: "#/components/parameters/TripId"
+    put:
+      operationId: putSelection
+      tags: [results]
+      summary: Save the chosen variant (TP-05)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "./schemas/selection-request.schema.json" }
+      responses:
+        "200":
+          description: Saved; revision incremented.
+          content:
+            application/json:
+              schema: { $ref: "./schemas/selection-response.schema.json" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: expected_revision is stale (`stale_revision`) or a chosen offer expired and needs refresh (`offer_expired`).
+          content:
+            application/json:
+              schema: { $ref: "./schemas/error.schema.json" }
+        "422":
+          description: Run belongs to another trip, variant not in run, or variant over cap (`invalid_request`).
+          content:
+            application/json:
+              schema: { $ref: "./schemas/error.schema.json" }
+    get:
+      operationId: getSelection
+      tags: [results]
+      summary: Reload the saved plan snapshot with expired quote flags
+      responses:
+        "200":
+          description: Saved selection, variant snapshot and expired_offer_ids.
+          content:
+            application/json:
+              schema: { $ref: "./schemas/selection-response.schema.json" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /api/v1/trips/{trip_id}/export:
+    parameters:
+      - $ref: "#/components/parameters/TripId"
+    get:
+      operationId: exportTrip
+      tags: [results]
+      summary: "Phase 2 stub: printable itinerary of the saved selection (TP-12)"
+      x-phase: 2
+      description: Not implemented in Phase 1A (501 `not_implemented`). Phase 2 returns HTML with private cache controls and requires a saved selection.
+      responses:
+        "200":
+          description: Phase 2 printable itinerary.
+          headers:
+            Cache-Control:
+              schema: { type: string, const: "private, no-store" }
+          content:
+            text/html:
+              schema: { type: string }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: No saved selection yet (`invalid_request`, field `selection`).
+          content:
+            application/json:
+              schema: { $ref: "./schemas/error.schema.json" }
+        "501":
+          description: Phase 1A placeholder (`not_implemented`).
+          content:
+            application/json:
+              schema: { $ref: "./schemas/error.schema.json" }
+components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: tp_session
+      description: Same-origin session. Local fixture mode binds a fixed demo session to loopback.
+  parameters:
+    TripId:
+      name: trip_id
+      in: path
+      required: true
+      schema: { $ref: "./schemas/common.schema.json#/$defs/uuid" }
+    RunId:
+      name: run_id
+      in: path
+      required: true
+      schema: { $ref: "./schemas/common.schema.json#/$defs/uuid" }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Client-generated key (8-128 chars), retained at least 24 h, bound to the request body hash. Missing → 422 invalid_request.
+      schema: { type: string, minLength: 8, maxLength: 128, pattern: "^[A-Za-z0-9._:-]+$" }
+    IfMatch:
+      name: If-Match
+      in: header
+      required: true
+      description: The trip ETag being edited, e.g. "1".
+      schema: { type: string, pattern: '^"[0-9]+"$' }
+    LastEventId:
+      name: Last-Event-ID
+      in: header
+      required: false
+      description: Last seq the client applied; takes precedence over `after`.
+      schema: { type: string, pattern: "^[0-9]+$" }
+    After:
+      name: after
+      in: query
+      required: false
+      description: Exclusive cursor (event seq). 0 replays from the start.
+      schema: { type: integer, minimum: 0, default: 0 }
+  headers:
+    ETag:
+      description: Quoted trip revision, e.g. "1". Send back as If-Match.
+      schema: { type: string, pattern: '^"[0-9]+"$' }
+    Location:
+      description: URL of the created trip (/api/v1/trips/{trip_id}) or run (/api/v1/runs/{run_id}).
+      schema: { type: string }
+    RetryAfter:
+      description: Seconds to wait before polling or retrying.
+      schema: { type: integer, minimum: 0 }
+  responses:
+    BadRequest:
+      description: Malformed JSON or missing required header (`invalid_request`).
+      content:
+        application/json:
+          schema: { $ref: "./schemas/error.schema.json" }
+    NotFound:
+      description: Absent or not owned by the caller (`not_found`).
+      content:
+        application/json:
+          schema: { $ref: "./schemas/error.schema.json" }
+    Unprocessable:
+      description: Field-level validation failure (see error codes).
+      content:
+        application/json:
+          schema: { $ref: "./schemas/error.schema.json" }

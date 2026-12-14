@@ -1,0 +1,88 @@
+warning: unused workspace dependency `axum`
+  --> Cargo.toml:27:1
+   |
+27 | axum = "0.8"
+   | ^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `axum`
+warning: unused workspace dependency `futures`
+  --> Cargo.toml:26:1
+   |
+26 | futures = "0.3"
+   | ^^^^^^^
+   |
+help: consider removing the workspace dependency `futures`
+warning: unused workspace dependency `sqlx`
+  --> Cargo.toml:29:1
+   |
+29 | sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "uuid", "chrono", "json",...
+   | ^^^^
+   |
+help: consider removing the workspace dependency `sqlx`
+warning: unused workspace dependency `tokio`
+  --> Cargo.toml:24:1
+   |
+24 | tokio = { version = "1", features = ["full"] }
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `tokio`
+warning: unused workspace dependency `tokio-stream`
+  --> Cargo.toml:25:1
+   |
+25 | tokio-stream = "0.1"
+   | ^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tokio-stream`
+warning: unused workspace dependency `tower-http`
+  --> Cargo.toml:28:1
+   |
+28 | tower-http = { version = "0.6", features = ["trace", "fs", "cors"] }
+   | ^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tower-http`
+warning: unused workspace dependency `tp-adapters`
+  --> Cargo.toml:14:1
+   |
+14 | tp-adapters = { path = "crates/adapters" }
+   | ^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tp-adapters`
+warning: unused workspace dependency `tp-domain`
+  --> Cargo.toml:12:1
+   |
+12 | tp-domain = { path = "crates/domain" }
+   | ^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tp-domain`
+warning: unused workspace dependency `tp-store`
+  --> Cargo.toml:13:1
+   |
+13 | tp-store = { path = "crates/store" }
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `tp-store`
+warning: unused workspace dependency `tracing`
+  --> Cargo.toml:30:1
+   |
+30 | tracing = "0.1"
+   | ^^^^^^^
+   |
+help: consider removing the workspace dependency `tracing`
+warning: unused workspace dependency `tracing-subscriber`
+  --> Cargo.toml:31:1
+   |
+31 | tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+   | ^^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tracing-subscriber`
+warning: unused workspace dependency `uuid`
+  --> Cargo.toml:21:1
+   |
+21 | uuid = { version = "1", features = ["v4", "serde"] }
+   | ^^^^
+   |
+help: consider removing the workspace dependency `uuid`
+warning: workspace (manifest) generated 12 warnings
+    Checking tp-domain v0.1.0 (<repo>/../worktrees/agent-a7ffd66379cc6bcb3/crates/domain)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.27s

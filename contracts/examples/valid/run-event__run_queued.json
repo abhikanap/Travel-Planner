@@ -1,0 +1,16 @@
+{
+  "run_id": "00000000-0000-4000-8000-000000000001",
+  "seq": 1,
+  "version": 1,
+  "kind": "run_queued",
+  "stage": null,
+  "attempt": 0,
+  "at": "2026-12-13T20:00:00Z",
+  "duration_ms": null,
+  "outcome": null,
+  "counts": {
+    "constraints": 3
+  },
+  "reason_code": null,
+  "evidence_ids": []
+}

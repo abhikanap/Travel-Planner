@@ -1,0 +1,21 @@
+id: nyc-offers
+version: 1
+owner_packet: W02a
+path: fixtures/nyc/v1
+manifest: fixtures/nyc/v1/manifest.json
+generator: fixtures/nyc/generate_v1.py
+checker: tools/manifest.py --check
+clock: "2026-12-13T15:00:00-05:00"
+timezone: America/New_York
+currency: USD
+rights: project-authored
+coverage:
+  boroughs: [Manhattan, Brooklyn, Queens, Bronx, Staten Island]
+  categories: [museum, restaurant, show, outdoor, theme_park, occasion]
+  scenarios: [scenarios/manhattan.json, scenarios/brooklyn.json, scenarios/queens.json, scenarios/bronx.json, scenarios/staten-island.json]
+  revisions: [revisions/off-hotel-flex-v2.json]
+known_gaps:
+  - All suppliers, venues, prices and schedules are fictional; no live provider coverage.
+  - Forecast covers 2026-12-13..2026-12-20 only; later dates use seasonal baselines.
+  - Harbor Ferry notice feed has never succeeded (intentional coverage gap case).
+  - Points/card offers (TP-10) and pet rules are not seeded.

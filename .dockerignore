@@ -1,0 +1,17 @@
+# Build context for the Travel Planner image (W05a). Keep it small and secret-free.
+.git
+**/target
+**/node_modules
+.claude
+evidence
+docs-site
+docs
+e2e
+apps/web/dist
+apps/web/dist-mock
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.DS_Store
+.env
+.env.*

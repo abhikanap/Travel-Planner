@@ -1,0 +1,62 @@
+{
+  "id": "nyc-local",
+  "version": 1,
+  "owner_packet": "W02a",
+  "status": "candidate",
+  "clock": "2026-12-13T15:00:00-05:00",
+  "fixtures": {
+    "dataset": "nyc-offers/v1",
+    "path": "fixtures/nyc/v1",
+    "digest": "5b8eb849e8e4aa839e5e898d03b0a1b1649116b77d63cc89409fccc588f26a13"
+  },
+  "entries": [
+    {
+      "kind": "provider",
+      "id": "hotel-fixture",
+      "version": 1,
+      "path": "providers/hotel-fixture.yaml",
+      "sha256": "f4b3a75bc818d7697cd7800a7a10bafce9e605fff41f8c7d24397a018a1fba6f"
+    },
+    {
+      "kind": "provider",
+      "id": "flight-fixture",
+      "version": 1,
+      "path": "providers/flight-fixture.yaml",
+      "sha256": "310ca51ec56132c01e6b0e538e74ef90251b7366181bd9450bfa989cba9fb764"
+    },
+    {
+      "kind": "provider",
+      "id": "venue-fixture",
+      "version": 1,
+      "path": "providers/venue-fixture.yaml",
+      "sha256": "edd092320f5f21c6465d29fdfbab08de315aa4bab6f5d91e15e2d0fd48cadb21"
+    },
+    {
+      "kind": "prompt",
+      "id": "propose-candidates",
+      "version": 1,
+      "path": "prompts/propose-candidates-v1.yaml",
+      "sha256": "ab06797ba92e433f8cfe6bfbad650343525d93059a1b214541e7acca3a45ab3e"
+    },
+    {
+      "kind": "prompt",
+      "id": "explain-clause",
+      "version": 1,
+      "path": "prompts/explain-clause-v1.yaml",
+      "sha256": "7fddf21c79bb2a67ecd6f61a98dfd855349d1e739eb6144796db77b3c0fcfc79"
+    },
+    {
+      "kind": "dataset",
+      "id": "nyc-offers",
+      "version": 1,
+      "path": "datasets/nyc-offers-v1.yaml",
+      "sha256": "5a5196b5c5c9042a132829483a51043479887a24656f769711dcd974764c8d1d"
+    }
+  ],
+  "pending": [
+    "model profiles (W03c)",
+    "planner rules schedule/v1 (W03a)",
+    "eval rubric nyc-gold/v1 (W06a)",
+    "image digest (W05a)"
+  ]
+}

@@ -1,0 +1,398 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.06s
+     Running unittests src/lib.rs (target/debug/build/tp-adapters/5b76e5e292342060/out/tp_adapters-5b76e5e292342060)
+
+running 24 tests
+test replay::tests::missing_dir_is_an_error ... ok
+test codex::tests::classify_maps_errors ... ok
+test codex::tests::parse_output_cases ... ok
+test canonical::tests::hash_is_sha256_of_canonical_envelope ... ok
+test codex::tests::model_candidates_dedupe ... ok
+test canonical::tests::keys_sorted_recursively_and_compact ... ok
+test schema::tests::accepts_valid ... ok
+test canonical::tests::hash_ignores_key_order_but_not_array_order ... ok
+test replay::tests::unix_to_rfc3339 ... ok
+test schema::tests::caps_sizes ... ok
+test schema::tests::rejects_violations ... ok
+test schema::tests::strict_check ... ok
+test tasks::tests::new_sorts_canonically ... ok
+test tasks::tests::new_treats_conditions_as_sets ... ok
+test tasks::tests::clause_output_checks ... ok
+test tasks::tests::prompt_quotes_evidence_and_neutralizes_tag ... ok
+test replay::tests::record_refuses_invalid_output ... ok
+test tasks::tests::embedded_schemas_are_strict ... ok
+test tasks::tests::unknown_task_is_unavailable ... ok
+test worked_case::tests::worked_case_totals_match_spec ... ok
+test tasks::tests::proposal_schema_validation ... ok
+test tasks::tests::rejects_unknown_and_duplicate_ids ... ok
+test replay::tests::record_then_replay_hit_and_miss ... ok
+test replay::tests::load_rejects_tampered_entries ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/env_override.rs (target/debug/build/tp-adapters/14005657ba35984e/out/env_override-14005657ba35984e)
+
+running 1 test
+test env_selects_provider_and_strips_api_keys ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+     Running tests/fake_codex.rs (target/debug/build/tp-adapters/5ce447456f4e8e5d/out/fake_codex-5ce447456f4e8e5d)
+
+running 13 tests
+test missing_binary_is_unavailable ... ok
+test bad_json_is_invalid_output ... ok
+test refusal_text_is_refused ... ok
+test refused_default_model_falls_back_once ... ok
+test rate_limit_is_throttled ... ok
+test every_model_refused_is_unavailable ... ok
+test schema_mismatch_is_invalid_output ... ok
+test missing_final_message_is_invalid_output ... ok
+test nonzero_exit_is_unavailable ... ok
+test oversized_output_and_prompt_are_capped ... ok
+test success_validates_and_records_model ... ok
+test unknown_candidate_from_model_is_rejected_by_helper ... ok
+test timeout_kills_process_group ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.59s
+
+     Running tests/live_codex.rs (target/debug/build/tp-adapters/76fffe7914abd5e2/out/live_codex-76fffe7914abd5e2)
+
+running 1 test
+test live_codex_worked_case ... ignored, live local Codex inference; run with --ignored live_
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/replay_fixtures.rs (target/debug/build/tp-adapters/64193a11f74d9922/out/replay_fixtures-64193a11f74d9922)
+
+running 1 test
+test checked_in_replays_hit_worked_case ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/tp-api/4c0e8c1aeea1cd10/out/tp_api-4c0e8c1aeea1cd10)
+
+running 3 tests
+test domain_port::tests::horizon_matches_domain ... ok
+test contracts::tests::pointer_to_dotted ... ok
+test contracts::tests::all_schemas_compile_and_examples_check ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running unittests src/main.rs (target/debug/build/tp-api/bd9affa6ac1007a8/out/tp_api-bd9affa6ac1007a8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api.rs (target/debug/build/tp-api/98f3b6532d966a83/out/api-98f3b6532d966a83)
+
+running 15 tests
+test selection_of_expired_quote_is_409_offer_expired ... ok
+test invalid_briefs_are_422_with_contract_codes ... ok
+test patch_requires_if_match_and_rejects_stale ... ok
+test export_is_501_and_health_endpoints ... ok
+test create_get_trip_with_etag_and_location ... ok
+test events_page_with_cursor_and_limit ... ok
+test policy_answers_from_fixture_clauses ... ok
+test other_owner_sees_404_everywhere ... ok
+test run_admission_is_idempotent ... ok
+test delete_trip_twice_then_gone ... ok
+test selection_put_get_stale_and_invalid ... ok
+test sse_heartbeat_404_and_stream_cap ... ok
+test sse_replays_then_tails_live_events_and_closes_on_terminal ... ok
+test ten_concurrent_same_key_posts_create_one_run ... ok
+test variants_pending_then_completed_result ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/tp-domain/24b9e28fb7a2ef4f/out/tp_domain-24b9e28fb7a2ef4f)
+
+running 7 tests
+test wire::tests::label_serde ... ok
+test blocking::tests::round_trip_and_plain_reasons ... ok
+test wire::tests::maps_url_encodes ... ok
+test money::tests::formats ... ok
+test horizon::tests::quarter_edges ... ok
+test paths::tests::ties_break_on_legs_then_route_id ... ok
+test paths::tests::picks_shortest_and_respects_depth ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/access.rs (target/debug/build/tp-domain/17b409b68990b1ec/out/access-17b409b68990b1ec)
+
+running 6 tests
+test blocking_round_trips_through_schedule_failure_string ... ok
+test gold_bx_step_free_is_infeasible_with_exact_blocking ... ok
+test step_free_preferred_uses_subway_with_tradeoff ... ok
+test unavailable_route_is_never_chosen_without_access_needs ... ok
+test step_free_unknown_does_not_qualify_when_required ... ok
+test dev_family_step_free_still_passes ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/brief.rs (target/debug/build/tp-domain/3b822e02a6184d37/out/brief-3b822e02a6184d37)
+
+running 11 tests
+test currency_must_be_usd ... ok
+test flexible_latest_outside_horizon ... ok
+test same_day_trip_has_zero_nights ... ok
+test origin_destination_party_budget ... ok
+test date_errors ... ok
+test rooms_must_not_exceed_adults ... ok
+test local_only_removes_origin_requirement_and_allows_zero_rooms ... ok
+test brief_json_roundtrip_matches_wire_example ... ok
+test flexible_window_enumerates_starts ... ok
+test horizon_boundary_2027_06_30_ok_2027_07_01_rejected ... ok
+test worked_brief_normalizes ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/conditions.rs (target/debug/build/tp-domain/5b3273464ada94b9/out/conditions-5b3273464ada94b9)
+
+running 7 tests
+test known_non_vegetarian_menu_is_infeasible ... ok
+test known_non_vegetarian_lunch_place_is_infeasible_not_insufficient ... ok
+test worked_weekend_with_step_free_excludes_unknown_annex_only ... ok
+test worked_weekend_unchanged ... ok
+test unknown_step_free_is_still_insufficient_evidence ... ok
+test mixed_known_false_and_unknown_is_insufficient_evidence ... ok
+test gold_si_step_free_known_false_is_infeasible ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/evening.rs (target/debug/build/tp-domain/803894c2c63c7395/out/evening-803894c2c63c7395)
+
+running 5 tests
+test worked_weekend_is_unchanged ... ok
+test a_timed_show_on_the_departure_day_keeps_the_departure_window ... ok
+test gold_mn_theater_schedules_the_evening_show_and_the_walk_back ... ok
+test hard_limit_boundary_is_inclusive_and_a_later_show_stays_infeasible ... ok
+test untimed_stops_still_end_by_twenty_hundred ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/ferry.rs (target/debug/build/tp-domain/f2b5f25bdaf50ac8/out/ferry-f2b5f25bdaf50ac8)
+
+running 5 tests
+test blocking_round_trips_and_plain_reasons_do_not_decode ... ok
+test boundary_arrival_at_departure_minus_buffer_boards_one_minute_later_waits ... ok
+test gold_si_ferry_buffer_schedule_reports_exact_refs_and_arithmetic ... ok
+test gold_si_ferry_buffer_is_infeasible_with_departure_buffer_missed ... ok
+test gold_si_museum_stays_feasible_with_crossings_on_listed_departures ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/fixtures.rs (target/debug/build/tp-domain/c60d2db754b5e090/out/fixtures-c60d2db754b5e090)
+
+running 5 tests
+test load_reports_missing_required_file ... ok
+test load_roundtrip_with_extra_fields ... ok
+test preferred_vegetarian_dinner_becomes_a_tradeoff_not_a_failure ... ok
+test required_vegetarian_dinner_is_never_dropped ... ok
+test real_fixtures_nyc_v1 ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/multistop.rs (target/debug/build/tp-domain/7c10f7637fdb5111/out/multistop-7c10f7637fdb5111)
+
+running 5 tests
+test two_hop_path_picks_the_shortest ... ok
+test gold_veg_lunch_is_feasible_with_lunch_before_the_lantern ... ok
+test no_path_gives_a_clear_infeasible_reason ... ok
+test gold_veg_dinner_stays_infeasible ... ok
+test veg_lunch_schedule_is_deterministic ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/planner.rs (target/debug/build/tp-domain/28aad0cd40dea542/out/planner-28aad0cd40dea542)
+
+running 21 tests
+test admission_at_unverified_place_is_excluded_when_required ... ok
+test duplicate_only_and_no_qualifying_reasons ... ok
+test lodging_below_party_size_is_excluded ... ok
+test flexible_requires_refundable_with_clause ... ok
+test hold_is_separate_from_cash ... ok
+test cost_lines_sorted_by_total_then_checked_then_id ... ok
+test offers_for_other_dates_or_party_are_not_in_the_search ... ok
+test cap_100000_only_value_and_three_over_cap ... ok
+test preferred_step_free_is_a_tradeoff_not_exclusion ... ok
+test stage_counts_cover_stages ... ok
+test model_ranking_reorders_only_eligible_candidates ... ok
+test exactly_at_cap_is_included ... ok
+test vegetarian_lunch_required_but_absent_is_infeasible ... ok
+test step_free_unknown_annex_excluded ... ok
+test local_only_trip_needs_no_transport ... ok
+test variant_wire_json_field_names ... ok
+test vegetarian_lunch_with_unknown_dietary_is_insufficient_evidence ... ok
+test resort_fee_revision_gives_107500_for_flexible ... ok
+test variants_are_pairwise_distinct ... ok
+test worked_case_four_labels_at_cap_120000 ... ok
+test variant_ids_deterministic_by_seed ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/policy.rs (target/debug/build/tp-domain/2d32e48094bcfb0b/out/policy-2d32e48094bcfb0b)
+
+running 9 tests
+test missing_scenario_time_needs_input_with_cutoff ... ok
+test conflicting_clauses_are_conflict_displayed_unknown ... ok
+test ambiguous_rate_needs_input ... ok
+test flex_rate_1759_is_free ... ok
+test unknown_offer ... ok
+test flex_rate_1800_costs_32000 ... ok
+test revision_v2_carries_forward_v1_terms_when_no_v2_clause ... ok
+test std_rate_without_clause_is_unknown_missing_terms ... ok
+test scenario_zone_is_respected ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/props.rs (target/debug/build/tp-domain/cf36f452be7b29eb/out/props-cf36f452be7b29eb)
+
+running 1 test
+test invariants_hold ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/schedule.rs (target/debug/build/tp-domain/8735a3546f2c09b5/out/schedule-8735a3546f2c09b5)
+
+running 7 tests
+test dst_spring_forward_row_duration_from_instants ... ok
+test missed_timed_entry_makes_combo_infeasible ... ok
+test day_matches_product_excerpt ... ok
+test flexible_variant_has_same_schedule_shape ... ok
+test buffer_between_consecutive_stops_and_rest_row ... ok
+test rows_fit_opening_and_timed_entry_and_have_maps_urls ... ok
+test day_one_starts_after_arrival_plus_transfer_and_last_day_respects_departure ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/sessions.rs (target/debug/build/tp-domain/6f35d4efd06acd00/out/sessions-6f35d4efd06acd00)
+
+running 6 tests
+test session_that_cannot_be_reached_is_unschedulable ... ok
+test dated_session_on_the_second_day_moves_the_visit_there ... ok
+test undated_admission_is_unchanged ... ok
+test session_outside_the_trip_is_unschedulable ... ok
+test gold_bx_weekend_places_the_dated_tickets_on_sunday ... ok
+test worked_weekend_is_unchanged ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/tp-store/470f4ece369e961f/out/tp_store-470f4ece369e961f)
+
+running 6 tests
+test jobs::tests::tool_span_round_trips ... ok
+test jobs::tests::retry_delay_is_bounded_and_respects_hint ... ok
+test trips::tests::if_match_forms ... ok
+test seed::tests::wrong_hash_and_unsafe_names_are_rejected ... ok
+test seed::tests::computed_digest_matches_documented_rule_when_absent ... ok
+test seed::tests::manifest_hashes_verify_and_digest_is_taken_from_manifest ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/tp-admin.rs (target/debug/build/tp-store/fa16cc5e5d137cb7/out/tp_admin-fa16cc5e5d137cb7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/jobs.rs (target/debug/build/tp-store/c3e62d4d3a73bd32/out/jobs-c3e62d4d3a73bd32)
+
+running 13 tests
+test sweeper_fails_runs_past_the_deadline ... ok
+test heartbeat_extends_lease ... ok
+test claim_sets_lease_and_deadline_and_emits_nothing ... ok
+test fail_or_requeue_retries_then_fails_at_limit ... ok
+test fenced_events_are_gapless_and_carry_attempt ... ok
+test canceled_run_rejects_commit_and_gets_zero_variants ... ok
+test non_retryable_error_fails_immediately ... ok
+test heartbeat_fails_after_cancel_or_delete ... ok
+test stale_token_cannot_append_or_commit_after_reclaim ... ok
+test commit_is_atomic_variants_and_terminal_event_together ... ok
+test sweeper_requeues_expired_lease_then_fails_after_three_attempts ... ok
+test two_concurrent_claimers_never_get_the_same_run ... ok
+test zero_variant_commit_completes_with_reasons ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/store.rs (target/debug/build/tp-store/3fd6a5799d120275/out/store-3fd6a5799d120275)
+
+running 15 tests
+test create_run_queues_with_first_event ... ok
+test changed_body_with_same_key_conflicts ... ok
+test migrate_twice_is_a_noop ... ok
+test migrate_on_empty_db_creates_all_tables_and_local_owner ... ok
+test concurrent_appends_allocate_gapless_seq ... ok
+test delete_trip_cascades_and_retry_is_safe ... ok
+test run_records_manifest_digest_after_seed ... ok
+test concurrent_duplicate_submits_create_one_run ... ok
+test cancel_is_idempotent_and_terminal_runs_reject_events ... ok
+test second_owner_gets_not_found_everywhere ... ok
+test seed_rejects_tampered_file_and_writes_nothing ... ok
+test seed_twice_yields_identical_counts ... ok
+test selection_revisions_and_mismatched_trip ... ok
+test trip_create_get_patch_and_stale_revision ... ok
+test variants_pending_until_completed ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/tp-worker/79bd95aa61dca7d4/out/tp_worker-79bd95aa61dca7d4)
+
+running 2 tests
+test model::tests::party_matches_worked_case ... ok
+test model::tests::input_is_order_independent_and_skips_holds ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/tp-worker/100949d11ab04a9f/out/tp_worker-100949d11ab04a9f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/pipeline.rs (target/debug/build/tp-worker/49494e0a98ed216d/out/pipeline-49494e0a98ed216d)
+
+running 10 tests
+test zero_feasible_variants_still_completes_with_reasons ... ok
+test model_unavailable_falls_back_with_four_variants ... ok
+test worked_case_publishes_four_variants_with_model_replay_hit ... ok
+test cancel_mid_run_stops_worker_without_variants ... ok
+test forced_shutdown_releases_lease_for_another_worker ... ok
+test crash_recovery_second_worker_completes_after_lease_expiry ... ok
+test cap_100000_publishes_value_only_with_three_over_cap ... ok
+test invalid_brief_fails_without_retry ... ok
+test deterministic_plan_passes_validation ... ok
+test propose_input_hash_is_stable_across_plans ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests tp_adapters
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests tp_api
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests tp_domain
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests tp_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests tp_worker
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,22 @@
+cd e2e && npm ci --no-audit --no-fund && TP_COMPOSE_PROJECT=tp-w04main npx playwright test
+
+added 3 packages in 2s
+
+Running 6 tests using 1 worker
+
+[desktop-1280] notes {"active_stage_seen":"brief","run_state_while_active":"running","connection_while_offline":"Reconnecting · last event 19:24:18","reconcile":{"events":20,"deliveries":20,"duplicates_dropped":0,"via_sse":10,"via_poll":10},"model":{"model_id":"gpt-6-sol","outcome":"ok","profile":"fixture"},"offer_order":["off-transfer-subway","off-adm-museum","off-transfer-car","off-hold-flex","off-meals-family","off-adm-museum-program","off-hotel-std","off-hotel-flex","off-air-bos-jfk"],"itinerary_rows":15,"reload_reconcile":{"events":20,"deliveries":20},"cap_1000_reasons":["The best Balanced plan costs USD 1,025.00, above the USD 1,000.00 cap.","The best Flexible/Comfort plan costs USD 1,055.00, above the USD 1,000.00 cap.","The best Interest-led plan costs USD 1,115.00, above the USD 1,000.00 cap."],"cap_reconcile":{"events":20,"deliveries":20},"overflow":{"scrollWidth":1280,"innerWidth":1280},"page_errors":[],"console_errors":[],"expected_http_logs":4}
+  ✓  1 [desktop-1280] › tests/journey.spec.ts:50:3 › traveler journey on the real stack › worked brief → compare → offers → itinerary → policy → select → cap → horizon (21.5s)
+ Container tp-w04main-api-1 Restarting 
+ Container tp-w04main-api-1 Started 
+[restart] injected_duplicates=1 events=20 delivered_before_restart=3 deliveries=21 dropped_dupes=1 sse=3 poll=18 streams_opened=1 stream_errors=1
+  ✓  2 [desktop-1280] › tests/journey.spec.ts:230:3 › traveler journey on the real stack › TP-13 SSE interrupted by an API container restart mid-run: no duplicate or missing rows (6.7s)
+[desktop-1280] keyboard: Tab presses to reach Flexible/Comfort select = 16
+  ✓  3 [desktop-1280] › tests/journey.spec.ts:261:3 › traveler journey on the real stack › TP-09 keyboard only: brief → compare → select (4.8s)
+[mobile-390] notes {"active_stage_seen":"brief","run_state_while_active":"running","connection_while_offline":"Reconnecting · last event 19:24:52","reconcile":{"events":20,"deliveries":20,"duplicates_dropped":0,"via_sse":4,"via_poll":16},"model":{"model_id":"gpt-6-sol","outcome":"ok","profile":"fixture"},"offer_order":["off-transfer-subway","off-adm-museum","off-transfer-car","off-hold-flex","off-meals-family","off-adm-museum-program","off-hotel-std","off-hotel-flex","off-air-bos-jfk"],"itinerary_rows":15,"reload_reconcile":{"events":20,"deliveries":20},"cap_1000_reasons":["The best Balanced plan costs USD 1,025.00, above the USD 1,000.00 cap.","The best Flexible/Comfort plan costs USD 1,055.00, above the USD 1,000.00 cap.","The best Interest-led plan costs USD 1,115.00, above the USD 1,000.00 cap."],"cap_reconcile":{"events":20,"deliveries":20},"overflow":{"scrollWidth":390,"innerWidth":390},"page_errors":[],"console_errors":[],"expected_http_logs":4}
+  ✓  4 [mobile-390] › tests/journey.spec.ts:50:3 › traveler journey on the real stack › worked brief → compare → offers → itinerary → policy → select → cap → horizon (21.5s)
+  -  5 [mobile-390] › tests/journey.spec.ts:230:3 › traveler journey on the real stack › TP-13 SSE interrupted by an API container restart mid-run: no duplicate or missing rows
+[mobile-390] keyboard: Tab presses to reach Flexible/Comfort select = 16
+  ✓  6 [mobile-390] › tests/journey.spec.ts:261:3 › traveler journey on the real stack › TP-09 keyboard only: brief → compare → select (5.2s)
+
+  1 skipped
+  5 passed (1.0m)

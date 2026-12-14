@@ -1,0 +1,59 @@
+{
+  "events": [
+    {
+      "run_id": "00000000-0000-4000-8000-000000000001",
+      "seq": 1,
+      "version": 1,
+      "kind": "run_queued",
+      "stage": null,
+      "attempt": 0,
+      "at": "2026-12-13T20:00:00Z",
+      "duration_ms": null,
+      "outcome": null,
+      "counts": {
+        "constraints": 3
+      },
+      "reason_code": null,
+      "evidence_ids": []
+    },
+    {
+      "run_id": "00000000-0000-4000-8000-000000000001",
+      "seq": 2,
+      "version": 1,
+      "kind": "stage_started",
+      "stage": "brief",
+      "attempt": 1,
+      "at": "2026-12-13T20:00:01Z",
+      "span_id": "sp-brief-1",
+      "parent_span": null,
+      "duration_ms": null,
+      "outcome": null,
+      "counts": {},
+      "reason_code": null,
+      "evidence_ids": []
+    },
+    {
+      "run_id": "00000000-0000-4000-8000-000000000001",
+      "seq": 3,
+      "version": 1,
+      "kind": "tool_finished",
+      "stage": "research",
+      "attempt": 1,
+      "at": "2026-12-13T20:00:01Z",
+      "span_id": "sp-tool-offers-1",
+      "parent_span": "sp-research-1",
+      "tool": "offers.search",
+      "duration_ms": 42,
+      "outcome": "passed",
+      "counts": {
+        "offers": 9
+      },
+      "reason_code": null,
+      "evidence_ids": [
+        "src-offers-v1"
+      ]
+    }
+  ],
+  "next_after": 3,
+  "terminal": false
+}

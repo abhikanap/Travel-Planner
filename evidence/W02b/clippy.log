@@ -1,0 +1,67 @@
+warning: unused workspace dependency `axum`
+  --> Cargo.toml:27:1
+   |
+27 | axum = "0.8"
+   | ^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `axum`
+warning: unused workspace dependency `chrono-tz`
+  --> Cargo.toml:20:1
+   |
+20 | chrono-tz = { version = "0.10", features = ["serde"] }
+   | ^^^^^^^^^
+   |
+help: consider removing the workspace dependency `chrono-tz`
+warning: unused workspace dependency `proptest`
+  --> Cargo.toml:33:1
+   |
+33 | proptest = "1"
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `proptest`
+warning: unused workspace dependency `tokio-stream`
+  --> Cargo.toml:25:1
+   |
+25 | tokio-stream = "0.1"
+   | ^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tokio-stream`
+warning: unused workspace dependency `tower-http`
+  --> Cargo.toml:28:1
+   |
+28 | tower-http = { version = "0.6", features = ["trace", "fs", "cors"] }
+   | ^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tower-http`
+warning: unused workspace dependency `tp-adapters`
+  --> Cargo.toml:14:1
+   |
+14 | tp-adapters = { path = "crates/adapters" }
+   | ^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tp-adapters`
+warning: unused workspace dependency `tp-domain`
+  --> Cargo.toml:12:1
+   |
+12 | tp-domain = { path = "crates/domain" }
+   | ^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tp-domain`
+warning: unused workspace dependency `tp-store`
+  --> Cargo.toml:13:1
+   |
+13 | tp-store = { path = "crates/store" }
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `tp-store`
+warning: unused workspace dependency `tracing-subscriber`
+  --> Cargo.toml:31:1
+   |
+31 | tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+   | ^^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tracing-subscriber`
+warning: workspace (manifest) generated 9 warnings
+   Compiling tp-store v0.1.0 (<repo>/../worktrees/agent-a327ff86ab921aede/crates/store)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.86s

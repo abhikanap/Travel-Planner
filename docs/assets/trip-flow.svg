@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 208" role="img" aria-labelledby="title desc">
+  <title id="title">How a trip becomes a saved itinerary</title>
+  <desc id="desc">Four stops on a line show the traveler brief, sourced offers, a checked schedule and the saved choice. A moving highlight follows the same order.</desc>
+  <style>
+    text{font-family:system-ui,sans-serif;fill:#142d39} .top{font-size:20px;font-weight:650} .sub{font-size:15px}
+    .pulse{stroke:#e79532;stroke-width:5;stroke-dasharray:40 690;animation:travel 6s linear infinite}
+    @keyframes travel{from{stroke-dashoffset:40}to{stroke-dashoffset:-690}}
+    @media(prefers-reduced-motion:reduce){.pulse{animation:none;display:none}}
+  </style>
+  <rect width="940" height="208" rx="17" fill="#f2f7f4"/>
+  <path d="M114 74H821" stroke="#457d72" stroke-width="4"/>
+  <path class="pulse" d="M114 74H821" fill="none"/>
+  <g fill="#14584e" stroke="#fff" stroke-width="4"><circle cx="114" cy="74" r="14"/><circle cx="350" cy="74" r="14"/><circle cx="585" cy="74" r="14"/><circle cx="821" cy="74" r="14"/></g>
+  <g text-anchor="middle"><text x="114" y="127" class="top">Trip brief</text><text x="114" y="155" class="sub">Dates, party, budget</text>
+  <text x="350" y="127" class="top">Sourced offers</text><text x="350" y="155" class="sub">Prices, clauses, places</text>
+  <text x="585" y="127" class="top">Checked schedule</text><text x="585" y="155" class="sub">Timing, totals, fit</text>
+  <text x="821" y="127" class="top">Saved choice</text><text x="821" y="155" class="sub">Version and evidence</text></g>
+</svg>
